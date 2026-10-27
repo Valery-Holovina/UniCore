@@ -5,6 +5,7 @@
 
 
 
+
 import {
   BrowserRouter,
   Routes,
@@ -17,24 +18,30 @@ import { restoreSession } from './features/auth/authSlice.js';
 
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
-import Dashboard from './pages/Dashboard.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import RoleBasedDashboard from './pages/RoleBasedDashboard.jsx';
+import Profile from './pages/Profile.jsx';
+import AppLayout from './components/AppLayout.jsx';
+import Announcements from './pages/Announcements.jsx';
+import ManagerAnnouncements from './pages/ManagerAnnouncements.jsx';
+import './App.css';
 
 function App() {
   const dispatch = useDispatch();
 
-const isInitializing = useSelector(
-  (state) => state.auth.isInitializing
-);
+  const isInitializing = useSelector(
+    (state) => state.auth.isInitializing
+  );
 
-useEffect(() => {
-  dispatch(restoreSession());
-}, [dispatch]);
+  const user = useSelector((state) => state.auth.user);
 
-if (isInitializing) {
-  return <p>Loading session...</p>;
-}
+  useEffect(() => {
+    dispatch(restoreSession());
+  }, [dispatch]);
+
+  if (isInitializing) {
+    return <p>Loading session...</p>;
+  }
 
   return (
     <BrowserRouter>
@@ -45,8 +52,26 @@ if (isInitializing) {
         <Route path="/register" element={<Register />} />
 
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<RoleBasedDashboard />}
-/>
+          <Route element={<AppLayout />}>
+            <Route
+              path="/dashboard"
+              element={<RoleBasedDashboard />}
+            />
+
+            <Route
+              path="/profile"
+              element={<Profile />}
+            />
+
+            <Route
+              path="/announcements"
+              element={
+                user?.role === 'manager'
+                  ? <ManagerAnnouncements />
+                  : <Announcements />
+              }
+            />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
@@ -54,4 +79,3 @@ if (isInitializing) {
 }
 
 export default App;
-

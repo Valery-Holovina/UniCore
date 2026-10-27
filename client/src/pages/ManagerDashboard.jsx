@@ -6,6 +6,7 @@ import {
   updateUserRole,
   deleteUser,
 } from '../api/managerApi';
+import ManagerAnnouncements from './ManagerAnnouncements';
 
 function ManagerDashboard() {
   const { user, token } = useSelector((state) => state.auth);
@@ -77,30 +78,128 @@ function ManagerDashboard() {
     }
   }
 
+  const roleCounts = users.reduce(
+    (counts, item) => {
+      counts[item.role] = (counts[item.role] || 0) + 1;
+      return counts;
+    },
+    {}
+  );
+
   return (
-    <main>
-      <h1>Manager Dashboard</h1>
-      <h2>Welcome, {user?.full_name}!</h2>
+    <div className="dashboard-page">
+      <section className="welcome-banner">
+        <div className="welcome-copy">
+          <span className="section-eyebrow">ADMINISTRATION WORKSPACE</span>
+          <h1>Welcome back, {user?.full_name?.split(' ')[0] || 'Manager'}!</h1>
+          <p>
+            Oversee university users, publish announcements, and keep
+            your university workspace organized.
+          </p>
+        </div>
 
-      <section>
-        <h3>User Management</h3>
-        <p>View and manage university users here.</p>
+        <div className="welcome-decoration" aria-hidden="true">
+          <div className="welcome-decoration-inner">
+            <span>U</span>
+          </div>
+        </div>
+      </section>
 
-        <button onClick={loadUsers} disabled={isLoading}>
-          Refresh users
-        </button>
-
-        {error && <p role="alert">{error}</p>}
-        {message && <p role="status">{message}</p>}
-
-        {isLoading ? (
-          <p>Loading users...</p>
-        ) : (
+      <section className="dashboard-section">
+        <div className="section-heading">
           <div>
-            {users.length === 0 ? (
-              <p>No users found.</p>
-            ) : (
-              <table>
+            <span className="section-eyebrow">UNIVERSITY DIRECTORY</span>
+            <h2>User overview</h2>
+          </div>
+          <p>Manage accounts and access roles.</p>
+        </div>
+
+        <div className="study-grid manager-stats">
+          <article className="study-card">
+            <span className="study-card-icon">◎</span>
+            <p className="manager-stat-label">Total users</p>
+            <strong className="manager-stat-number">
+              {isLoading ? '—' : users.length}
+            </strong>
+            <p>Registered accounts</p>
+          </article>
+
+          <article className="study-card">
+            <span className="study-card-icon">▦</span>
+            <p className="manager-stat-label">Students</p>
+            <strong className="manager-stat-number">
+              {isLoading ? '—' : roleCounts.student || 0}
+            </strong>
+            <p>Student accounts</p>
+          </article>
+
+          <article className="study-card">
+            <span className="study-card-icon">◇</span>
+            <p className="manager-stat-label">Teachers and managers</p>
+            <strong className="manager-stat-number">
+              {isLoading
+                ? '—'
+                : (roleCounts.teacher || 0) + (roleCounts.manager || 0)}
+            </strong>
+            <p>Staff and administration</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="dashboard-section">
+        <div className="section-heading">
+          <div>
+            <span className="section-eyebrow">COMMUNICATION</span>
+            <h2>University announcements</h2>
+          </div>
+        </div>
+
+        <div className="dashboard-panel">
+          <ManagerAnnouncements />
+        </div>
+      </section>
+
+      <section className="dashboard-section">
+        <div className="section-heading manager-users-heading">
+          <div>
+            <span className="section-eyebrow">ACCOUNT ADMINISTRATION</span>
+            <h2>User management</h2>
+          </div>
+
+          <button
+            className="manager-refresh-button"
+            onClick={loadUsers}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Refreshing…' : '↻ Refresh users'}
+          </button>
+        </div>
+
+        <div className="manager-table-panel">
+          <div className="manager-table-intro">
+            <p>View registered users and update their roles.</p>
+            <span>{isLoading ? 'Loading…' : `${users.length} users`}</span>
+          </div>
+
+          {error && (
+            <p className="manager-feedback manager-feedback-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          {message && (
+            <p className="manager-feedback manager-feedback-success" role="status">
+              {message}
+            </p>
+          )}
+
+          {isLoading ? (
+            <p className="manager-empty-state">Loading users…</p>
+          ) : users.length === 0 ? (
+            <p className="manager-empty-state">No users found.</p>
+          ) : (
+            <div className="manager-table-scroll">
+              <table className="manager-users-table">
                 <thead>
                   <tr>
                     <th>Name</th>
@@ -113,12 +212,26 @@ function ManagerDashboard() {
                 <tbody>
                   {users.map((item) => (
                     <tr key={item.id}>
-                      <td>{item.full_name}</td>
-                      <td>{item.email}</td>
+                      <td>
+                        <div className="manager-person">
+                          <span className="manager-person-avatar">
+                            {item.full_name?.charAt(0)?.toUpperCase() || 'U'}
+                          </span>
+                          <strong>{item.full_name}</strong>
+                          {item.id === user?.id && (
+                            <span className="manager-you-label">You</span>
+                          )}
+                        </div>
+                      </td>
+
+                      <td className="manager-email">{item.email}</td>
+
                       <td>
                         <select
+                          className="manager-role-select"
                           value={item.role}
                           disabled={item.id === user?.id}
+                          aria-label={`Role for ${item.full_name}`}
                           onChange={(event) =>
                             handleRoleChange(item.id, event.target.value)
                           }
@@ -128,8 +241,10 @@ function ManagerDashboard() {
                           <option value="manager">Manager</option>
                         </select>
                       </td>
+
                       <td>
                         <button
+                          className="manager-delete-button"
                           onClick={() =>
                             handleDelete(item.id, item.full_name)
                           }
@@ -142,22 +257,36 @@ function ManagerDashboard() {
                   ))}
                 </tbody>
               </table>
-            )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="dashboard-section">
+        <div className="section-heading">
+          <div>
+            <span className="section-eyebrow">FUTURE DEVELOPMENT</span>
+            <h2>More management tools</h2>
           </div>
-        )}
-      </section>
+        </div>
 
-      <section>
-        <h3>Course Management</h3>
-        <p>Manage university courses here.</p>
-      </section>
+        <div className="study-grid">
+          <article className="study-card">
+            <span className="study-card-icon">▤</span>
+            <h3>Course management</h3>
+            <p>Course administration can be added when course management is implemented.</p>
+          </article>
 
-      <section>
-        <h3>University Overview</h3>
-        <p>View university activity and statistics here.</p>
+          <article className="study-card">
+            <span className="study-card-icon">◷</span>
+            <h3>University activity</h3>
+            <p>University-wide activity statistics can be added when relevant data is available.</p>
+          </article>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }
 
 export default ManagerDashboard;
+

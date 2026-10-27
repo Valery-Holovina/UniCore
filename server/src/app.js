@@ -6,6 +6,7 @@ const cors = require('cors');
 const db = require('./config/db');
 const usersRouter = require('./routes/users');
 const managerRouter = require('./routes/manager');
+const announcementsRouter = require('./routes/announcements');
 const authenticateToken = require('./middleware/auth');
 const authorizeRole = require('./middleware/authorizeRole');
 
@@ -19,9 +20,10 @@ app.use(express.json());
 
 app.use('/api/users', usersRouter);
 app.use('/api/manager', managerRouter);
+app.use('/api/announcements', announcementsRouter);
 
 
-//--------------
+//-------------- Test -------------
 app.get('/', (req, res) => {
   res.send('UniCore backend is running!');
 });

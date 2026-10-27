@@ -3,6 +3,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 const jwt = require('jsonwebtoken');
+const authenticateToken = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -135,6 +136,85 @@ router.post('/login', async (req, res) => {
 
     return res.status(500).json({
       message: 'Login failed',
+    });
+  }
+});
+
+
+//Update the signed-in user's profile 
+router.put('/me', authenticateToken, async (req, res) => {
+  try {
+    const { full_name, email } = req.body;
+
+    if (
+      typeof full_name !== 'string' ||
+      typeof email !== 'string' ||
+      !full_name.trim() ||
+      !email.trim()
+    ) {
+      return res.status(400).json({
+        message: 'Name and email are required',
+      });
+    }
+
+    const normalizedName = full_name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (normalizedName.length > 100) {
+      return res.status(400).json({
+        message: 'Name must be 100 characters or fewer',
+      });
+    }
+
+    if (
+      normalizedEmail.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
+    ) {
+      return res.status(400).json({
+        message: 'Please enter a valid email address',
+      });
+    }
+
+    const existingUser = await db.query(
+      'SELECT id FROM users WHERE email = $1 AND id <> $2',
+      [normalizedEmail, req.user.userId]
+    );
+
+    if (existingUser.rows.length > 0) {
+      return res.status(409).json({
+        message: 'That email address is already in use',
+      });
+    }
+
+    const result = await db.query(
+      `UPDATE users
+       SET full_name = $1, email = $2
+       WHERE id = $3
+       RETURNING id, full_name, email, role, created_at`,
+      [normalizedName, normalizedEmail, req.user.userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: 'User not found',
+      });
+    }
+
+    return res.json({
+      message: 'Profile updated successfully',
+      user: result.rows[0],
+    });
+  } catch (error) {
+    if (error.code === '23505') {
+      return res.status(409).json({
+        message: 'That email address is already in use',
+      });
+    }
+
+    console.error('Profile update error:', error.message);
+
+    return res.status(500).json({
+      message: 'Failed to update profile',
     });
   }
 });
