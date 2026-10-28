@@ -20,7 +20,7 @@ function AppLayout() {
   const visibleLinks =
     user?.role === 'manager'
       ? links.filter((link) =>
-          ['Dashboard', 'Announcements', 'My profile'].includes(link.label)
+          ['Dashboard', 'Announcements', 'Timetable', 'My profile'].includes(link.label)
         )
       : links;
 

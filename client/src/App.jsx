@@ -25,6 +25,7 @@ import AppLayout from './components/AppLayout.jsx';
 import Announcements from './pages/Announcements.jsx';
 import ManagerAnnouncements from './pages/ManagerAnnouncements.jsx';
 import './App.css';
+import Timetable from './pages/Timetable.jsx';
 
 function App() {
   const dispatch = useDispatch();
@@ -61,6 +62,11 @@ function App() {
             <Route
               path="/profile"
               element={<Profile />}
+            />
+
+            <Route
+              path="/timetable"
+              element={<Timetable />}
             />
 
             <Route

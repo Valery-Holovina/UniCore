@@ -9,6 +9,8 @@ const managerRouter = require('./routes/manager');
 const announcementsRouter = require('./routes/announcements');
 const authenticateToken = require('./middleware/auth');
 const authorizeRole = require('./middleware/authorizeRole');
+const lessonsRouter = require('./routes/lessons');
+const groupsRouter = require('./routes/groups');
 
 const app = express();
 
@@ -21,6 +23,8 @@ app.use(express.json());
 app.use('/api/users', usersRouter);
 app.use('/api/manager', managerRouter);
 app.use('/api/announcements', announcementsRouter);
+app.use('/api/lessons', lessonsRouter);
+app.use('/api/groups', groupsRouter);
 
 
 //-------------- Test -------------
