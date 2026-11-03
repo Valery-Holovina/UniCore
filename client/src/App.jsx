@@ -26,6 +26,7 @@ import Announcements from './pages/Announcements.jsx';
 import ManagerAnnouncements from './pages/ManagerAnnouncements.jsx';
 import './App.css';
 import Timetable from './pages/Timetable.jsx';
+import Notifications from './pages/Notifications.jsx';
 
 function App() {
   const dispatch = useDispatch();
@@ -68,6 +69,7 @@ function App() {
               path="/timetable"
               element={<Timetable />}
             />
+            <Route path="/notifications" element={<Notifications />} />
 
             <Route
               path="/announcements"

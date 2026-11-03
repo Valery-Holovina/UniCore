@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { getAnnouncements } from '../api/announcementsApi';
 
-const audienceLabels = {
+const audiences = {
   all: 'Everyone',
   student: 'Students',
   teacher: 'Teachers',
@@ -11,27 +11,27 @@ const audienceLabels = {
 };
 
 function Announcements() {
-  const { token } = useSelector((state) => state.auth);
+  const { token, user } = useSelector((state) => state.auth);
 
   const [announcements, setAnnouncements] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    async function loadAnnouncements() {
-      setIsLoading(true);
-      setError('');
+  async function loadAnnouncements() {
+    setIsLoading(true);
+    setError('');
 
-      try {
-        const data = await getAnnouncements(token);
-        setAnnouncements(data);
-      } catch (err) {
-        setError(err.message || 'Could not load announcements.');
-      } finally {
-        setIsLoading(false);
-      }
+    try {
+      const data = await getAnnouncements(token);
+      setAnnouncements(data);
+    } catch (err) {
+      setError(err.message || 'Could not load announcements.');
+    } finally {
+      setIsLoading(false);
     }
+  }
 
+  useEffect(() => {
     if (token) {
       loadAnnouncements();
     }
@@ -48,95 +48,85 @@ function Announcements() {
   }
 
   return (
-    <section className="public-announcements">
-      <div className="public-announcements-heading">
-        <div>
-          <span className="section-eyebrow">CAMPUS NEWS</span>
-          <h2>University announcements</h2>
-          <p>Important updates and information from your university.</p>
+    <div className="announcement-page">
+      <section className="announcement-list-section">
+        <div className="announcement-list-heading">
+          <div>
+            <span className="section-eyebrow">UNIVERSITY UPDATES</span>
+            <h2>Announcements</h2>
+            <p>
+              Stay informed about important news and updates from UniCore.
+            </p>
+          </div>
+
+          <button
+            className="announcement-refresh-button"
+            type="button"
+            onClick={loadAnnouncements}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Refreshing…' : '↻ Refresh'}
+          </button>
         </div>
 
-        <span className="public-announcements-icon" aria-hidden="true">
-          ▤
-        </span>
-      </div>
+        {error && (
+          <p
+            className="announcement-feedback announcement-feedback-error"
+            role="alert"
+          >
+            {error}
+          </p>
+        )}
 
-      {isLoading && (
-        <div className="public-announcements-state" role="status">
-          <span className="announcement-loading-dot" />
-          <p>Loading university announcements…</p>
-        </div>
-      )}
-
-      {error && !isLoading && (
-        <div className="public-announcements-error" role="alert">
-          <strong>Announcements couldn't be loaded</strong>
-          <p>{error}</p>
-        </div>
-      )}
-
-      {!isLoading && !error && announcements.length === 0 && (
-        <div className="public-announcements-empty">
-          <span className="public-announcements-empty-icon" aria-hidden="true">
-            ✉
-          </span>
-          <h3>You're all caught up</h3>
-          <p>There are no announcements to display right now.</p>
-        </div>
-      )}
-
-      {!isLoading && !error && announcements.length > 0 && (
-        <div className="public-announcements-list">
-          {announcements.map((announcement) => (
-            <article
-              className="public-announcement-card"
-              key={announcement.id}
-            >
-              <div className="public-announcement-accent" />
-
-              <div className="public-announcement-body">
-                <div className="public-announcement-meta">
-                  <span
-                    className={`announcement-audience-badge audience-${announcement.target_role}`}
-                  >
-                    {audienceLabels[announcement.target_role] ||
-                      announcement.target_role}
-                  </span>
-
-                  <span className="public-announcement-date">
-                    {formatDate(announcement.created_at)}
-                  </span>
-                </div>
-
-                <h3>{announcement.title}</h3>
-
-                <p className="public-announcement-content">
-                  {announcement.content}
-                </p>
-
-                <div className="public-announcement-footer">
-                  <span className="public-announcement-avatar" aria-hidden="true">
-                    {(announcement.created_by_name || 'U')
-                      .charAt(0)
-                      .toUpperCase()}
-                  </span>
-
-                  <div>
-                    <span className="public-announcement-author">
-                      {announcement.created_by_name ||
-                        'University administration'}
+        {isLoading ? (
+          <div className="announcement-list-empty">
+            Loading announcements…
+          </div>
+        ) : announcements.length === 0 ? (
+          <div className="announcement-list-empty">
+            <span className="announcement-empty-icon">▤</span>
+            <h3>No announcements yet</h3>
+            <p>
+              There are currently no announcements available for your account.
+            </p>
+          </div>
+        ) : (
+          <div className="announcement-published-list">
+            {announcements.map((announcement) => (
+              <article
+                className="announcement-published-card"
+                key={announcement.id}
+              >
+                <div className="announcement-published-main">
+                  <div className="announcement-published-meta">
+                    <span
+                      className={`announcement-audience-badge audience-${announcement.target_role}`}
+                    >
+                      {audiences[announcement.target_role] ||
+                        announcement.target_role}
                     </span>
-                    <span className="public-announcement-author-label">
-                      Published by
-                    </span>
+
+                    <span>{formatDate(announcement.created_at)}</span>
+                  </div>
+
+                  <h3>{announcement.title}</h3>
+
+                  <p className="announcement-published-content">
+                    {announcement.content}
+                  </p>
+
+                  <div className="announcement-published-author">
+                    Published by{' '}
+                    {announcement.created_by_name ||
+                      'University administration'}
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-    </section>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
   );
 }
 

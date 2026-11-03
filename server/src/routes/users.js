@@ -141,6 +141,34 @@ router.post('/login', async (req, res) => {
 });
 
 
+router.get('/me', authenticateToken, async (req, res) => {
+  try {
+    const result = await db.query(
+      `SELECT id, full_name, email, role, created_at
+       FROM users
+       WHERE id = $1`,
+      [req.user.userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: 'User not found',
+      });
+    }
+
+    return res.json({
+      user: result.rows[0],
+    });
+  } catch (error) {
+    console.error('Get current user error:', error.message);
+
+    return res.status(500).json({
+      message: 'Failed to get current user',
+    });
+  }
+});
+
+
 //Update the signed-in user's profile 
 router.put('/me', authenticateToken, async (req, res) => {
   try {

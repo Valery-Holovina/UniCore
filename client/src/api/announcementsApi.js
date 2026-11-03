@@ -1,4 +1,3 @@
-
 const API_URL = 'http://localhost:5001/api/announcements';
 
 export async function getAnnouncements(token) {
@@ -67,6 +66,23 @@ export async function deleteAnnouncement(token, id) {
 
   if (!response.ok) {
     throw new Error(data.message || 'Failed to delete announcement');
+  }
+
+  return data;
+}
+
+export async function deleteAllAnnouncements(token) {
+  const response = await fetch(`${API_URL}/all`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Failed to delete all announcements');
   }
 
   return data;

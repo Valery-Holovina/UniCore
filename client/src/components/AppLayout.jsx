@@ -1,15 +1,37 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchNotifications } from '../features/notifications/notificationsSlice';
 
 function AppLayout() {
-  const { user } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const { user, token } = useSelector((state) => state.auth);
+  const { items } = useSelector((state) => state.notifications);
+
+  
+useEffect(() => {
+  if (!token) return;
+  dispatch(fetchNotifications(token));
+
+  const intervalId = setInterval(() => {
+    dispatch(fetchNotifications(token));
+  }, 30000);
+
+  return () => clearInterval(intervalId);
+}, [dispatch, token]);
+
+
+  const unreadCount = items.filter(
+    (notification) => !notification.is_read
+  ).length;
 
   const links = [
     { label: 'Dashboard', to: '/dashboard', icon: '⌂' },
     { label: 'Announcements', to: '/announcements', icon: '▤' },
+    { label: 'Notifications', to: '/notifications', icon: '♧' },
     { label: 'Timetable', to: '/timetable', icon: '▦' },
     { label: 'Course materials', to: '/courses', icon: '▱' },
     { label: 'Grades', to: '/grades', icon: '✓' },
@@ -20,7 +42,9 @@ function AppLayout() {
   const visibleLinks =
     user?.role === 'manager'
       ? links.filter((link) =>
-          ['Dashboard', 'Announcements', 'Timetable', 'My profile'].includes(link.label)
+          ['Dashboard', 'Announcements', 'Notifications', 'Timetable', 'My profile'].includes(
+            link.label
+          )
         )
       : links;
 
@@ -51,7 +75,14 @@ function AppLayout() {
               <span className="app-nav-icon" aria-hidden="true">
                 {link.icon}
               </span>
-              {link.label}
+
+              <span>{link.label}</span>
+
+              {link.to === '/notifications' && unreadCount > 0 && (
+                <span className="notification-badge">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -92,6 +123,7 @@ function AppLayout() {
                 .charAt(0)
                 .toUpperCase()}
             </div>
+
             <div className="user-details">
               <strong>{user?.full_name || user?.name || 'User'}</strong>
               <span>{user?.role || 'Member'}</span>

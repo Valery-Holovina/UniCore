@@ -18,10 +18,13 @@ function authenticateToken(req, res, next) {
 
     next();
   } catch (error) {
-    return res.status(401).json({
-      message: 'Invalid or expired token',
-    });
-  }
-}
+  console.error('JWT verification failed:', error.name, error.message);
+
+  return res.status(401).json({
+    message: 'Invalid or expired token',
+    error: error.name,
+  });
+}}
+
 
 module.exports = authenticateToken;

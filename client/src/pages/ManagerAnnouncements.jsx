@@ -6,6 +6,7 @@ import {
   createAnnouncement,
   updateAnnouncement,
   deleteAnnouncement,
+  deleteAllAnnouncements,
 } from '../api/announcementsApi';
 
 const audiences = {
@@ -15,6 +16,13 @@ const audiences = {
   manager: { label: 'Managers', description: 'Administration only' },
 };
 
+const filters = [
+  { value: 'all', label: 'All announcements' },
+  { value: 'student', label: 'Students' },
+  { value: 'teacher', label: 'Teachers' },
+  { value: 'manager', label: 'Managers' },
+];
+
 function ManagerAnnouncements() {
   const { token } = useSelector((state) => state.auth);
 
@@ -23,8 +31,12 @@ function ManagerAnnouncements() {
   const [content, setContent] = useState('');
   const [targetRole, setTargetRole] = useState('all');
   const [editingId, setEditingId] = useState(null);
+  const [selectedFilter, setSelectedFilter] = useState('all');
+
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isDeletingAll, setIsDeletingAll] = useState(false);
+
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
@@ -106,6 +118,7 @@ function ManagerAnnouncements() {
 
     try {
       await deleteAnnouncement(token, announcement.id);
+
       setAnnouncements((current) =>
         current.filter((item) => item.id !== announcement.id)
       );
@@ -117,6 +130,40 @@ function ManagerAnnouncements() {
       setError(err.message || 'Could not delete the announcement.');
     }
   }
+
+  async function handleDeleteAll() {
+    if (announcements.length === 0) return;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete all ${announcements.length} announcements? This action cannot be undone.`
+    );
+
+    if (!confirmed) return;
+
+    setError('');
+    setMessage('');
+    setIsDeletingAll(true);
+
+    try {
+      await deleteAllAnnouncements(token);
+
+      setAnnouncements([]);
+      resetForm();
+      setSelectedFilter('all');
+
+      setMessage('All announcements have been deleted successfully.');
+    } catch (err) {
+      setError(err.message || 'Could not delete all announcements.');
+    } finally {
+      setIsDeletingAll(false);
+    }
+  }
+
+  const filteredAnnouncements = announcements.filter((announcement) => {
+  if (selectedFilter === 'all') return true;
+
+  return announcement.target_role === selectedFilter;
+});
 
   function formatDate(date) {
     if (!date) return 'Date unavailable';
@@ -130,28 +177,33 @@ function ManagerAnnouncements() {
 
   return (
     <div className="announcement-manager">
+
+      {error && (
+        <p className="announcement-feedback announcement-feedback-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {message && (
+        <p className="announcement-feedback announcement-feedback-success" role="status">
+          {message}
+        </p>
+      )}
+
       <section className="announcement-editor-section">
         <div className="announcement-section-heading">
           <div>
             <span className="section-eyebrow">COMMUNICATION CENTRE</span>
-            <h2>{editingId !== null ? 'Edit announcement' : 'Create an announcement'}</h2>
-            <p>Share important news and updates with your university community.</p>
+            <h2>
+              {editingId !== null ? 'Edit announcement' : 'Create an announcement'}
+            </h2>
+            <p>
+              Share important news and updates with your university community.
+            </p>
           </div>
 
           <span className="announcement-editor-mark" aria-hidden="true">✎</span>
         </div>
-
-        {error && (
-          <p className="announcement-feedback announcement-feedback-error" role="alert">
-            {error}
-          </p>
-        )}
-
-        {message && (
-          <p className="announcement-feedback announcement-feedback-success" role="status">
-            {message}
-          </p>
-        )}
 
         <div className="announcement-editor-grid">
           <form className="announcement-form" onSubmit={handleSubmit}>
@@ -161,7 +213,10 @@ function ManagerAnnouncements() {
             </div>
 
             <div className="announcement-field">
-              <label htmlFor="announcement-title">Announcement title <span>*</span></label>
+              <label htmlFor="announcement-title">
+                Announcement title <span>*</span>
+              </label>
+
               <input
                 id="announcement-title"
                 className="announcement-input"
@@ -171,6 +226,7 @@ function ManagerAnnouncements() {
                 placeholder="e.g. Important examination update"
                 required
               />
+
               <div className="announcement-field-footer">
                 <span>Choose a clear, descriptive title.</span>
                 <span>{title.length}/200</span>
@@ -178,7 +234,10 @@ function ManagerAnnouncements() {
             </div>
 
             <div className="announcement-field">
-              <label htmlFor="announcement-content">Message <span>*</span></label>
+              <label htmlFor="announcement-content">
+                Message <span>*</span>
+              </label>
+
               <textarea
                 id="announcement-content"
                 className="announcement-textarea"
@@ -188,6 +247,7 @@ function ManagerAnnouncements() {
                 placeholder="Write your announcement here. Include the important details and any actions people need to take."
                 required
               />
+
               <div className="announcement-field-footer">
                 <span>Keep the message clear and easy to understand.</span>
                 <span>{content.length} characters</span>
@@ -196,10 +256,13 @@ function ManagerAnnouncements() {
 
             <fieldset className="announcement-audience-field">
               <legend>Who should receive this?</legend>
+
               <div className="announcement-audience-options">
                 {Object.entries(audiences).map(([value, audience]) => (
                   <label
-                    className={`announcement-audience-option ${targetRole === value ? 'selected' : ''}`}
+                    className={`announcement-audience-option ${
+                      targetRole === value ? 'selected' : ''
+                    }`}
                     key={value}
                   >
                     <input
@@ -209,9 +272,11 @@ function ManagerAnnouncements() {
                       checked={targetRole === value}
                       onChange={() => setTargetRole(value)}
                     />
+
                     <span className="announcement-audience-radio" aria-hidden="true">
                       {targetRole === value ? '✓' : ''}
                     </span>
+
                     <span className="announcement-audience-copy">
                       <strong>{audience.label}</strong>
                       <span>{audience.description}</span>
@@ -230,8 +295,8 @@ function ManagerAnnouncements() {
                 {isSaving
                   ? 'Saving…'
                   : editingId !== null
-                    ? 'Save changes  →'
-                    : 'Publish announcement  →'}
+                    ? 'Save changes →'
+                    : 'Publish announcement →'}
               </button>
 
               {editingId !== null && (
@@ -257,23 +322,29 @@ function ManagerAnnouncements() {
                 <span className="announcement-preview-dot" />
                 LIVE PREVIEW
               </span>
-              <span className="announcement-preview-caption">How it will look</span>
+
+              <span className="announcement-preview-caption">
+                How it will look
+              </span>
             </div>
 
             <article className="announcement-preview-card">
               <div className="announcement-preview-accent" />
+
               <div className="announcement-preview-body">
                 <div className="announcement-preview-meta">
                   <span className={`announcement-audience-badge audience-${targetRole}`}>
                     {audiences[targetRole]?.label || 'Everyone'}
                   </span>
+
                   <span className="announcement-preview-date">Just now</span>
                 </div>
 
                 <h3>{title.trim() || 'Your announcement title'}</h3>
 
                 <p className={content.trim() ? '' : 'announcement-preview-placeholder'}>
-                  {content.trim() || 'Your message will appear here as you type. Use this preview to check the wording before publishing.'}
+                  {content.trim() ||
+                    'Your message will appear here as you type. Use this preview to check the wording before publishing.'}
                 </p>
 
                 <div className="announcement-preview-footer">
@@ -299,7 +370,9 @@ function ManagerAnnouncements() {
           <div>
             <span className="section-eyebrow">YOUR COMMUNICATIONS</span>
             <h2>Published announcements</h2>
-            <p>Review, edit, or remove previously published messages.</p>
+            <p>
+              Review, edit, or remove previously published messages.
+            </p>
           </div>
 
           <button
@@ -312,28 +385,82 @@ function ManagerAnnouncements() {
           </button>
         </div>
 
+        {/* MANAGER FILTERS */}
+        <div className="announcement-manager-controls">
+          <div className="announcement-filter-section">
+            <h3>Filter announcements</h3>
+
+            <div className="announcement-filters" role="group" aria-label="Filter announcements">
+              {filters.map((filter) => (
+                <button
+                  key={filter.value}
+                  type="button"
+                  className={`announcement-filter-button ${
+                    selectedFilter === filter.value ? 'active' : ''
+                  }`}
+                  onClick={() => setSelectedFilter(filter.value)}
+                  aria-pressed={selectedFilter === filter.value}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <button
+            className="announcement-delete-all-button"
+            type="button"
+            onClick={handleDeleteAll}
+            disabled={announcements.length === 0 || isDeletingAll || isLoading}
+          >
+            {isDeletingAll ? 'Deleting…' : 'Delete all announcements'}
+          </button>
+        </div>
+
+        <p className="announcement-filter-count">
+          Showing {filteredAnnouncements.length} of {announcements.length} announcements
+        </p>
+
         {isLoading ? (
-          <div className="announcement-list-empty">Loading announcements…</div>
-        ) : announcements.length === 0 ? (
+          <div className="announcement-list-empty">
+            Loading announcements…
+          </div>
+        ) : filteredAnnouncements.length === 0 ? (
           <div className="announcement-list-empty">
             <span className="announcement-empty-icon">▤</span>
-            <h3>No announcements yet</h3>
-            <p>Create your first announcement using the editor above.</p>
+            <h3>
+              {announcements.length === 0
+                ? 'No announcements yet'
+                : 'No matching announcements'}
+            </h3>
+            <p>
+              {announcements.length === 0
+                ? 'Create your first announcement using the editor above.'
+                : 'There are no announcements for this audience.'}
+            </p>
           </div>
         ) : (
           <div className="announcement-published-list">
-            {announcements.map((announcement) => (
-              <article className="announcement-published-card" key={announcement.id}>
+            {filteredAnnouncements.map((announcement) => (
+              <article
+                className="announcement-published-card"
+                key={announcement.id}
+              >
                 <div className="announcement-published-main">
                   <div className="announcement-published-meta">
                     <span className={`announcement-audience-badge audience-${announcement.target_role}`}>
-                      {audiences[announcement.target_role]?.label || announcement.target_role}
+                      {audiences[announcement.target_role]?.label ||
+                        announcement.target_role}
                     </span>
+
                     <span>{formatDate(announcement.created_at)}</span>
                   </div>
 
                   <h3>{announcement.title}</h3>
-                  <p className="announcement-published-content">{announcement.content}</p>
+
+                  <p className="announcement-published-content">
+                    {announcement.content}
+                  </p>
 
                   <div className="announcement-published-author">
                     Published by {announcement.created_by_name || 'University administration'}
@@ -348,6 +475,7 @@ function ManagerAnnouncements() {
                   >
                     Edit
                   </button>
+
                   <button
                     className="announcement-delete-button"
                     type="button"
@@ -366,3 +494,4 @@ function ManagerAnnouncements() {
 }
 
 export default ManagerAnnouncements;
+
