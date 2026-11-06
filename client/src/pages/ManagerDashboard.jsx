@@ -5,6 +5,7 @@ import {
   getUsers,
   updateUserRole,
   deleteUser,
+  sendStudentInvitation,
 } from '../api/managerApi';
 import ManagerAnnouncements from './ManagerAnnouncements';
 
@@ -15,6 +16,12 @@ function ManagerDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+
+  const [studentName, setStudentName] = useState('');
+const [studentEmail, setStudentEmail] = useState('');
+const [isSendingInvitation, setIsSendingInvitation] = useState(false);
+const [invitationMessage, setInvitationMessage] = useState('');
+const [invitationError, setInvitationError] = useState('');
 
   async function loadUsers() {
     setIsLoading(true);
@@ -78,6 +85,32 @@ function ManagerDashboard() {
     }
   }
 
+  async function handleSendInvitation(event) {
+  event.preventDefault();
+
+  setInvitationError('');
+  setInvitationMessage('');
+
+  setIsSendingInvitation(true);
+
+  try {
+    const result = await sendStudentInvitation(token, {
+      full_name: studentName.trim(),
+      email: studentEmail.trim(),
+    });
+
+    setInvitationMessage(
+      result.message || 'Invitation sent successfully!'
+    );
+
+    setStudentName('');
+    setStudentEmail('');
+  } catch (err) {
+    setInvitationError(err.message);
+  } finally {
+    setIsSendingInvitation(false);
+  }
+}
   const roleCounts = users.reduce(
     (counts, item) => {
       counts[item.role] = (counts[item.role] || 0) + 1;
@@ -145,6 +178,73 @@ function ManagerDashboard() {
           </article>
         </div>
       </section>
+
+      <section className="dashboard-section">
+  <div className="section-heading">
+    <div>
+      <span className="section-eyebrow">ACCOUNT REGISTRATION</span>
+      <h2>Invite a student</h2>
+    </div>
+    <p>Send an invitation to create a student account.</p>
+  </div>
+
+  <div className="dashboard-panel invitation-panel">
+    <form onSubmit={handleSendInvitation} className="invitation-form">
+      <div className="invitation-form-fields">
+        <div className="form-group">
+          <label htmlFor="student-name">Student's full name</label>
+          <input
+            id="student-name"
+            type="text"
+            value={studentName}
+            onChange={(event) => setStudentName(event.target.value)}
+            placeholder="Enter full name"
+            maxLength={100}
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="student-email">Student's email</label>
+          <input
+            id="student-email"
+            type="email"
+            value={studentEmail}
+            onChange={(event) => setStudentEmail(event.target.value)}
+            placeholder="student@example.com"
+            maxLength={254}
+            required
+          />
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        className="manager-refresh-button"
+        disabled={isSendingInvitation || !token}
+      >
+        {isSendingInvitation ? 'Sending invitation…' : 'Send invitation'}
+      </button>
+
+      {invitationError && (
+        <p className="manager-feedback manager-feedback-error" role="alert">
+          {invitationError}
+        </p>
+      )}
+
+      {invitationMessage && (
+        <p className="manager-feedback manager-feedback-success" role="status">
+          {invitationMessage}
+        </p>
+      )}
+    </form>
+
+    <p className="invitation-note">
+      The student will receive an email containing a registration link.
+      The link expires after 24 hours.
+    </p>
+  </div>
+</section>
 
       <section className="dashboard-section">
         <div className="section-heading">

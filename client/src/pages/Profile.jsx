@@ -9,14 +9,14 @@ function Profile() {
   const { user, token } = useSelector((state) => state.auth);
 
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
+  const email = user?.email || '';
+
   useEffect(() => {
     setFullName(user?.full_name || user?.fullName || user?.name || '');
-    setEmail(user?.email || '');
   }, [user]);
 
   if (!user) {
@@ -45,8 +45,8 @@ function Profile() {
     setError('');
     setMessage('');
 
-    if (!fullName.trim() || !email.trim()) {
-      setError('Please enter your name and email address.');
+    if (!fullName.trim()) {
+      setError('Please enter your name.');
       return;
     }
 
@@ -54,12 +54,10 @@ function Profile() {
 
     try {
       const updatedUser = await updateProfile(token, {
-        full_name: fullName,
-        email,
+        full_name: fullName.trim(),
       });
 
       setFullName(updatedUser.full_name);
-      setEmail(updatedUser.email);
       dispatch(updateUser(updatedUser));
 
       setMessage('Your profile has been updated successfully.');
@@ -72,7 +70,6 @@ function Profile() {
 
   function handleReset() {
     setFullName(user.full_name || user.fullName || user.name || '');
-    setEmail(user.email || '');
     setError('');
     setMessage('');
   }
@@ -88,13 +85,19 @@ function Profile() {
       </div>
 
       {error && (
-        <div className="announcement-feedback announcement-feedback-error" role="alert">
+        <div
+          className="announcement-feedback announcement-feedback-error"
+          role="alert"
+        >
           {error}
         </div>
       )}
 
       {message && (
-        <div className="announcement-feedback announcement-feedback-success" role="status">
+        <div
+          className="announcement-feedback announcement-feedback-success"
+          role="status"
+        >
           {message}
         </div>
       )}
@@ -108,7 +111,9 @@ function Profile() {
           </div>
 
           <h3>{fullName || 'Your name'}</h3>
-          <p className="profile-summary-email">{email || 'Your email'}</p>
+          <p className="profile-summary-email">
+            {email || 'Your email'}
+          </p>
 
           <span className={`profile-role-badge profile-role-${user.role || 'user'}`}>
             {role}
@@ -126,7 +131,7 @@ function Profile() {
           <div className="profile-card-heading">
             <div>
               <h3>Personal information</h3>
-              <p>Update the name and email associated with your account.</p>
+              <p>Update your name and view your registered email address.</p>
             </div>
             <span className="profile-details-icon" aria-hidden="true">◉</span>
           </div>
@@ -153,17 +158,14 @@ function Profile() {
               <input
                 id="profile-email"
                 type="email"
-                autoComplete="email"
-                maxLength={254}
                 value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  setMessage('');
-                }}
-                required
+                readOnly
+                aria-readonly="true"
+                autoComplete="email"
               />
               <span className="profile-field-hint">
-                Your email must be unique to your account.
+                Your email address cannot be changed from your profile.
+                Contact your university manager if it needs to be updated.
               </span>
             </div>
 
@@ -199,4 +201,5 @@ function Profile() {
 }
 
 export default Profile;
+
 

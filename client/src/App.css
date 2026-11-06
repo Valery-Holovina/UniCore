@@ -3197,3 +3197,70 @@
     width: 100%;
   }
 }
+
+.invitation-panel {
+  padding: 26px;
+}
+
+.invitation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.invitation-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.invitation-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.invitation-form label {
+  color: #302b35;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.invitation-form input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid #e5dfe4;
+  border-radius: 7px;
+  background: #fff;
+  color: #302b35;
+  font: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.invitation-form input:focus {
+  outline: none;
+  border-color: #762d4a;
+  box-shadow: 0 0 0 3px rgba(118, 45, 74, 0.1);
+}
+
+.invitation-form button {
+  align-self: flex-start;
+}
+
+.invitation-note {
+  margin: 18px 0 0;
+  color: #827985;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .invitation-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .invitation-form button {
+    width: 100%;
+  }
+}

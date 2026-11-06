@@ -52,3 +52,22 @@ export async function deleteUser(token, userId) {
 
   return data;
 }
+
+export async function sendStudentInvitation(token, invitationData) {
+  const response = await fetch(`${API_URL}/invitations`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(invitationData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Failed to send invitation');
+  }
+
+  return data;
+}

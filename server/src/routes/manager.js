@@ -1,10 +1,24 @@
 
 const express = require('express');
+const crypto = require('crypto');
 const pool = require('../config/db');
+const sendEmail = require('../config/email');
 const authenticateToken = require('../middleware/auth');
 const authorizeRole = require('../middleware/authorizeRole');
 
 const router = express.Router();
+
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]);
+}
+
 
 // Get all users — managers only
 router.get(
@@ -21,14 +35,14 @@ router.get(
 
       res.json({ users: result.rows });
     } catch (error) {
-      console.error('Error fetching users:', error);
+      console.error('Error fetching users:', error.message);
       res.status(500).json({ message: 'Failed to fetch users' });
     }
   }
 );
 
 
-// change roles - manager only
+// Change user roles — managers only
 router.patch(
   '/users/:id/role',
   authenticateToken,
@@ -41,15 +55,11 @@ router.patch(
       const allowedRoles = ['student', 'teacher', 'manager'];
 
       if (!Number.isInteger(Number(id)) || Number(id) < 1) {
-        return res.status(400).json({
-          message: 'Invalid user ID',
-        });
+        return res.status(400).json({ message: 'Invalid user ID' });
       }
 
       if (!allowedRoles.includes(role)) {
-        return res.status(400).json({
-          message: 'Invalid role',
-        });
+        return res.status(400).json({ message: 'Invalid role' });
       }
 
       const result = await pool.query(
@@ -61,9 +71,7 @@ router.patch(
       );
 
       if (result.rows.length === 0) {
-        return res.status(404).json({
-          message: 'User not found',
-        });
+        return res.status(404).json({ message: 'User not found' });
       }
 
       res.json({
@@ -71,7 +79,7 @@ router.patch(
         user: result.rows[0],
       });
     } catch (error) {
-      console.error('Error updating user role:', error);
+      console.error('Error updating user role:', error.message);
       res.status(500).json({
         message: 'Failed to update user role',
       });
@@ -80,35 +88,45 @@ router.patch(
 );
 
 
-// create users
+// Create and send a student invitation — managers only
 router.post(
-  '/users',
+  '/invitations',
   authenticateToken,
   authorizeRole('manager'),
   async (req, res) => {
     try {
-      const { full_name, email, password, role } = req.body;
+      const { full_name, email } = req.body;
 
-      if (!full_name || !email || !password || !role) {
+      if (
+        typeof full_name !== 'string' ||
+        typeof email !== 'string' ||
+        !full_name.trim() ||
+        !email.trim()
+      ) {
         return res.status(400).json({
-          message: 'All fields are required',
+          message: 'Student name and email are required',
         });
       }
 
-      if (password.length < 8) {
-        return res.status(400).json({
-          message: 'Password must be at least 8 characters long',
-        });
-      }
-
-      if (!['student', 'teacher'].includes(role)) {
-        return res.status(400).json({
-          message: 'Role must be student or teacher',
-        });
-      }
-
+      const normalizedName = full_name.trim();
       const normalizedEmail = email.trim().toLowerCase();
 
+      if (normalizedName.length > 100) {
+        return res.status(400).json({
+          message: 'Name must be 100 characters or fewer',
+        });
+      }
+
+      if (
+        normalizedEmail.length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
+      ) {
+        return res.status(400).json({
+          message: 'Please enter a valid email address',
+        });
+      }
+
+      
       const existingUser = await pool.query(
         'SELECT id FROM users WHERE email = $1',
         [normalizedEmail]
@@ -116,42 +134,115 @@ router.post(
 
       if (existingUser.rows.length > 0) {
         return res.status(409).json({
-          message: 'Email is already registered',
+          message: 'An account with this email already exists',
         });
       }
 
-      const bcrypt = require('bcryptjs');
-      const passwordHash = await bcrypt.hash(password, 12);
+      const invitationToken = crypto.randomBytes(32).toString('hex');
 
-      const result = await pool.query(
-        `INSERT INTO users (full_name, email, password_hash, role)
-         VALUES ($1, $2, $3, $4)
-         RETURNING id, full_name, email, role, created_at`,
-        [full_name.trim(), normalizedEmail, passwordHash, role]
+     
+      const tokenHash = crypto
+        .createHash('sha256')
+        .update(invitationToken)
+        .digest('hex');
+
+      const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+      
+      await pool.query(
+        `INSERT INTO invitations
+           (full_name, email, role, token_hash, expires_at, created_by)
+         VALUES ($1, $2, 'student', $3, $4, $5)
+         ON CONFLICT (email)
+         DO UPDATE SET
+           full_name = EXCLUDED.full_name,
+           role = 'student',
+           token_hash = EXCLUDED.token_hash,
+           expires_at = EXCLUDED.expires_at,
+           created_by = EXCLUDED.created_by,
+           created_at = CURRENT_TIMESTAMP`,
+        [
+          normalizedName,
+          normalizedEmail,
+          tokenHash,
+          expiresAt,
+          req.user.userId,
+        ]
       );
 
-      res.status(201).json({
-        message: 'User created successfully',
-        user: result.rows[0],
-      });
-    } catch (error) {
-      console.error('Error creating user:', error);
+      const clientUrl = (
+        process.env.CLIENT_URL || 'http://localhost:5173'
+      ).replace(/\/+$/, '');
 
-      if (error.code === '23505') {
-        return res.status(409).json({
-          message: 'Email is already registered',
+      const invitationLink =
+        `${clientUrl}/register?token=${invitationToken}`;
+
+      const safeName = escapeHtml(normalizedName);
+
+      try {
+        await sendEmail({
+          to: normalizedEmail,
+          subject: 'Your invitation to UniCore',
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 30px auto; padding: 30px; border: 1px solid #e8e3e7; border-radius: 12px; color: #302b35;">
+              <h1 style="color: #762d4a;">Welcome to UniCore!</h1>
+
+              <p>Hello ${safeName},</p>
+
+              <p>You have been invited to create your student account on UniCore.</p>
+
+              <p>Click the button below to choose your password and activate your account.</p>
+
+              <a href="${invitationLink}"
+                 style="display: inline-block; padding: 13px 24px; background-color: #762d4a; color: white; text-decoration: none; border-radius: 7px; font-weight: bold;">
+                Create my account
+              </a>
+
+              <p style="margin-top: 25px; font-size: 14px; color: #756d78;">
+                This invitation expires in 24 hours and can only be used once.
+              </p>
+
+              <p style="font-size: 13px; color: #827985;">
+                If you did not expect this invitation, you can ignore this email.
+              </p>
+
+              <hr style="border: none; border-top: 1px solid #e8e3e7; margin: 25px 0;">
+
+              <p style="font-size: 12px; color: #827985;">UniCore — Your university portal</p>
+            </div>
+          `,
         });
+      } catch (emailError) {
+        await pool.query(
+          `DELETE FROM invitations
+           WHERE email = $1 AND token_hash = $2`,
+          [normalizedEmail, tokenHash]
+        );
+
+        throw emailError;
       }
 
-      res.status(500).json({
-        message: 'Failed to create user',
+      return res.status(201).json({
+        message: 'Invitation sent successfully',
+        invitation: {
+          full_name: normalizedName,
+          email: normalizedEmail,
+          role: 'student',
+          expires_at: expiresAt,
+        },
+      });
+    } catch (error) {
+      console.error('Error creating invitation:', error.message);
+
+      return res.status(500).json({
+        message: 'Failed to create and send invitation',
       });
     }
   }
 );
 
 
-// delete user
+// Delete user — managers only
 router.delete(
   '/users/:id',
   authenticateToken,
@@ -166,7 +257,6 @@ router.delete(
         });
       }
 
-      // Prevent a manager from deleting their own account
       if (id === req.user.userId) {
         return res.status(400).json({
           message: 'You cannot delete your own account',
@@ -191,14 +281,13 @@ router.delete(
         user: result.rows[0],
       });
     } catch (error) {
-      console.error('Error deleting user:', error);
+      console.error('Error deleting user:', error.message);
       res.status(500).json({
         message: 'Failed to delete user',
       });
     }
   }
 );
-
 
 
 module.exports = router;

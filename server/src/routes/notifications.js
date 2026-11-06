@@ -8,7 +8,7 @@ const authenticateToken = require('../middleware/auth');
 // Get notifications for the logged-in user
 router.get('/', authenticateToken, async (req, res) => {
   try {
-    // Support either common JWT ID property
+    
     const userId = req.user.id ?? req.user.userId;
 
     if (!userId) {

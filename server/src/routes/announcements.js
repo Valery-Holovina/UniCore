@@ -123,7 +123,7 @@ router.post(
   }
 );
 
-// EDIT announcement
+
 router.patch(
   '/:id',
   authenticateToken,
@@ -193,8 +193,7 @@ router.patch(
   }
 );
 
-// DELETE ALL announcements — managers only
-// Keep this route BEFORE DELETE /:id.
+
 router.delete(
   '/all',
   authenticateToken,
