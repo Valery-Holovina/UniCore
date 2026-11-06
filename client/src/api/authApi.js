@@ -70,3 +70,40 @@ export async function getCurrentUser(token) {
 
   return data.user;
 }
+// Request a password reset email
+export async function requestPasswordReset(email) {
+  const response = await fetch(`${API_URL}/forgot-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ email }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Failed to request password reset');
+  }
+
+  return data;
+}
+
+// Reset password with email token
+export async function resetPassword(token, password) {
+  const response = await fetch(`${API_URL}/reset-password`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ token, password }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Failed to reset password');
+  }
+
+  return data;
+}

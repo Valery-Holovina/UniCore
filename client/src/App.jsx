@@ -27,6 +27,8 @@ import ManagerAnnouncements from './pages/ManagerAnnouncements.jsx';
 import './App.css';
 import Timetable from './pages/Timetable.jsx';
 import Notifications from './pages/Notifications.jsx';
+import ForgotPassword from './pages/ForgotPassword.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
 
 function App() {
   const dispatch = useDispatch();
@@ -52,6 +54,8 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>

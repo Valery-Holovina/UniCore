@@ -3264,3 +3264,21 @@
     width: 100%;
   }
 }
+.auth-forgot-link {
+  color: #2067ca;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-forgot-link:hover {
+  color: #26496e;
+  text-decoration: underline;
+}
+.auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
