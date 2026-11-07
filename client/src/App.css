@@ -758,7 +758,7 @@
 }
 
 .manager-role-select:disabled {
-  background: var(--surface-muted);
+  background-color: var(--surface-muted);
   cursor: not-allowed;
 }
 
@@ -945,7 +945,7 @@
   width: 100%;
   border: 1px solid #d9dee7;
   border-radius: 10px;
-  background: #fff;
+  background-color: #fff;
   color: var(--text-h);
   font-size: 0.94rem;
   transition: border-color 0.2s, box-shadow 0.2s;

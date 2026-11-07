@@ -79,6 +79,32 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+/* Custom dropdown arrow with proper spacing from the edge */
+select.announcement-input,
+select.manager-role-select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%23788294' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 12px;
+  cursor: pointer;
+}
+
+select.announcement-input {
+  padding-right: 42px;
+  background-position: right 16px center;
+}
+
+select.manager-role-select {
+  padding-right: 32px;
+  background-position: right 11px center;
+}
+
+select.announcement-input:disabled,
+select.manager-role-select:disabled {
+  cursor: not-allowed;
+}
+
 a {
   color: var(--burgundy);
 }
