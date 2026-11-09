@@ -42,7 +42,7 @@ useEffect(() => {
   const visibleLinks =
     user?.role === 'manager'
       ? links.filter((link) =>
-          ['Dashboard', 'Announcements', 'Notifications', 'Timetable', 'My profile'].includes(
+          ['Dashboard', 'Announcements', 'Notifications', 'Timetable', 'Grades', 'My profile'].includes(
             link.label
           )
         )

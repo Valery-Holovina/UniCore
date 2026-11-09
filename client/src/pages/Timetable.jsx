@@ -414,7 +414,7 @@ function Timetable() {
                               <span className="tt-lesson-details">{details}</span>
                             )}
 
-                            {isManager && (
+                            {isManager && new Date(lesson.starts_at) > now && (
                               <button
                                 className="tt-lesson-remove"
                                 type="button"
