@@ -2,6 +2,7 @@ const express = require('express');
 const pool = require('../config/db');
 const authenticateToken = require('../middleware/auth');
 const authorizeRole = require('../middleware/authorizeRole');
+const { evaluateAchievements } = require('../services/achievements');
 
 const router = express.Router();
 
@@ -287,6 +288,12 @@ router.put(
          RETURNING id, value`,
         [lessonId, studentId, req.user.userId, value]
       );
+
+      try {
+        await evaluateAchievements(studentId);
+      } catch (achievementError) {
+        console.error('Achievement check error:', achievementError.message);
+      }
 
       res.json({
         message: 'Grade saved successfully',

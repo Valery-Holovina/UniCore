@@ -6,6 +6,10 @@ const db = require('../config/db');
 const jwt = require('jsonwebtoken');
 const authenticateToken = require('../middleware/auth');
 const sendEmail = require('../config/email');
+const {
+  recordLogin,
+  evaluateAchievements,
+} = require('../services/achievements');
 
 const router = express.Router();
 
@@ -249,6 +253,15 @@ router.post('/login', async (req, res) => {
       return res.status(500).json({
         message: 'Server configuration error',
       });
+    }
+
+    if (user.role === 'student') {
+      try {
+        await recordLogin(user.id);
+        await evaluateAchievements(user.id);
+      } catch (achievementError) {
+        console.error('Achievement check error:', achievementError.message);
+      }
     }
 
     const token = jwt.sign(

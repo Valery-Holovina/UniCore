@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import {
   getGradeGroups,
@@ -6,6 +6,7 @@ import {
   getLessonGrades,
   saveGrade,
 } from '../api/gradesApi';
+import CornerToast from '../components/CornerToast';
 
 const GRADE_VALUES = Array.from({ length: 12 }, (_, index) => index + 1);
 
@@ -32,6 +33,7 @@ function TeacherGrades() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState(null);
+  const toastCounter = useRef(0);
 
   useEffect(() => {
     if (!token) return;
@@ -46,14 +48,6 @@ function TeacherGrades() {
 
     loadGroups();
   }, [token]);
-
-  useEffect(() => {
-    if (!message) return;
-
-    const timeoutId = setTimeout(() => setMessage(null), 4000);
-
-    return () => clearTimeout(timeoutId);
-  }, [message]);
 
   async function handleGroupChange(value) {
     setGroupId(value);
@@ -120,7 +114,11 @@ function TeacherGrades() {
         return next;
       });
 
-      setMessage({ text: `Grade saved for ${student.full_name}.` });
+      toastCounter.current += 1;
+      setMessage({
+        id: toastCounter.current,
+        text: `Grade saved for ${student.full_name}.`,
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -195,18 +193,27 @@ function TeacherGrades() {
       )}
 
       {message && (
-        <div className="grades-toast" role="status">
-          <span className="grades-toast-icon" aria-hidden="true">✓</span>
-          <p>{message.text}</p>
-          <button
-            className="grades-toast-close"
-            type="button"
-            onClick={() => setMessage(null)}
-            aria-label="Dismiss notification"
-          >
-            ×
-          </button>
-        </div>
+        <CornerToast
+          key={message.id}
+          className="grades-toast"
+          duration={4000}
+          onClose={() => setMessage(null)}
+        >
+          {(close) => (
+            <>
+              <span className="grades-toast-icon" aria-hidden="true">✓</span>
+              <p>{message.text}</p>
+              <button
+                className="grades-toast-close"
+                type="button"
+                onClick={close}
+                aria-label="Dismiss notification"
+              >
+                ×
+              </button>
+            </>
+          )}
+        </CornerToast>
       )}
 
       {lessonId && (

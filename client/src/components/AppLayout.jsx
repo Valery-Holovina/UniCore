@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchNotifications } from '../features/notifications/notificationsSlice';
+import AchievementToasts from './AchievementToasts';
 
 function AppLayout() {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ useEffect(() => {
   const visibleLinks =
     user?.role === 'manager'
       ? links.filter((link) =>
-          ['Dashboard', 'Announcements', 'Notifications', 'Timetable', 'Grades', 'My profile'].includes(
+          ['Dashboard', 'Announcements', 'Notifications', 'Timetable', 'Grades', 'Achievements', 'My profile'].includes(
             link.label
           )
         )
@@ -134,6 +135,8 @@ useEffect(() => {
         <main className="app-content">
           <Outlet />
         </main>
+
+        <AchievementToasts />
       </div>
     </div>
   );

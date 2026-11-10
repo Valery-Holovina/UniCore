@@ -4,6 +4,7 @@ const router = express.Router();
 
 const db = require('../config/db');
 const authenticateToken = require('../middleware/auth');
+const { evaluateAchievements } = require('../services/achievements');
 
 // Get notifications for the logged-in user
 router.get('/', authenticateToken, async (req, res) => {
@@ -59,6 +60,14 @@ router.patch('/:id/read', authenticateToken, async (req, res) => {
       return res.status(404).json({
         message: 'Notification not found',
       });
+    }
+
+    if (req.user.role === 'student') {
+      try {
+        await evaluateAchievements(userId);
+      } catch (achievementError) {
+        console.error('Achievement check error:', achievementError.message);
+      }
     }
 
     res.json({ notification: result.rows[0] });

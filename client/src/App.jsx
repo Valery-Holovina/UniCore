@@ -31,6 +31,7 @@ import ForgotPassword from './pages/ForgotPassword.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
 import Home from './pages/Home.jsx';
 import Grades from './pages/Grades.jsx';
+import Achievements from './pages/Achievements.jsx';
 
 function App() {
   const dispatch = useDispatch();
@@ -77,6 +78,7 @@ function App() {
             />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/grades" element={<Grades />} />
+            <Route path="/achievements" element={<Achievements />} />
 
             <Route
               path="/announcements"

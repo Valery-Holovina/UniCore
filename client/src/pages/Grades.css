@@ -83,7 +83,6 @@
   background: #f0faf5;
   color: #216b50;
   box-shadow: var(--shadow-md);
-  animation: grades-toast-in 0.25s ease-out;
 }
 
 .grades-toast p {
@@ -121,28 +120,10 @@
   background: rgba(39, 131, 101, 0.14);
 }
 
-@keyframes grades-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 760px) {
   .grades-toast {
     right: 16px;
     left: 16px;
     max-width: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grades-toast {
-    animation: none;
   }
 }
