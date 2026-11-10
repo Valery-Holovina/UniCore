@@ -92,34 +92,11 @@ function TeacherDashboard() {
         </div>
       </section>
 
-      <section className="dashboard-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-eyebrow">YOUR WORK</span>
-            <h2>Teaching overview</h2>
-          </div>
-        </div>
-
-        <div className="study-grid">
-          <article className="study-card">
-            <span className="study-card-icon">▱</span>
-            <h3>My courses</h3>
-            <p>Your assigned teaching courses will appear here when course data is connected.</p>
-          </article>
-
-          <article className="study-card">
-            <span className="study-card-icon">◷</span>
-            <h3>Assignments</h3>
-            <p>Assignment creation and management will be available here when implemented.</p>
-          </article>
-
-          <article className="study-card">
-            <span className="study-card-icon">◇</span>
-            <h3>Student results</h3>
-            <p>Student grades and progress will appear here when results are connected.</p>
-          </article>
-        </div>
-      </section>
+      <footer className="dashboard-footer">
+  <span>UniCore</span>
+ <span>Learning & Academic Community</span>
+  <span>© 2026 UniCore. All rights reserved.</span>
+</footer>
     </div>
   );
 }

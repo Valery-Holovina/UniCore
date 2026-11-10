@@ -91,34 +91,13 @@ function StudentDashboard() {
         </div>
       </section>
 
-      <section className="dashboard-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-eyebrow">COMING UP</span>
-            <h2>Your studies</h2>
-          </div>
-        </div>
+      
+     <footer className="dashboard-footer">
+  <span>UniCore</span>
+ <span>Learning & Academic Community</span>
+  <span>© 2026 UniCore. All rights reserved.</span>
+</footer>
 
-        <div className="study-grid">
-          <article className="study-card">
-            <span className="study-card-icon">▱</span>
-            <h3>My courses</h3>
-            <p>Your enrolled courses will appear here when course data is connected.</p>
-          </article>
-
-          <article className="study-card">
-            <span className="study-card-icon">◷</span>
-            <h3>My assignments</h3>
-            <p>Assignment deadlines and tasks will appear here when available.</p>
-          </article>
-
-          <article className="study-card">
-            <span className="study-card-icon">◇</span>
-            <h3>Academic progress</h3>
-            <p>Your grades and academic progress will appear here when connected.</p>
-          </article>
-        </div>
-      </section>
     </div>
   );
 }

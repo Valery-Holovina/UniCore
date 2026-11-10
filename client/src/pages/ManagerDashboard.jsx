@@ -8,6 +8,7 @@ import {
   sendStudentInvitation,
 } from '../api/managerApi';
 import ManagerAnnouncements from './ManagerAnnouncements';
+import './footer.css'
 
 function ManagerDashboard() {
   const { user, token } = useSelector((state) => state.auth);
@@ -261,28 +262,15 @@ const [invitationError, setInvitationError] = useState('');
 
       
 
-      <section className="dashboard-section">
-        <div className="section-heading">
-          <div>
-            <span className="section-eyebrow">FUTURE DEVELOPMENT</span>
-            <h2>More management tools</h2>
-          </div>
-        </div>
+      
 
-        <div className="study-grid">
-          <article className="study-card">
-            <span className="study-card-icon">▤</span>
-            <h3>Course management</h3>
-            <p>Course administration can be added when course management is implemented.</p>
-          </article>
+<footer className="dashboard-footer">
+  <span>UniCore</span>
+  <span>University Management Workspace</span>
+  <span>© 2026 UniCore. All rights reserved.</span>
+</footer>
 
-          <article className="study-card">
-            <span className="study-card-icon">◷</span>
-            <h3>University activity</h3>
-            <p>University-wide activity statistics can be added when relevant data is available.</p>
-          </article>
-        </div>
-      </section>
+
     </div>
   );
 }
