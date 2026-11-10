@@ -1,0 +1,80 @@
+
+/* ===== User Management Search ===== */
+
+.manager-user-search {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  margin: 0;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+}
+
+.manager-user-search label {
+  flex: 0 0 auto;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.manager-user-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 15px 0 42px;
+  box-sizing: border-box;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+
+  background-color: var(--bg);
+  border: 1px solid var(--border, #dedee5);
+  border-radius: 9px;
+  outline: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238b8b96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 17px;
+
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.manager-user-search input::placeholder {
+  color: #9999a3;
+}
+
+.manager-user-search input:hover {
+  border-color: #b8b8c2;
+}
+
+.manager-user-search input:focus {
+  border-color: #9999a3;
+  background-color: #fff;
+  box-shadow: 0 0 0 2px rgba(80, 80, 90, 0.07);
+}
+
+@media (max-width: 600px) {
+  .manager-user-search {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px 18px;
+  }
+
+  .manager-user-search label {
+    white-space: normal;
+  }
+
+  .manager-user-search input {
+    width: 100%;
+  }
+}
+
+

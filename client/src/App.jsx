@@ -32,6 +32,7 @@ import ResetPassword from './pages/ResetPassword.jsx';
 import Home from './pages/Home.jsx';
 import Grades from './pages/Grades.jsx';
 import Achievements from './pages/Achievements.jsx';
+import UserManagement from './pages/UserManagement.jsx';
 
 function App() {
   const dispatch = useDispatch();
@@ -66,6 +67,14 @@ function App() {
               path="/dashboard"
               element={<RoleBasedDashboard />}
             />
+            <Route
+  path="/manager/users"
+  element={
+    user?.role === 'manager'
+      ? <UserManagement />
+      : <Navigate to="/dashboard" replace />
+  }
+/>
 
             <Route
               path="/profile"

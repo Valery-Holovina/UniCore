@@ -6,7 +6,7 @@ import { fetchNotifications } from '../features/notifications/notificationsSlice
 import AchievementToasts from './AchievementToasts';
 import { logoutSession } from '../features/auth/authSlice';
 import '../components/LogoutButton.css';
-
+import UserManagement from '../pages/UserManagement.jsx';
 
 function AppLayout() {
   const dispatch = useDispatch();
@@ -41,17 +41,25 @@ useEffect(() => {
     { label: 'Course materials', to: '/courses', icon: '▱' },
     { label: 'Grades', to: '/grades', icon: '✓' },
     { label: 'Achievements', to: '/achievements', icon: '◇' },
+    { label: 'User Management', to: '/manager/users', icon: '♙' },
     { label: 'My profile', to: '/profile', icon: '○' },
   ];
 
   const visibleLinks =
-    user?.role === 'manager'
-      ? links.filter((link) =>
-          ['Dashboard', 'Announcements', 'Notifications', 'Timetable', 'Grades', 'Achievements', 'My profile'].includes(
-            link.label
-          )
-        )
-      : links;
+  user?.role === 'manager'
+    ? links.filter((link) =>
+        [
+          'Dashboard',
+          'Announcements',
+          'Notifications',
+          'Timetable',
+          'Grades',
+          'Achievements',
+          'My profile',
+          'User Management',
+        ].includes(link.label)
+      )
+    : links.filter((link) => link.label !== 'User Management');
 
     const handleLogout = async () => {
   try {

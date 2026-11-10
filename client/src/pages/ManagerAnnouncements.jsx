@@ -385,7 +385,7 @@ function ManagerAnnouncements() {
           </button>
         </div>
 
-        {/* MANAGER FILTERS */}
+       
         <div className="announcement-manager-controls">
           <div className="announcement-filter-section">
             <h3>Filter announcements</h3>
