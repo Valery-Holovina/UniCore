@@ -324,17 +324,17 @@ router.post('/forgot-password', async (req, res) => {
       [normalizedEmail]
     );
 
-    // Do not reveal whether an account exists
+
     if (result.rows.length === 0) {
       return res.json({ message: genericMessage });
     }
 
     const user = result.rows[0];
 
-    // Generate a secure, random token
+    
     const resetToken = crypto.randomBytes(32).toString('hex');
 
-    // Store only the SHA-256 hash
+  
     const tokenHash = crypto
       .createHash('sha256')
       .update(resetToken)
@@ -394,7 +394,6 @@ router.post('/forgot-password', async (req, res) => {
     } catch (emailError) {
       console.error('Password reset email error:', emailError.message);
 
-      // Remove the token if the email could not be sent
       await db.query(
         `DELETE FROM password_reset_tokens
          WHERE user_id = $1 AND token_hash = $2`,
@@ -496,6 +495,35 @@ router.post('/reset-password', async (req, res) => {
   }
 });
 
+
+// Get the currently signed-in user's profile
+router.get('/me', authenticateToken, async (req, res) => {
+  try {
+    const result = await db.query(
+      `SELECT id, full_name, email, role, created_at
+       FROM users
+       WHERE id = $1`,
+      [req.user.userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        message: 'User not found',
+      });
+    }
+
+    return res.json({
+      user: result.rows[0],
+    });
+
+  } catch (error) {
+    console.error('Get current user error:', error.message);
+
+    return res.status(500).json({
+      message: 'Failed to retrieve user',
+    });
+  }
+});
 // Update the signed-in user's profile
 router.put('/me', authenticateToken, async (req, res) => {
   try {
