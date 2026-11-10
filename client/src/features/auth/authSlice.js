@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
   loginUser,
   getCurrentUser,
+  logoutUser,
 } from '../../api/authApi.js';
 
 
@@ -37,6 +38,21 @@ export const restoreSession = createAsyncThunk(
   }
 );
 
+export const logoutSession = createAsyncThunk(
+  'auth/logoutSession',
+  async (_, { getState, rejectWithValue }) => {
+    const token = getState().auth.token;
+
+    if (!token) return;
+
+    try {
+      await logoutUser(token);
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
 
 const initialState = {
   user: null,
@@ -58,10 +74,12 @@ const authSlice = createSlice({
       state.error = null;
     },
 
-    logout: (state) => {
+   logout: (state) => {
   state.user = null;
   state.token = null;
   state.isAuthenticated = false;
+  state.isLoading = false;
+  state.isInitializing = false;
   state.error = null;
 
   localStorage.removeItem('user');
@@ -119,8 +137,32 @@ updateUser: (state, action) => {
   state.user = null;
   state.token = null;
   state.isAuthenticated = false;
-});
+})
 
+
+// for logout
+.addCase(logoutSession.fulfilled, (state) => {
+  state.user = null;
+  state.token = null;
+  state.isAuthenticated = false;
+  state.isLoading = false;
+  state.isInitializing = false;
+  state.error = null;
+
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+})
+.addCase(logoutSession.rejected, (state) => {
+  state.user = null;
+  state.token = null;
+  state.isAuthenticated = false;
+  state.isLoading = false;
+  state.isInitializing = false;
+  state.error = null;
+
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+});
 
       
 

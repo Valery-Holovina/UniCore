@@ -164,8 +164,7 @@ function Profile() {
                 autoComplete="email"
               />
               <span className="profile-field-hint">
-                Your email address cannot be changed from your profile.
-                Contact your university manager if it needs to be updated.
+                Your email address cannot be changed.
               </span>
             </div>
 

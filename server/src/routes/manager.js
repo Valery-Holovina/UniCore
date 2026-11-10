@@ -58,17 +58,20 @@ router.patch(
         return res.status(400).json({ message: 'Invalid user ID' });
       }
 
-      if (!allowedRoles.includes(role)) {
-        return res.status(400).json({ message: 'Invalid role' });
-      }
+      if (Number(id) === req.user.userId) {
+  return res.status(400).json({
+    message: 'You cannot change your own role',
+  });
+}
 
       const result = await pool.query(
-        `UPDATE users
-         SET role = $1
-         WHERE id = $2
-         RETURNING id, full_name, email, role, created_at`,
-        [role, Number(id)]
-      );
+  `UPDATE users
+   SET role = $1,
+       token_version = token_version + 1
+   WHERE id = $2
+   RETURNING id, full_name, email, role, created_at`,
+  [role, Number(id)]
+);
 
       if (result.rows.length === 0) {
         return res.status(404).json({ message: 'User not found' });

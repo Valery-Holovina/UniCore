@@ -1,9 +1,12 @@
 
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchNotifications } from '../features/notifications/notificationsSlice';
 import AchievementToasts from './AchievementToasts';
+import { logoutSession } from '../features/auth/authSlice';
+import '../components/LogoutButton.css';
+
 
 function AppLayout() {
   const dispatch = useDispatch();
@@ -11,6 +14,7 @@ function AppLayout() {
 
   const { user, token } = useSelector((state) => state.auth);
   const { items } = useSelector((state) => state.notifications);
+  const navigate = useNavigate();
 
   
 useEffect(() => {
@@ -48,6 +52,17 @@ useEffect(() => {
           )
         )
       : links;
+
+    const handleLogout = async () => {
+  try {
+    await dispatch(logoutSession()).unwrap();
+  } catch (error) {
+    console.error('Logout error:', error);
+  } finally {
+    setMenuOpen(false);
+    navigate('/login', { replace: true });
+  }
+};
 
   return (
     <div className="app-layout">
@@ -89,9 +104,18 @@ useEffect(() => {
         </nav>
 
         <div className="sidebar-footer">
-          <span className="status-dot" />
-          University workspace
-        </div>
+  <div>
+    <span className="status-dot" /> University workspace
+  </div>
+
+  <button
+    type="button"
+    className="logout-button"
+    onClick={handleLogout}
+  >
+    Log out
+  </button>
+</div>
       </aside>
 
       {menuOpen && (

@@ -70,13 +70,7 @@ router.post(
         });
       }
 
-      const creatorId = req.user.id ?? req.user.userId;
-
-      if (!creatorId) {
-        return res.status(401).json({
-          message: 'User ID missing from authentication token',
-        });
-      }
+      const creatorId = req.user.userId;
 
       const result = await pool.query(
         `WITH new_announcement AS (

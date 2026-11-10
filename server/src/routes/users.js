@@ -222,7 +222,7 @@ router.post('/login', async (req, res) => {
     const normalizedEmail = email.trim().toLowerCase();
 
     const result = await db.query(
-      `SELECT id, full_name, email, password_hash, role
+      `SELECT id, full_name, email, password_hash, role, token_version
        FROM users
        WHERE email = $1`,
       [normalizedEmail]
@@ -264,14 +264,15 @@ router.post('/login', async (req, res) => {
       }
     }
 
-    const token = jwt.sign(
-      {
-        userId: user.id,
-        role: user.role,
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: '1h' }
-    );
+   const token = jwt.sign(
+  {
+    userId: user.id,
+    role: user.role,
+    tokenVersion: user.token_version,
+  },
+  process.env.JWT_SECRET,
+  { expiresIn: '1h' }
+);
 
     return res.json({
       message: 'Login successful',
@@ -461,11 +462,12 @@ router.post('/reset-password', async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 12);
 
     await client.query(
-      `UPDATE users
-       SET password_hash = $1
-       WHERE id = $2`,
-      [passwordHash, userId]
-    );
+  `UPDATE users
+   SET password_hash = $1,
+       token_version = token_version + 1
+   WHERE id = $2`,
+  [passwordHash, userId]
+);
 
     await client.query(
       'DELETE FROM password_reset_tokens WHERE user_id = $1',
@@ -571,6 +573,28 @@ router.put('/me', authenticateToken, async (req, res) => {
 
     return res.status(500).json({
       message: 'Failed to update profile',
+    });
+  }
+});
+
+// Logout and invalidate all active sessions
+router.post('/logout', authenticateToken, async (req, res) => {
+  try {
+    await db.query(
+      `UPDATE users
+       SET token_version = token_version + 1
+       WHERE id = $1`,
+      [req.user.userId]
+    );
+
+    return res.json({
+      message: 'Logged out successfully',
+    });
+  } catch (error) {
+    console.error('Logout error:', error.message);
+
+    return res.status(500).json({
+      message: 'Could not log out',
     });
   }
 });

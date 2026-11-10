@@ -10,14 +10,9 @@ const { evaluateAchievements } = require('../services/achievements');
 router.get('/', authenticateToken, async (req, res) => {
   try {
     
-    const userId = req.user.id ?? req.user.userId;
+   const userId = req.user.userId;
 
-    if (!userId) {
-      return res.status(401).json({
-        message: 'User ID missing from authentication token',
-        decodedUser: req.user,
-      });
-    }
+    
 
     const result = await db.query(
       `SELECT id, title, message, type, is_read, created_at

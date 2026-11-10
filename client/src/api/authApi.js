@@ -107,3 +107,21 @@ export async function resetPassword(token, password) {
 
   return data;
 }
+
+// Logout
+export async function logoutUser(token) {
+  const response = await fetch(`${API_URL}/logout`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Logout failed');
+  }
+
+  return data;
+}
