@@ -11,6 +11,7 @@ const managerRouter = require('./routes/manager');
 const announcementsRouter = require('./routes/announcements');
 const lessonsRouter = require('./routes/lessons');
 const groupsRouter = require('./routes/groups');
+const gradesRouter = require('./routes/grades');
 const notificationsRoutes = require('./routes/notifications');
 
 const app = express();
@@ -27,6 +28,7 @@ app.use('/api/manager', managerRouter);
 app.use('/api/announcements', announcementsRouter);
 app.use('/api/lessons', lessonsRouter);
 app.use('/api/groups', groupsRouter);
+app.use('/api/grades', gradesRouter);
 app.use('/api/notifications', notificationsRoutes);
 
 

@@ -167,6 +167,13 @@ router.post(
         return res.status(400).json({ message: 'Group not found' });
       }
 
+      await pool.query(
+        `INSERT INTO teacher_groups (teacher_id, group_id)
+         VALUES ($1, $2)
+         ON CONFLICT DO NOTHING`,
+        [teacherId, groupId]
+      );
+
       const result = await pool.query(
         `INSERT INTO lessons
            (group_id, teacher_id, subject, room, starts_at, ends_at)
@@ -207,12 +214,25 @@ router.delete(
       }
 
       const result = await pool.query(
-        'DELETE FROM lessons WHERE id = $1 RETURNING id',
+        `DELETE FROM lessons
+         WHERE id = $1 AND starts_at > CURRENT_TIMESTAMP
+         RETURNING id`,
         [id]
       );
 
       if (result.rows.length === 0) {
-        return res.status(404).json({ message: 'Lesson not found' });
+        const existing = await pool.query(
+          'SELECT id FROM lessons WHERE id = $1',
+          [id]
+        );
+
+        if (existing.rows.length === 0) {
+          return res.status(404).json({ message: 'Lesson not found' });
+        }
+
+        return res.status(409).json({
+          message: 'A lesson that has already started cannot be removed',
+        });
       }
 
       res.json({ message: 'Lesson removed successfully' });

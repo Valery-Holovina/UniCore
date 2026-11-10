@@ -32,12 +32,83 @@ function formatShortDate(date) {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 }
 
-function formatDayTitle(date) {
-  return date.toLocaleDateString('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
+function formatWeekday(date) {
+  return date.toLocaleDateString('en-GB', { weekday: 'short' });
+}
+
+const HOUR_HEIGHT = 64;
+const MIN_VISIBLE_HOURS = 6;
+const MIN_CARD_HEIGHT = 24;
+
+function toMinutes(value) {
+  return Number(value.slice(11, 13)) * 60 + Number(value.slice(14, 16));
+}
+
+function formatHour(hour) {
+  return `${String(hour).padStart(2, '0')}:00`;
+}
+
+function getLessonRange(lesson) {
+  const start = toMinutes(lesson.starts_at);
+  const sameDay = lesson.starts_at.slice(0, 10) === lesson.ends_at.slice(0, 10);
+  const end = sameDay ? toMinutes(lesson.ends_at) : 24 * 60;
+
+  return { start, end: Math.max(end, start + 15) };
+}
+
+function getSubjectColors(subject) {
+  let hash = 0;
+
+  for (const char of subject) {
+    hash = (hash * 31 + char.charCodeAt(0)) % 360;
+  }
+
+  return {
+    '--lesson-bg': `hsl(${hash} 55% 94%)`,
+    '--lesson-accent': `hsl(${hash} 45% 38%)`,
+  };
+}
+
+// Places overlapping lessons side by side (useful for the manager's view).
+function layoutDay(dayLessons) {
+  const items = dayLessons
+    .map((lesson) => ({ lesson, ...getLessonRange(lesson), lane: 0, lanes: 1 }))
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+
+  let cluster = [];
+  let laneEnds = [];
+  let clusterEnd = 0;
+
+  function flush() {
+    cluster.forEach((item) => {
+      item.lanes = laneEnds.length;
+    });
+    cluster = [];
+    laneEnds = [];
+  }
+
+  items.forEach((item) => {
+    if (cluster.length > 0 && item.start >= clusterEnd) {
+      flush();
+    }
+
+    let lane = laneEnds.findIndex((laneEnd) => laneEnd <= item.start);
+
+    if (lane === -1) {
+      lane = laneEnds.length;
+      laneEnds.push(item.end);
+    } else {
+      laneEnds[lane] = item.end;
+    }
+
+    item.lane = lane;
+    clusterEnd = cluster.length === 0 ? item.end : Math.max(clusterEnd, item.end);
+    cluster.push(item);
   });
+
+  flush();
+
+  return items;
 }
 
 function Timetable() {
@@ -130,8 +201,29 @@ function Timetable() {
   const days = Array.from({ length: 7 }, (_, index) =>
     addDays(weekStart, index)
   );
-  const todayKey = toDateKey(new Date());
+  const now = new Date();
+  const todayKey = toDateKey(now);
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const hasLessons = lessons.length > 0;
+
+  // Visible time range is fitted to the lessons of the shown week.
+  let firstHour = 8;
+  let lastHour = 8 + MIN_VISIBLE_HOURS;
+
+  if (hasLessons) {
+    const ranges = lessons.map(getLessonRange);
+    firstHour = Math.floor(Math.min(...ranges.map((r) => r.start)) / 60);
+    lastHour = Math.ceil(Math.max(...ranges.map((r) => r.end)) / 60);
+
+    if (lastHour - firstHour < MIN_VISIBLE_HOURS) {
+      lastHour = Math.min(24, firstHour + MIN_VISIBLE_HOURS);
+      firstHour = Math.max(0, lastHour - MIN_VISIBLE_HOURS);
+    }
+  }
+
+  const totalHours = lastHour - firstHour;
+  const hourLabels = Array.from({ length: totalHours + 1 }, (_, i) => firstHour + i);
+  const pxPerMinute = HOUR_HEIGHT / 60;
 
   return (
     <div className="dashboard-page">
@@ -231,59 +323,125 @@ function Timetable() {
         )}
 
         {!isLoading && hasLessons && (
-          <div className="timetable-days">
-            {days.map((day) => {
-              const key = toDateKey(day);
-              const dayLessons = lessons.filter(
-                (lesson) => lesson.starts_at.slice(0, 10) === key
-              );
+          <div className="tt-scroll">
+            <div
+              className="tt-grid"
+              style={{ '--hour-h': `${HOUR_HEIGHT}px` }}
+            >
+              <div className="tt-header">
+                <div className="tt-corner" />
+                {days.map((day) => {
+                  const key = toDateKey(day);
 
-              if (dayLessons.length === 0) return null;
+                  return (
+                    <div
+                      className={`tt-day-title ${key === todayKey ? 'is-today' : ''}`}
+                      key={key}
+                    >
+                      <span>{formatWeekday(day)}</span>
+                      <strong>{formatShortDate(day)}</strong>
+                    </div>
+                  );
+                })}
+              </div>
 
-              return (
-                <article className="timetable-day" key={key}>
-                  <header
-                    className={`timetable-day-header ${
-                      key === todayKey ? 'is-today' : ''
-                    }`}
-                  >
-                    <strong>{formatDayTitle(day)}</strong>
-                    {key === todayKey && <span>Today</span>}
-                  </header>
+              <div className="tt-body">
+                <div
+                  className="tt-axis"
+                  style={{ height: totalHours * HOUR_HEIGHT }}
+                >
+                  {hourLabels.map((hour) => (
+                    <span
+                      className="tt-axis-label"
+                      key={hour}
+                      style={{ top: (hour - firstHour) * HOUR_HEIGHT }}
+                    >
+                      {formatHour(hour)}
+                    </span>
+                  ))}
+                </div>
 
-                  <ul className="timetable-lessons">
-                    {dayLessons.map((lesson) => (
-                      <li className="timetable-lesson" key={lesson.id}>
-                        <div className="timetable-lesson-time">
-                          <strong>{lesson.starts_at.slice(11, 16)}</strong>
-                          <span>{lesson.ends_at.slice(11, 16)}</span>
-                        </div>
+                {days.map((day) => {
+                  const key = toDateKey(day);
+                  const isToday = key === todayKey;
+                  const dayLessons = lessons.filter(
+                    (lesson) => lesson.starts_at.slice(0, 10) === key
+                  );
+                  const items = layoutDay(dayLessons);
+                  const showNow =
+                    isToday &&
+                    nowMinutes >= firstHour * 60 &&
+                    nowMinutes <= lastHour * 60;
 
-                        <div className="timetable-lesson-body">
-                          <h3>{lesson.subject}</h3>
-                          <p>
-                            {user?.role !== 'teacher' && lesson.teacher_name}
-                            {user?.role === 'manager' && ' · '}
-                            {user?.role !== 'student' && lesson.group_name}
-                            {lesson.room && ` · Room ${lesson.room}`}
-                          </p>
-                        </div>
+                  return (
+                    <div
+                      className={`tt-day ${isToday ? 'is-today' : ''}`}
+                      key={key}
+                      style={{ height: totalHours * HOUR_HEIGHT }}
+                    >
+                      {items.map(({ lesson, start, end, lane, lanes }) => {
+                        const height = Math.max(
+                          (end - start) * pxPerMinute - 2,
+                          MIN_CARD_HEIGHT
+                        );
+                        const details = [
+                          user?.role !== 'teacher' && lesson.teacher_name,
+                          user?.role !== 'student' && lesson.group_name,
+                          lesson.room && `Room ${lesson.room}`,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ');
+                        const time = `${lesson.starts_at.slice(11, 16)}–${lesson.ends_at.slice(11, 16)}`;
 
-                        {isManager && (
-                          <button
-                            className="manager-delete-button"
-                            type="button"
-                            onClick={() => handleDelete(lesson)}
+                        return (
+                          <div
+                            className={`tt-lesson ${height < 40 ? 'is-compact' : ''} ${lanes > 1 ? 'is-narrow' : ''} ${height < 62 ? 'is-short' : ''}`}
+                            key={lesson.id}
+                            title={`${lesson.subject}\n${time}\n${details}`}
+                            style={{
+                              top: (start - firstHour * 60) * pxPerMinute,
+                              height,
+                              left: `calc(${(lane / lanes) * 100}% + 2px)`,
+                              width: `calc(${100 / lanes}% - 4px)`,
+                              ...getSubjectColors(lesson.subject),
+                            }}
                           >
-                            Remove
-                          </button>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
+                            <strong className="tt-lesson-subject">
+                              {lesson.subject}
+                            </strong>
+                            <span className="tt-lesson-time">{time}</span>
+                            {details && (
+                              <span className="tt-lesson-details">{details}</span>
+                            )}
+
+                            {isManager && new Date(lesson.starts_at) > now && (
+                              <button
+                                className="tt-lesson-remove"
+                                type="button"
+                                onClick={() => handleDelete(lesson)}
+                                aria-label={`Remove ${lesson.subject}`}
+                                title="Remove lesson"
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+
+                      {showNow && (
+                        <div
+                          className="tt-now"
+                          style={{
+                            top: (nowMinutes - firstHour * 60) * pxPerMinute,
+                          }}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         )}
       </section>
