@@ -35,9 +35,11 @@ function Login() {
     <main className="auth-page">
       <section className="auth-panel">
         <header className="auth-brand">
-          <div className="auth-brand-mark">U</div>
-          <span>UniCore</span>
-        </header>
+  <Link to="/" className="auth-brand-mark" aria-label="Go to homepage">
+    U
+  </Link>
+  <span>UniCore</span>
+</header>
 
         <div className="auth-content">
           <span className="auth-eyebrow">YOUR UNIVERSITY PORTAL</span>
