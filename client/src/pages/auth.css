@@ -493,4 +493,7 @@
   justify-content: space-between;
   margin-bottom: 10px;
 }
-
+.auth-brand-mark {
+  text-decoration: none;
+  cursor: pointer;
+}
