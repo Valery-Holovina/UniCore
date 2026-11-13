@@ -249,6 +249,7 @@ router.put(
       const lesson = await pool.query(
         `SELECT
            group_id,
+           subject,
            starts_at <= CURRENT_TIMESTAMP AS has_started
          FROM lessons
          WHERE id = $1 AND teacher_id = $2`,
@@ -277,17 +278,54 @@ router.put(
         });
       }
 
-      const result = await pool.query(
-        `INSERT INTO grades (lesson_id, student_id, graded_by, value)
-         VALUES ($1, $2, $3, $4)
-         ON CONFLICT (lesson_id, student_id)
-         DO UPDATE SET
-           value = EXCLUDED.value,
-           graded_by = EXCLUDED.graded_by,
-           updated_at = CURRENT_TIMESTAMP
-         RETURNING id, value`,
-        [lessonId, studentId, req.user.userId, value]
-      );
+     const result = await pool.query(
+  `INSERT INTO grades (lesson_id, student_id, graded_by, value)
+   VALUES ($1, $2, $3, $4)
+   ON CONFLICT (lesson_id, student_id)
+   DO UPDATE SET
+     value = EXCLUDED.value,
+     graded_by = EXCLUDED.graded_by,
+     updated_at = CURRENT_TIMESTAMP
+   WHERE grades.value IS DISTINCT FROM EXCLUDED.value
+   RETURNING id, value, (xmax = 0) AS is_new`,
+  [lessonId, studentId, req.user.userId, value]
+);
+
+// Get notification
+let savedGrade;
+
+if (result.rows.length > 0) {
+  savedGrade = {
+    id: result.rows[0].id,
+    value: result.rows[0].value,
+  };
+
+  const isNewGrade = result.rows[0].is_new;
+
+  try {
+    await pool.query(
+      `INSERT INTO notifications (user_id, title, message, type)
+       VALUES ($1, $2, $3, $4)`,
+      [
+        studentId,
+        isNewGrade ? 'New grade received' : 'Grade updated',
+        `Your grade in ${lesson.rows[0].subject} is now ${value}.`,
+        'grade',
+      ]
+    );
+  } catch (notificationError) {
+    console.error('Failed to create grade notification:', notificationError);
+  }
+} else {
+  const existingGrade = await pool.query(
+    `SELECT id, value
+     FROM grades
+     WHERE lesson_id = $1 AND student_id = $2`,
+    [lessonId, studentId]
+  );
+
+  savedGrade = existingGrade.rows[0];
+}
 
       try {
         await evaluateAchievements(studentId);
@@ -297,7 +335,7 @@ router.put(
 
       res.json({
         message: 'Grade saved successfully',
-        grade: result.rows[0],
+         grade: savedGrade,
       });
     } catch (error) {
       console.error('Error saving grade:', error);
