@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux';
 import { store } from './store/store.js';
+import './i18n/index.js';
 import './index.css';
 import './App.css';
 import App from './App.jsx'

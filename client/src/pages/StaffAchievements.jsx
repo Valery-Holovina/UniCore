@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { getGradeGroups, getGroupStudents } from '../api/gradesApi';
 import { getStudentAchievements } from '../api/achievementsApi';
 import AchievementsGrid from '../components/AchievementsGrid';
 
 function StaffAchievements() {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [groups, setGroups] = useState([]);
   const [students, setStudents] = useState([]);
@@ -83,23 +85,25 @@ function StaffAchievements() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">STUDENT MILESTONES</span>
-            <h2>Student achievements</h2>
+            <span className="section-eyebrow">
+              {t('achievements.staff.eyebrow')}
+            </span>
+            <h2>{t('achievements.staff.title')}</h2>
           </div>
-          <p>Pick a group and a student to review their achievements.</p>
+          <p>{t('achievements.staff.description')}</p>
         </div>
 
         <div className="dashboard-panel">
           <div className="grades-picker">
             <div className="announcement-field">
-              <label htmlFor="achievements-group">Group</label>
+              <label htmlFor="achievements-group">{t('grades.group')}</label>
               <select
                 id="achievements-group"
                 className="announcement-input"
                 value={groupId}
                 onChange={(event) => handleGroupChange(event.target.value)}
               >
-                <option value="">Select a group</option>
+                <option value="">{t('grades.selectGroup')}</option>
                 {groups.map((group) => (
                   <option key={group.id} value={group.id}>
                     {group.name}
@@ -109,7 +113,9 @@ function StaffAchievements() {
             </div>
 
             <div className="announcement-field">
-              <label htmlFor="achievements-student">Student</label>
+              <label htmlFor="achievements-student">
+                {t('common.roles.student')}
+              </label>
               <select
                 id="achievements-student"
                 className="announcement-input"
@@ -117,7 +123,7 @@ function StaffAchievements() {
                 onChange={(event) => setStudentId(event.target.value)}
                 disabled={!groupId}
               >
-                <option value="">Select a student</option>
+                <option value="">{t('grades.selectStudent')}</option>
                 {students.map((student) => (
                   <option key={student.id} value={student.id}>
                     {student.full_name}
@@ -129,7 +135,7 @@ function StaffAchievements() {
 
           {groupId && students.length === 0 && (
             <p className="manager-empty-state">
-              There are no students in this group.
+              {t('grades.noStudents')}
             </p>
           )}
         </div>
@@ -147,7 +153,9 @@ function StaffAchievements() {
       {studentId && (
         <section className="dashboard-section">
           {isLoading ? (
-            <p className="manager-empty-state">Loading achievements…</p>
+            <p className="manager-empty-state">
+              {t('achievements.student.loading')}
+            </p>
           ) : (
             <AchievementsGrid categories={categories} />
           )}

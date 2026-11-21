@@ -16,6 +16,13 @@
   padding: 32px clamp(24px, 6vw, 88px) 24px;
 }
 
+.auth-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .auth-brand {
   display: flex;
   align-items: center;

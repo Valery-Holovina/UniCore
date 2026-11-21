@@ -1,9 +1,12 @@
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { requestPasswordReset } from '../api/authApi.js';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 function ForgotPassword() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -20,7 +23,7 @@ function ForgotPassword() {
       const data = await requestPasswordReset(email.trim());
       setMessage(data.message);
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.');
+      setError(err.message || t('forgot.genericError'));
     } finally {
       setIsLoading(false);
     }
@@ -29,19 +32,22 @@ function ForgotPassword() {
   return (
     <main className="auth-page">
       <section className="auth-panel">
-        <header className="auth-brand">
-          <div className="auth-brand-mark">U</div>
-          <span>UniCore</span>
-        </header>
+        <div className="auth-panel-top">
+          <header className="auth-brand">
+            <div className="auth-brand-mark">U</div>
+            <span>UniCore</span>
+          </header>
+
+          <LanguageSwitcher />
+        </div>
 
         <div className="auth-content">
-          <span className="auth-eyebrow">ACCOUNT RECOVERY</span>
+          <span className="auth-eyebrow">{t('forgot.eyebrow')}</span>
 
-          <h1>Forgot your password?</h1>
+          <h1>{t('forgot.title')}</h1>
 
           <p className="auth-description">
-            Enter the email address associated with your UniCore account.
-            We'll send you instructions to reset your password.
+            {t('forgot.description')}
           </p>
 
           {message && (
@@ -58,13 +64,13 @@ function ForgotPassword() {
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="auth-field">
-              <label htmlFor="forgot-email">Email address</label>
+              <label htmlFor="forgot-email">{t('common.email')}</label>
 
               <input
                 id="forgot-email"
                 type="email"
                 autoComplete="email"
-                placeholder="Enter your email"
+                placeholder={t('forgot.emailPlaceholder')}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
@@ -76,19 +82,20 @@ function ForgotPassword() {
               type="submit"
               disabled={isLoading}
             >
-              {isLoading ? 'Sending...' : 'Send reset link'}
+              {isLoading ? t('forgot.sending') : t('forgot.sendResetLink')}
               {!isLoading && <span aria-hidden="true">→</span>}
             </button>
           </form>
 
           <p className="auth-switch">
-            Remember your password? <Link to="/login">Sign in</Link>
+            {t('forgot.rememberPassword')}{' '}
+            <Link to="/login">{t('common.signIn')}</Link>
           </p>
         </div>
 
         <footer className="auth-footer">
           <span>UniCore</span>
-          <span>University, connected.</span>
+          <span>{t('common.universityConnected')}</span>
         </footer>
       </section>
 
@@ -97,23 +104,23 @@ function ForgotPassword() {
         <div className="auth-side-decoration auth-decoration-two" />
 
         <div className="auth-side-content">
-          <span className="auth-side-kicker">YOUR ACCOUNT. YOUR ACCESS.</span>
+          <span className="auth-side-kicker">{t('forgot.side.kicker')}</span>
 
-          <h2>Getting back to your university journey starts here.</h2>
+          <h2>{t('forgot.side.title')}</h2>
 
           <p>
-            We'll help you securely restore access to your UniCore account.
+            {t('forgot.side.text')}
           </p>
 
           <div className="auth-side-divider" />
 
           <div className="auth-side-caption">
             <span className="auth-caption-dot" />
-            <span>Your university experience, simplified.</span>
+            <span>{t('forgot.side.caption')}</span>
           </div>
         </div>
 
-        <div className="auth-side-bottom">UNICORE · STUDENT PORTAL</div>
+        <div className="auth-side-bottom">{t('forgot.sideBottom')}</div>
       </aside>
     </main>
   );

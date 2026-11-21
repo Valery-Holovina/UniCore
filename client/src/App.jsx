@@ -13,6 +13,7 @@ import {
   Navigate,
 } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { restoreSession } from './features/auth/authSlice.js';
 
@@ -38,6 +39,7 @@ import UserManagement from './pages/UserManagement.jsx';
 
 function App() {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const isInitializing = useSelector(
     (state) => state.auth.isInitializing
@@ -50,7 +52,7 @@ function App() {
   }, [dispatch]);
 
   if (isInitializing) {
-    return <p>Loading session...</p>;
+    return <p>{t('app.loadingSession')}</p>;
   }
 
   return (

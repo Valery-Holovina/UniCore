@@ -1,11 +1,13 @@
 
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { logout } from '../features/auth/authSlice.js';
 
 function Dashboard() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { user } = useSelector((state) => state.auth);
 
   const handleLogout = () => {
@@ -15,13 +17,20 @@ function Dashboard() {
 
   return (
     <main>
-      <h1>UniCore Dashboard</h1>
+      <h1>{t('dashboard.simple.title')}</h1>
 
-      <h2>Welcome, {user.full_name}!</h2>
-      <p>Email: {user.email}</p>
-      <p>Role: {user.role}</p>
+      <h2>{t('dashboard.simple.welcome', { name: user.full_name })}</h2>
+      <p>
+        {t('dashboard.simple.email')}: {user.email}
+      </p>
+      <p>
+        {t('dashboard.simple.role')}:{' '}
+        {user.role
+          ? t(`common.roles.${user.role}`, { defaultValue: user.role })
+          : ''}
+      </p>
 
-      <button onClick={handleLogout}>Log out</button>
+      <button onClick={handleLogout}>{t('appLayout.logout')}</button>
     </main>
   );
 }

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { getMyAchievements } from '../api/achievementsApi';
 import AchievementsGrid from '../components/AchievementsGrid';
 
 function StudentAchievements() {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [categories, setCategories] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -31,10 +33,12 @@ function StudentAchievements() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">YOUR MILESTONES</span>
-            <h2>My achievements</h2>
+            <span className="section-eyebrow">
+              {t('achievements.student.eyebrow')}
+            </span>
+            <h2>{t('achievements.student.title')}</h2>
           </div>
-          <p>Achievements are earned automatically as you use UniCore.</p>
+          <p>{t('achievements.student.description')}</p>
         </div>
 
         {error && (
@@ -47,7 +51,7 @@ function StudentAchievements() {
         )}
 
         {isLoading ? (
-          <p className="manager-empty-state">Loading achievements…</p>
+          <p className="manager-empty-state">{t('achievements.student.loading')}</p>
         ) : (
           <AchievementsGrid categories={categories} />
         )}

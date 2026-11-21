@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { getLessons, deleteLesson, getGroups } from '../api/lessonsApi';
 import { getUsers } from '../api/managerApi';
+import { formatDate } from '../i18n/format';
 import LessonForm from '../components/LessonForm';
 import './Timetable.css';
-
-const subtitles = {
-  student: "Your group's lessons for the week.",
-  teacher: 'The lessons you teach this week.',
-  manager: 'All lessons. Filter by group or add new ones.',
-};
 
 function startOfWeek(date) {
   const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -26,14 +22,6 @@ function toDateKey(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${date.getFullYear()}-${month}-${day}`;
-}
-
-function formatShortDate(date) {
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-}
-
-function formatWeekday(date) {
-  return date.toLocaleDateString('en-GB', { weekday: 'short' });
 }
 
 const HOUR_HEIGHT = 64;
@@ -69,7 +57,6 @@ function getSubjectColors(subject) {
   };
 }
 
-// Places overlapping lessons side by side (useful for the manager's view).
 function layoutDay(dayLessons) {
   const items = dayLessons
     .map((lesson) => ({ lesson, ...getLessonRange(lesson), lane: 0, lanes: 1 }))
@@ -113,6 +100,7 @@ function layoutDay(dayLessons) {
 
 function Timetable() {
   const { user, token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
   const isManager = user?.role === 'manager';
 
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
@@ -165,7 +153,7 @@ function Timetable() {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err.message || 'Could not load the timetable.');
+          setError(err.message || t('timetable.loadError'));
         }
       } finally {
         if (!cancelled) {
@@ -179,11 +167,14 @@ function Timetable() {
     return () => {
       cancelled = true;
     };
-  }, [token, weekStart, groupFilter, isManager, reloadKey]);
+  }, [token, weekStart, groupFilter, isManager, reloadKey, t]);
 
   async function handleDelete(lesson) {
     const confirmed = window.confirm(
-      `Remove "${lesson.subject}" for ${lesson.group_name}?`
+      t('timetable.removeLessonConfirm', {
+        subject: lesson.subject,
+        group: lesson.group_name,
+      })
     );
 
     if (!confirmed) return;
@@ -206,7 +197,6 @@ function Timetable() {
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const hasLessons = lessons.length > 0;
 
-  // Visible time range is fitted to the lessons of the shown week.
   let firstHour = 8;
   let lastHour = 8 + MIN_VISIBLE_HOURS;
 
@@ -230,10 +220,14 @@ function Timetable() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">SCHEDULE</span>
-            <h2>Timetable</h2>
+            <span className="section-eyebrow">{t('timetable.eyebrow')}</span>
+            <h2>{t('timetable.title')}</h2>
           </div>
-          <p>{subtitles[user?.role] || ''}</p>
+          <p>
+            {user?.role
+              ? t(`timetable.subtitles.${user.role}`, { defaultValue: '' })
+              : ''}
+          </p>
         </div>
 
         {isManager && (
@@ -252,20 +246,21 @@ function Timetable() {
               className="timetable-nav-button"
               type="button"
               onClick={() => setWeekStart(addDays(weekStart, -7))}
-              aria-label="Previous week"
+              aria-label={t('timetable.previousWeek')}
             >
               ←
             </button>
 
             <strong className="timetable-week-label">
-              {formatShortDate(weekStart)} – {formatShortDate(addDays(weekStart, 6))}
+              {formatDate(weekStart, { day: 'numeric', month: 'short' })} –{' '}
+              {formatDate(addDays(weekStart, 6), { day: 'numeric', month: 'short' })}
             </strong>
 
             <button
               className="timetable-nav-button"
               type="button"
               onClick={() => setWeekStart(addDays(weekStart, 7))}
-              aria-label="Next week"
+              aria-label={t('timetable.nextWeek')}
             >
               →
             </button>
@@ -275,7 +270,7 @@ function Timetable() {
               type="button"
               onClick={() => setWeekStart(startOfWeek(new Date()))}
             >
-              Today
+              {t('timetable.today')}
             </button>
           </div>
 
@@ -284,9 +279,9 @@ function Timetable() {
               className="announcement-input timetable-filter"
               value={groupFilter}
               onChange={(event) => setGroupFilter(event.target.value)}
-              aria-label="Filter by group"
+              aria-label={t('timetable.filterByGroup')}
             >
-              <option value="">All groups</option>
+              <option value="">{t('timetable.allGroups')}</option>
               {groups.map((group) => (
                 <option key={group.id} value={group.id}>
                   {group.name}
@@ -308,7 +303,7 @@ function Timetable() {
         {isLoading && (
           <div className="public-announcements-state" role="status">
             <span className="announcement-loading-dot" />
-            <p>Loading timetable…</p>
+            <p>{t('timetable.loading')}</p>
           </div>
         )}
 
@@ -317,8 +312,8 @@ function Timetable() {
             <span className="public-announcements-empty-icon" aria-hidden="true">
               ▦
             </span>
-            <h3>No lessons this week</h3>
-            <p>Lessons that are scheduled for this week will appear here.</p>
+            <h3>{t('timetable.noLessons')}</h3>
+            <p>{t('timetable.noLessonsText')}</p>
           </div>
         )}
 
@@ -338,8 +333,12 @@ function Timetable() {
                       className={`tt-day-title ${key === todayKey ? 'is-today' : ''}`}
                       key={key}
                     >
-                      <span>{formatWeekday(day)}</span>
-                      <strong>{formatShortDate(day)}</strong>
+                      <span>
+                        {formatDate(day, { weekday: 'short' })}
+                      </span>
+                      <strong>
+                        {formatDate(day, { day: 'numeric', month: 'short' })}
+                      </strong>
                     </div>
                   );
                 })}
@@ -387,7 +386,7 @@ function Timetable() {
                         const details = [
                           user?.role !== 'teacher' && lesson.teacher_name,
                           user?.role !== 'student' && lesson.group_name,
-                          lesson.room && `Room ${lesson.room}`,
+                          lesson.room && t('timetable.room', { room: lesson.room }),
                         ]
                           .filter(Boolean)
                           .join(' · ');
@@ -419,8 +418,8 @@ function Timetable() {
                                 className="tt-lesson-remove"
                                 type="button"
                                 onClick={() => handleDelete(lesson)}
-                                aria-label={`Remove ${lesson.subject}`}
-                                title="Remove lesson"
+                                aria-label={t('timetable.removeLesson')}
+                                title={t('timetable.removeLesson')}
                               >
                                 ×
                               </button>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   getCourses,
   getCourseMaterials,
@@ -7,14 +8,9 @@ import {
   updateMaterial,
   deleteMaterial,
 } from '../api/coursesApi';
+import { formatDate } from '../i18n/format';
 
-const materialTypes = [
-  { value: 'link', label: 'Link' },
-  { value: 'document', label: 'Document' },
-  { value: 'video', label: 'Video' },
-  { value: 'presentation', label: 'Presentation' },
-  { value: 'other', label: 'Other' },
-];
+const materialTypes = ['link', 'document', 'video', 'presentation', 'other'];
 
 const emptyForm = {
   title: '',
@@ -25,6 +21,7 @@ const emptyForm = {
 
 function Courses() {
   const { user, token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
   const isTeacher = user?.role === 'teacher';
   const isManager = user?.role === 'manager';
 
@@ -55,14 +52,14 @@ function Courses() {
         const data = await getCourses(token);
         setCourses(data);
       } catch (err) {
-        setCoursesError(err.message || 'Could not load courses.');
+        setCoursesError(err.message || t('courses.loadCoursesError'));
       } finally {
         setIsLoadingCourses(false);
       }
     }
 
     loadCourses();
-  }, [token]);
+  }, [token, t]);
 
   const courseKey = (course) => `${course.group_id}:${course.subject}`;
 
@@ -87,14 +84,14 @@ function Courses() {
         });
         setMaterials(data);
       } catch (err) {
-        setMaterialsError(err.message || 'Could not load materials.');
+        setMaterialsError(err.message || t('courses.loadMaterialsError'));
       } finally {
         setIsLoadingMaterials(false);
       }
     }
 
     loadMaterials();
-  }, [token, selectedGroupId, selectedSubject]);
+  }, [token, selectedGroupId, selectedSubject, t]);
 
   const visibleCourses = groupFilter
     ? courses.filter((course) => course.group_id === Number(groupFilter))
@@ -150,14 +147,14 @@ function Courses() {
     try {
       if (editingId !== null) {
         await updateMaterial(token, editingId, payload);
-        showFeedback('Material updated successfully.');
+        showFeedback(t('courses.materialUpdated'));
       } else {
         await createMaterial(token, {
           ...payload,
           groupId: selectedCourse.group_id,
           subject: selectedCourse.subject,
         });
-        showFeedback('Material added successfully.');
+        showFeedback(t('courses.materialAdded'));
       }
 
       resetForm();
@@ -169,7 +166,7 @@ function Courses() {
       setMaterials(data);
       setCourses(await getCourses(token));
     } catch (err) {
-      showFeedback(err.message || 'Could not save the material.', 'error');
+      showFeedback(err.message || t('courses.saveError'), 'error');
     } finally {
       setIsSaving(false);
     }
@@ -188,7 +185,9 @@ function Courses() {
   }
 
   async function handleDelete(material) {
-    const confirmed = window.confirm(`Delete "${material.title}"?`);
+    const confirmed = window.confirm(
+      t('courses.deleteConfirm', { title: material.title })
+    );
 
     if (!confirmed) return;
 
@@ -196,7 +195,7 @@ function Courses() {
 
     try {
       await deleteMaterial(token, material.id);
-      showFeedback('Material deleted successfully.');
+      showFeedback(t('courses.materialDeleted'));
 
       if (editingId === material.id) resetForm();
 
@@ -207,18 +206,14 @@ function Courses() {
       setMaterials(data);
       setCourses(await getCourses(token));
     } catch (err) {
-      showFeedback(err.message || 'Could not delete the material.', 'error');
+      showFeedback(err.message || t('courses.deleteError'), 'error');
     }
   }
 
-  function formatDate(date) {
-    if (!date) return 'Date unavailable';
+  function materialDate(date) {
+    if (!date) return t('courses.dateUnavailable');
 
-    const parsedDate = new Date(date);
-
-    return Number.isNaN(parsedDate.getTime())
-      ? 'Date unavailable'
-      : parsedDate.toLocaleDateString();
+    return formatDate(date) || t('courses.dateUnavailable');
   }
 
   function canManage(material) {
@@ -231,11 +226,9 @@ function Courses() {
     <div className="courses-page">
       <div className="courses-header">
         <div>
-          <span className="courses-eyebrow">LEARNING</span>
-          <h1>Course materials</h1>
-          <p>
-            Links, documents and other resources shared by your teachers.
-          </p>
+          <span className="courses-eyebrow">{t('courses.eyebrow')}</span>
+          <h1>{t('courses.title')}</h1>
+          <p>{t('courses.description')}</p>
         </div>
       </div>
 
@@ -251,7 +244,7 @@ function Courses() {
       {isManager && groups.length > 0 && (
         <div className="courses-filter-row">
           <label className="courses-filter-label" htmlFor="courses-group-filter">
-            Group
+            {t('courses.groupFilter')}
           </label>
 
           <select
@@ -260,7 +253,7 @@ function Courses() {
             value={groupFilter}
             onChange={(event) => setGroupFilter(event.target.value)}
           >
-            <option value="">All groups</option>
+            <option value="">{t('courses.allGroups')}</option>
             {groups.map((group) => (
               <option key={group.id} value={group.id}>
                 {group.name}
@@ -281,26 +274,21 @@ function Courses() {
 
       <section className="courses-cards-section">
         <div className="courses-section-heading">
-          <h2>Courses</h2>
-          <span>{visibleCourses.length} total</span>
+          <h2>{t('courses.courses')}</h2>
+          <span>{t('courses.total', { count: visibleCourses.length })}</span>
         </div>
 
         {isLoadingCourses ? (
-          <div className="courses-state">Loading courses...</div>
+          <div className="courses-state">{t('courses.loadingCourses')}</div>
         ) : studentWithoutGroup ? (
           <div className="courses-empty">
-            <h3>Nothing to show yet</h3>
-            <p>
-              You are not assigned to a group yet. Please contact a manager.
-            </p>
+            <h3>{t('courses.noGroupTitle')}</h3>
+            <p>{t('courses.noGroupText')}</p>
           </div>
         ) : visibleCourses.length === 0 ? (
           <div className="courses-empty">
-            <h3>No courses yet</h3>
-            <p>
-              Courses appear here as soon as lessons are scheduled for your
-              group.
-            </p>
+            <h3>{t('courses.noCoursesTitle')}</h3>
+            <p>{t('courses.noCoursesText')}</p>
           </div>
         ) : (
           <div className="courses-cards">
@@ -329,10 +317,9 @@ function Courses() {
                 <span className="courses-card-meta">
                   <span>{course.teacher_names}</span>
                   <span>
-                    {course.materials_count}{' '}
-                    {course.materials_count === 1
-                      ? 'material'
-                      : 'materials'}
+                    {t('courses.materialsCount', {
+                      count: course.materials_count,
+                    })}
                   </span>
                 </span>
               </button>
@@ -360,7 +347,9 @@ function Courses() {
                   setForm(emptyForm);
                 }}
               >
-                {formOpen ? 'Close form' : 'Add material'}
+                {formOpen
+                  ? t('courses.closeForm')
+                  : t('courses.addMaterial')}
               </button>
             )}
           </div>
@@ -377,11 +366,15 @@ function Courses() {
           {isTeacher && formOpen && (
             <form className="courses-form" onSubmit={handleSubmit}>
               <div className="courses-form-topline">
-                <span>{editingId !== null ? 'EDIT MATERIAL' : 'NEW MATERIAL'}</span>
+                <span>
+                  {editingId !== null
+                    ? t('courses.editMaterial')
+                    : t('courses.newMaterial')}
+                </span>
               </div>
 
               <div className="courses-field">
-                <label htmlFor="courses-title">Title</label>
+                <label htmlFor="courses-title">{t('courses.title')}</label>
                 <input
                   id="courses-title"
                   className="courses-input"
@@ -390,13 +383,15 @@ function Courses() {
                     handleFormChange('title', event.target.value)
                   }
                   maxLength={200}
-                  placeholder="e.g. Chapter 3 slides"
+                  placeholder={t('courses.titlePlaceholder')}
                   required
                 />
               </div>
 
               <div className="courses-field">
-                <label htmlFor="courses-description">Description</label>
+                <label htmlFor="courses-description">
+                  {t('courses.description')}
+                </label>
                 <textarea
                   id="courses-description"
                   className="courses-textarea"
@@ -405,13 +400,13 @@ function Courses() {
                     handleFormChange('description', event.target.value)
                   }
                   rows={3}
-                  placeholder="Optional short description"
+                  placeholder={t('courses.descriptionPlaceholder')}
                 />
               </div>
 
               <div className="courses-field-row">
                 <div className="courses-field">
-                  <label htmlFor="courses-type">Type</label>
+                  <label htmlFor="courses-type">{t('courses.type')}</label>
                   <select
                     id="courses-type"
                     className="courses-select"
@@ -421,8 +416,8 @@ function Courses() {
                     }
                   >
                     {materialTypes.map((type) => (
-                      <option key={type.value} value={type.value}>
-                        {type.label}
+                      <option key={type} value={type}>
+                        {t(`courses.types.${type}`)}
                       </option>
                     ))}
                   </select>
@@ -430,13 +425,13 @@ function Courses() {
               </div>
 
               <div className="courses-field">
-                <label htmlFor="courses-url">URL</label>
+                <label htmlFor="courses-url">{t('courses.url')}</label>
                 <input
                   id="courses-url"
                   className="courses-input"
                   value={form.url}
                   onChange={(event) => handleFormChange('url', event.target.value)}
-                  placeholder="https://"
+                  placeholder={t('courses.urlPlaceholder')}
                   required
                 />
               </div>
@@ -448,10 +443,10 @@ function Courses() {
                   disabled={isSaving}
                 >
                   {isSaving
-                    ? 'Saving...'
+                    ? t('courses.saving')
                     : editingId !== null
-                      ? 'Save changes'
-                      : 'Add material'}
+                      ? t('courses.saveChanges')
+                      : t('courses.addMaterial')}
                 </button>
 
                 {editingId !== null && (
@@ -461,7 +456,7 @@ function Courses() {
                     onClick={resetForm}
                     disabled={isSaving}
                   >
-                    Cancel
+                    {t('common.cancel')}
                   </button>
                 )}
               </div>
@@ -469,11 +464,11 @@ function Courses() {
           )}
 
           {isLoadingMaterials ? (
-            <div className="courses-state">Loading materials...</div>
+            <div className="courses-state">{t('courses.loadingMaterials')}</div>
           ) : materials.length === 0 ? (
             <div className="courses-empty">
-              <h3>No materials yet</h3>
-              <p>No materials have been added to this course yet.</p>
+              <h3>{t('courses.noMaterialsTitle')}</h3>
+              <p>{t('courses.noMaterialsText')}</p>
             </div>
           ) : (
             <div className="courses-materials-list">
@@ -484,9 +479,11 @@ function Courses() {
                       <span
                         className={`courses-type-badge type-${material.material_type}`}
                       >
-                        {material.material_type}
+                        {t(`courses.types.${material.material_type}`, {
+                          defaultValue: material.material_type,
+                        })}
                       </span>
-                      <span>{formatDate(material.created_at)}</span>
+                      <span>{materialDate(material.created_at)}</span>
                     </div>
 
                     <h3>{material.title}</h3>
@@ -498,7 +495,11 @@ function Courses() {
                     )}
 
                     <div className="courses-material-author">
-                      Added by {material.created_by_name || 'Unknown'}
+                      {t('courses.addedBy', {
+                        name:
+                          material.created_by_name ||
+                          t('courses.unknownAuthor'),
+                      })}
                     </div>
                   </div>
 
@@ -509,7 +510,7 @@ function Courses() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open
+                      {t('common.open')}
                     </a>
 
                     {isTeacher && material.created_by === user.id && (
@@ -518,7 +519,7 @@ function Courses() {
                         className="courses-edit-button"
                         onClick={() => startEditing(material)}
                       >
-                        Edit
+                        {t('common.edit')}
                       </button>
                     )}
 
@@ -528,7 +529,7 @@ function Courses() {
                         className="courses-delete-button"
                         onClick={() => handleDelete(material)}
                       >
-                        Delete
+                        {t('common.delete')}
                       </button>
                     )}
                   </div>

@@ -1,17 +1,12 @@
-
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { getAnnouncements } from '../api/announcementsApi';
-
-const audiences = {
-  all: 'Everyone',
-  student: 'Students',
-  teacher: 'Teachers',
-  manager: 'Managers',
-};
+import { formatDateTime } from '../i18n/format';
 
 function Announcements() {
-  const { token, user } = useSelector((state) => state.auth);
+  const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [announcements, setAnnouncements] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -25,7 +20,7 @@ function Announcements() {
       const data = await getAnnouncements(token);
       setAnnouncements(data);
     } catch (err) {
-      setError(err.message || 'Could not load announcements.');
+      setError(err.message || t('announcements.loadError'));
     } finally {
       setIsLoading(false);
     }
@@ -38,13 +33,11 @@ function Announcements() {
   }, [token]);
 
   function formatDate(date) {
-    if (!date) return 'Date unavailable';
+    if (!date) return t('announcements.dateUnavailable');
 
-    const parsedDate = new Date(date);
-
-    return Number.isNaN(parsedDate.getTime())
-      ? 'Date unavailable'
-      : parsedDate.toLocaleString();
+    return (
+      formatDateTime(date) || t('announcements.dateUnavailable')
+    );
   }
 
   return (
@@ -52,11 +45,11 @@ function Announcements() {
       <section className="announcement-list-section">
         <div className="announcement-list-heading">
           <div>
-            <span className="section-eyebrow">UNIVERSITY UPDATES</span>
-            <h2>Announcements</h2>
-            <p>
-              Stay informed about important news and updates from UniCore.
-            </p>
+            <span className="section-eyebrow">
+              {t('announcements.eyebrow')}
+            </span>
+            <h2>{t('announcements.title')}</h2>
+            <p>{t('announcements.description')}</p>
           </div>
 
           <button
@@ -65,7 +58,9 @@ function Announcements() {
             onClick={loadAnnouncements}
             disabled={isLoading}
           >
-            {isLoading ? 'Refreshing…' : '↻ Refresh'}
+            {isLoading
+              ? t('announcements.refreshing')
+              : `↻ ${t('announcements.refresh')}`}
           </button>
         </div>
 
@@ -80,15 +75,13 @@ function Announcements() {
 
         {isLoading ? (
           <div className="announcement-list-empty">
-            Loading announcements…
+            {t('announcements.loading')}
           </div>
         ) : announcements.length === 0 ? (
           <div className="announcement-list-empty">
             <span className="announcement-empty-icon">▤</span>
-            <h3>No announcements yet</h3>
-            <p>
-              There are currently no announcements available for your account.
-            </p>
+            <h3>{t('announcements.empty')}</h3>
+            <p>{t('announcements.emptyText')}</p>
           </div>
         ) : (
           <div className="announcement-published-list">
@@ -102,8 +95,9 @@ function Announcements() {
                     <span
                       className={`announcement-audience-badge audience-${announcement.target_role}`}
                     >
-                      {audiences[announcement.target_role] ||
-                        announcement.target_role}
+                      {t(`announcements.audiences.${announcement.target_role}`, {
+                        defaultValue: announcement.target_role,
+                      })}
                     </span>
 
                     <span>{formatDate(announcement.created_at)}</span>
@@ -116,9 +110,11 @@ function Announcements() {
                   </p>
 
                   <div className="announcement-published-author">
-                    Published by{' '}
-                    {announcement.created_by_name ||
-                      'University administration'}
+                    {t('announcements.publishedBy', {
+                      name:
+                        announcement.created_by_name ||
+                        t('announcements.administration'),
+                    })}
                   </div>
                 </div>
               </article>
@@ -131,4 +127,3 @@ function Announcements() {
 }
 
 export default Announcements;
-

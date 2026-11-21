@@ -23,6 +23,14 @@
   margin-bottom: 24px;
 }
 
+.announcement-list-heading > div {
+  min-width: 0;
+}
+
+.announcement-refresh-button {
+  flex-shrink: 0;
+}
+
 .announcement-section-heading h2,
 .announcement-list-heading h2 {
   margin: 7px 0 8px;
@@ -1205,6 +1213,10 @@
   box-shadow: 0 3px 12px rgba(35, 24, 32, 0.035);
 }
 
+.announcement-filter-section {
+  min-width: 0;
+}
+
 .announcement-filter-section h3 {
   margin: 0 0 15px;
   color: #302b35;
@@ -1436,7 +1448,7 @@
   padding: 0 5%;
   color: var(--ink);
   background: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'Inter', sans-serif;
 }
 
 /* Navigation */
@@ -1705,7 +1717,7 @@
   border-radius: 50%;
   background: var(--harvard);
   color: white;
-  font: 12px 'DM Sans', sans-serif;
+  font: 12px 'DM Sans', 'Inter', sans-serif;
 }
 
 .profile-motto {

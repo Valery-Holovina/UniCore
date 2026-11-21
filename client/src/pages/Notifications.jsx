@@ -1,9 +1,11 @@
-
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { readNotification } from '../features/notifications/notificationsSlice';
+import { formatDateTime } from '../i18n/format';
 
 function Notifications() {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const { items, loading, error } = useSelector(
     (state) => state.notifications
@@ -24,12 +26,10 @@ function Notifications() {
       <div className="notifications-header">
         <div>
           <span className="notifications-eyebrow">
-            YOUR UPDATES
+            {t('notifications.eyebrow')}
           </span>
-          <h1>Notifications</h1>
-          <p>
-            Stay informed about announcements and important updates.
-          </p>
+          <h1>{t('notifications.title')}</h1>
+          <p>{t('notifications.description')}</p>
         </div>
 
         <div className="notifications-summary">
@@ -37,25 +37,29 @@ function Notifications() {
             {unreadNotifications.length}
           </span>
           <span className="notifications-summary-label">
-            Unread
+            {t('notifications.unread')}
           </span>
         </div>
       </div>
 
       <div className="notifications-section-heading">
-        <h2>New notifications</h2>
-        <span>{unreadNotifications.length} new</span>
+        <h2>{t('notifications.newNotifications')}</h2>
+        <span>
+          {t('notifications.newCount', {
+            count: unreadNotifications.length,
+          })}
+        </span>
       </div>
 
       {!token && (
         <div className="notifications-empty">
-          Please log in to view your notifications.
+          {t('notifications.loginRequired')}
         </div>
       )}
 
       {loading && (
         <p className="notifications-status">
-          Loading notifications...
+          {t('notifications.loading')}
         </p>
       )}
 
@@ -69,11 +73,8 @@ function Notifications() {
         unreadNotifications.length === 0 && (
           <div className="notifications-empty">
             <div className="notifications-empty-icon">✓</div>
-            <h3>You're all caught up!</h3>
-            <p>
-              There are no new notifications right now.
-              We'll let you know when something arrives.
-            </p>
+            <h3>{t('notifications.allCaughtUp')}</h3>
+            <p>{t('notifications.allCaughtUpText')}</p>
           </div>
         )}
 
@@ -85,14 +86,14 @@ function Notifications() {
               className="notification-card"
             >
               <div className="notification-icon">
-  {notification.type === 'announcement' ? '▤' : '♧'}
-</div>
+                {notification.type === 'announcement' ? '▤' : '♧'}
+              </div>
 
               <div className="notification-content">
                 <div className="notification-title-row">
                   <h3>{notification.title}</h3>
                   <span className="notification-new-label">
-                    NEW
+                    {t('notifications.new')}
                   </span>
                 </div>
 
@@ -102,12 +103,12 @@ function Notifications() {
 
                 <div className="notification-meta">
                   <span className="notification-type">
-                    {notification.type}
+                    {t(`notifications.types.${notification.type}`, {
+                      defaultValue: notification.type,
+                    })}
                   </span>
                   <span>
-                    {new Date(
-                      notification.created_at
-                    ).toLocaleString()}
+                    {formatDateTime(notification.created_at)}
                   </span>
                 </div>
               </div>
@@ -116,7 +117,7 @@ function Notifications() {
                 className="mark-read-button"
                 onClick={() => handleMarkAsRead(notification.id)}
               >
-                <span>✓</span> Mark as read
+                <span>✓</span> {t('notifications.markAsRead')}
               </button>
             </article>
           ))}
@@ -127,4 +128,3 @@ function Notifications() {
 }
 
 export default Notifications;
-

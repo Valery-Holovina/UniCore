@@ -1,0 +1,801 @@
+{
+  "common": {
+    "loading": "Wird geladen...",
+    "search": "Suchen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "close": "Schließen",
+    "yes": "Ja",
+    "no": "Nein",
+    "back": "Zurück",
+    "reset": "Zurücksetzen",
+    "open": "Öffnen",
+    "role": "Rolle",
+    "actions": "Aktionen",
+    "dismissToast": "Benachrichtigung schließen",
+    "optional": "Optional",
+    "languageLabel": "Sprache",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "show": "Anzeigen",
+    "hide": "Verbergen",
+    "signIn": "Anmelden",
+    "createAccount": "Konto erstellen",
+    "password": "Passwort",
+    "email": "E-Mail-Adresse",
+    "universityConnected": "Universität, verbunden.",
+    "roles": {
+      "student": "Studierende/r",
+      "teacher": "Dozent/in",
+      "manager": "Manager/in",
+      "member": "Mitglied"
+    }
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "announcements": "Ankündigungen",
+    "notifications": "Benachrichtigungen",
+    "timetable": "Stundenplan",
+    "courses": "Kursmaterialien",
+    "grades": "Noten",
+    "achievements": "Erfolge",
+    "userManagement": "Benutzerverwaltung",
+    "faq": "FAQ",
+    "profile": "Mein Profil"
+  },
+  "app": {
+    "loadingSession": "Sitzung wird geladen..."
+  },
+  "appLayout": {
+    "portal": "Uni-Portal",
+    "workspace": "ARBEITSBEREICH",
+    "mainNavigation": "Hauptnavigation",
+    "universityWorkspace": "Uni-Arbeitsbereich",
+    "logout": "Abmelden",
+    "closeNavigation": "Navigation schließen",
+    "toggleNavigation": "Navigation umschalten",
+    "universityPortal": "UNIVERSITÄTS-PORTAL",
+    "myWorkspace": "Mein Arbeitsbereich",
+    "user": "Benutzer"
+  },
+  "home": {
+    "nav": {
+      "about": "Über uns",
+      "discover": "Entdecken",
+      "campusLife": "Campus-Leben"
+    },
+    "hero": {
+      "category": "AUSBILDUNG & FORSCHUNG",
+      "status": "UNIVERSITÄTSPROFIL",
+      "eyebrow": "CAMBRIDGE, MASSACHUSETTS",
+      "title": "Harvard University",
+      "tagline": "Veritas. Excellence. Impact.",
+      "established": "GEGRÜNDET 1636"
+    },
+    "alt": {
+      "campus": "Universitäts-Campus",
+      "students": "Universitätsstudenten",
+      "lab": "Forschungslabor",
+      "community": "Universitäts-Gemeinschaft"
+    },
+    "profile": {
+      "eyebrow": "DIE UNIVERSITÄT",
+      "motto": "Veritas. Excellence. Impact.",
+      "text": "Harvard University ist eine weltweit anerkannte Institution, die sich der Exzellenz in Lehre, Lernen und Forschung verschrieben hat. 1636 gegründet, gestaltet Harvard weiterhin Führungskräfte und erweitert Wissen zum Wohl der Gesellschaft.",
+      "tagUniversity": "Universität",
+      "tagHigherEd": "Hochbildung",
+      "tagResearch": "Forschung",
+      "tagIvy": "Ivy League",
+      "locationLabel": "STANDORT",
+      "locationValue": "Cambridge, Massachusetts",
+      "locationCountry": "Vereinigte Staaten",
+      "websiteLabel": "WEBSITE",
+      "websiteValue": "www.harvard.edu",
+      "websiteCaption": "Offizielle Universitäts-Website",
+      "establishedLabel": "GEGRÜNDET",
+      "establishedValue": "1636",
+      "establishedCaption": "Über drei Jahrhunderte Geschichte"
+    },
+    "actions": {
+      "website": "Website",
+      "websiteVisit": "Harvard besuchen",
+      "directions": "Anfahrt",
+      "directionsExplore": "Standort erkunden"
+    },
+    "highlights": {
+      "eyebrow": "HARVARD ENTDECKEN",
+      "title": "Eine Tradition, Wirkung zu zeigen.",
+      "subtitle": "Entdecken Sie die Ideen, Menschen und Erlebnisse, die diese Universität einzigartig machen.",
+      "academicExcellence": {
+        "title": "Akademische Exzellenz",
+        "description": "Eine Tradition herausragender Lehre und Lernens."
+      },
+      "researchDiscovery": {
+        "title": "Forschung & Entdeckung",
+        "description": "Ideen und Entdeckungen, die die Zukunft prägen."
+      },
+      "globalCommunity": {
+        "title": "Globale Gemeinschaft",
+        "description": "Eine Gemeinschaft aus Studierenden, Gelehrten und Absolventen."
+      },
+      "campusExperience": {
+        "title": "Campuserlebnis",
+        "description": "Ein Ort zum Lernen, Vernetzen und Wachsen."
+      }
+    },
+    "campus": {
+      "eyebrow": "LEBEN AN DER HARVARD",
+      "title": "Mehr als nur ein Ort zum Studieren.",
+      "caption": "CAMPUS & GEMEINSCHAFT",
+      "academicsLabel": "STUDIEN",
+      "academicsTitle": "Lernen ohne Grenzen.",
+      "academicsText": "Entdecken Sie neue Perspektiven und Möglichkeiten.",
+      "researchLabel": "FORSCHUNG",
+      "researchTitle": "Ideen zu Entdeckungen.",
+      "communityLabel": "GEMEINSCHAFT",
+      "communityTitle": "Finden Sie Ihre Gemeinschaft."
+    },
+    "unicore": {
+      "kicker": "IHRE UNIVERSITÄT, VERBUNDEN",
+      "title": "Alles beginnt mit UniCore.",
+      "text": "Ihr persönliches Tor zum Universitätsleben. Greifen Sie an einem Ort auf Ihr akademisches Dashboard, Ihren Stundenplan, Ankündigungen und studentische Ressourcen zu.",
+      "button": "UniCore betreten"
+    },
+    "footer": {
+      "university": "Harvard University",
+      "poweredBy": "Studentenplattform von"
+    }
+  },
+  "login": {
+    "eyebrow": "IHRES UNIVERSITÄTS-PORTAL",
+    "title": "Willkommen zurück",
+    "description": "Melden Sie sich an, um auf Ihre Kurse, Ankündigungen und Universitätinformationen zuzugreifen.",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "Geben Sie Ihre E-Mail ein",
+    "passwordLabel": "Passwort",
+    "forgotPassword": "Passwort vergessen?",
+    "passwordPlaceholder": "Geben Sie Ihr Passwort ein",
+    "signingIn": "Wird angemeldet…",
+    "noAccount": "Sie haben noch kein Konto?",
+    "goHome": "Zur Startseite",
+    "side": {
+      "kicker": "LERNEN. VERBINDEN. WACHSEN.",
+      "title": "Alles, was Sie für Ihre Universitätsweg brauchen.",
+      "text": "Ihr akademisches Leben, an einem Ort organisiert. Bleiben Sie informiert, verwalten Sie Ihr Lernen und bleiben Sie am Ball.",
+      "caption": "Ihr Universitätserlebnis, vereinfacht."
+    },
+    "sideBottom": "UNICORE · STUDENTEN-PORTAL"
+  },
+  "register": {
+    "eyebrow": "IHR UNICORE-ACCOUNT",
+    "title": "Erstellen Sie Ihr Konto",
+    "description": "Schließen Sie Ihre Einladung ab und richten Sie Ihren UniCore-Account ein.",
+    "checkingInvitation": "Ihre Einladung wird überprüft...",
+    "invitedMessage": "Sie wurden eingeladen, UniCore als {{role}} beizutreten.",
+    "invitationRequired": "Zur Erstellung eines UniCore-Kontos wird ein Einladungslink benötigt.",
+    "invalidInvitation": "Diese Einladung ist ungültig oder abgelaufen.",
+    "validInvitationRequired": "Eine gültige Einladung wird benötigt.",
+    "accountCreated": "Ihr Konto wurde erfolgreich erstellt! Sie können sich jetzt anmelden.",
+    "createAccountFailed": "Ihr Konto konnte nicht erstellt werden.",
+    "fullNameLabel": "Vollständiger Name",
+    "emailLabel": "E-Mail-Adresse",
+    "createPasswordLabel": "Passwort erstellen",
+    "passwordPlaceholder": "Erstellen Sie ein Passwort",
+    "passwordHint": "Verwenden Sie mindestens 8 Zeichen.",
+    "createAccount": "Konto erstellen",
+    "creatingAccount": "Konto wird erstellt…",
+    "needInvitation": "Brauchen Sie eine neue Einladung? Wenden Sie sich bitte an Ihren UniCore-Manager.",
+    "haveAccount": "Sie haben bereits ein Konto?",
+    "side": {
+      "kicker": "IHR NÄCHSTES KAPITEL",
+      "title": "Ein Ort für Ihr Universitätsleben.",
+      "text": "Behalten Sie akademische Updates im Blick, bleiben Sie mit Ihrem Lernen verbunden und bündeln Sie Ihre Universitätswesen.",
+      "caption": "Beginnen Sie Ihre UniCore-Reise."
+    },
+    "sideBottom": "UNICORE · STUDENTEN-PORTAL"
+  },
+  "forgot": {
+    "eyebrow": "KONTO-WIEDERHERSTELLUNG",
+    "title": "Passwort vergessen?",
+    "description": "Geben Sie die E-Mail-Adresse ein, die mit Ihrem UniCore-Account verknüpft ist. Wir senden Ihnen Anweisungen zum Zurücksetzen Ihres Passworts.",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "Geben Sie Ihre E-Mail ein",
+    "sendResetLink": "Reset-Link senden",
+    "sending": "Wird gesendet...",
+    "rememberPassword": "Passwort in Erinnerung?",
+    "genericError": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "side": {
+      "kicker": "IHRES KONTO. IHR ZUGANG.",
+      "title": "Die Rückkehr zu Ihrem Universitätsweg beginnt hier.",
+      "text": "Wir helfen Ihnen, den Zugriff auf Ihren UniCore-Account sicher wiederherzustellen.",
+      "caption": "Ihr Universitätserlebnis, vereinfacht."
+    },
+    "sideBottom": "UNICORE · STUDENTEN-PORTAL"
+  },
+  "reset": {
+    "eyebrow": "KONTO-WIEDERHERSTELLUNG",
+    "title": "Neues Passwort festlegen",
+    "description": "Wählen Sie ein neues Passwort für Ihren UniCore-Account.",
+    "invalidLink": "Dieser Passwort-Reset-Link ist ungültig.",
+    "passwordTooShort": "Ihr Passwort muss mindestens 8 Zeichen lang sein.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "resetFailed": "Ihr Passwort konnte nicht zurückgesetzt werden.",
+    "newPasswordLabel": "Neues Passwort",
+    "newPasswordPlaceholder": "Mindestens 8 Zeichen",
+    "confirmPasswordLabel": "Neues Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Geben Sie Ihr Passwort erneut ein",
+    "resetPassword": "Passwort zurücksetzen",
+    "updatingPassword": "Passwort wird aktualisiert…",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "side": {
+      "kicker": "EIN NEUER ANFANG",
+      "title": "Bleiben Sie am Ball.",
+      "text": "Erstellen Sie ein neues Passwort, um sicher zu Ihrem Universitätsportal zurückzukehren.",
+      "caption": "Ihr Universitätserlebnis, vereinfacht."
+    },
+    "sideBottom": "UNICORE · STUDENTEN-PORTAL"
+  },
+  "faq": {
+    "eyebrow": "HILFEZENTRUM",
+    "title": "Häufig gestellte Fragen",
+    "description": "Finden Sie schnelle Antworten zur Verwendung von UniCore.",
+    "searchPlaceholder": "Suchen…",
+    "all": "Alle",
+    "empty": "Keine Fragen entsprechen Ihrer Suche.",
+    "categories": {
+      "account": "Konto und Zugang",
+      "timetable": "Stundenplan",
+      "grades": "Noten",
+      "announcements": "Ankündigungen und Benachrichtigungen",
+      "achievements": "Erfolge",
+      "general": "Allgemein"
+    },
+    "items": {
+      "1": {
+        "question": "Wie erstelle ich ein Konto?",
+        "answer": "Konten werden nur auf Einladung erstellt: Ein Manager sendet eine Einladungs-E-Mail, und der Link darin lässt Sie Ihr Passwort festlegen."
+      },
+      "2": {
+        "question": "Ich habe mein Passwort vergessen. Was soll ich tun?",
+        "answer": "Klicken Sie auf der Anmeldeseite auf \"Passwort vergessen?\", geben Sie Ihre E-Mail ein und folgen Sie dem gesendeten Link."
+      },
+      "3": {
+        "question": "Warum wurde ich automatisch abgemeldet?",
+        "answer": "Sitzungen gelten eine Stunde; die Abmeldung auf einem Gerät beendet alle aktiven Sitzungen. Melden Sie sich einfach erneut an."
+      },
+      "4": {
+        "question": "Wie ändere ich meinen Namen?",
+        "answer": "Ihren Namen können Sie auf der Profilseite bearbeiten. Die anderen Felder sind nicht bearbeitbar."
+      },
+      "5": {
+        "question": "Warum kann ich meine E-Mail oder meine Rolle nicht ändern?",
+        "answer": "E-Mail und Rolle werden von einem Manager verwaltet."
+      },
+      "6": {
+        "question": "Wo finde ich meinen Lehrplan?",
+        "answer": "Ihr Plan wird auf der Seite Stundenplan angezeigt."
+      },
+      "7": {
+        "question": "Warum ist mein Stundenplan leer?",
+        "answer": "Wahrscheinlich sind Sie noch keiner Gruppe zugeteilt; wenden Sie sich an einen Manager."
+      },
+      "8": {
+        "question": "Wo sehe ich meine Noten?",
+        "answer": "Die Seite Noten listet alle Ihre Noten auf."
+      },
+      "9": {
+        "question": "Wie ist die Notenskala?",
+        "answer": "Noten werden auf einer Skala von 1 bis 12 vergeben. Die Note 12 ist die höchste Bewertung, 10 oder höher zählt als gutes Ergebnis."
+      },
+      "10": {
+        "question": "Ich glaube, eine meiner Noten ist falsch. Was soll ich tun?",
+        "answer": "Wenden Sie sich an die Dozentin oder den Dozenten, der die Note vergeben hat."
+      },
+      "11": {
+        "question": "Wo lese ich die Ankündigungen der Universität?",
+        "answer": "Auf der Seite Ankündigungen."
+      },
+      "12": {
+        "question": "Was ist der Unterschied zwischen Ankündigungen und Benachrichtigungen?",
+        "answer": "Ankündigungen werden von Managern für bestimmte Rollen veröffentlicht; Benachrichtigungen sind persönliche Hinweise mit einem Ungelesen-Badge."
+      },
+      "13": {
+        "question": "Wie markiere ich eine Benachrichtigung als gelesen?",
+        "answer": "Verwenden Sie den Button Als gelesen markieren auf der Seite Benachrichtigungen."
+      },
+      "14": {
+        "question": "Was sind Erfolge und wie verdiene ich sie?",
+        "answer": "Erfolge sind Meilensteine, die Sie durch die Nutzung des Portals sammeln: regelmäßig anmelden, beste Noten erzielen, gute Notenreihen halten, Benachrichtigungen lesen und Wochen, Monate oder Jahre mit starken Ergebnissen abschließen."
+      },
+      "15": {
+        "question": "Ich habe alles getan, aber mein Erfolg ist nicht aufgetaucht. Warum?",
+        "answer": "Erfolge werden beim Anmelden und bei der Aktualisierung von Noten geprüft; melden Sie sich einfach erneut an."
+      },
+      "16": {
+        "question": "Was kann jede Rolle in UniCore?",
+        "answer": "Studierende sehen Noten, Stundenplan und Ankündigungen; Dozierende verwalten Kurse und Noten; Manager erstellen Benutzer, veröffentlichen Ankündigungen und konfigurieren das System."
+      },
+      "17": {
+        "question": "Kann ich UniCore auf meinem Handy verwenden?",
+        "answer": "Ja, es funktioniert in jedem modernen mobilen Browser."
+      },
+      "18": {
+        "question": "Wen kontaktiere ich, wenn etwas nicht funktioniert?",
+        "answer": "Wenden Sie sich an Ihre Universitätsverwaltung oder an einen Manager."
+      }
+    }
+  },
+  "dashboard": {
+    "student": {
+      "eyebrow": "STUDIENDEN-ARBEITSBEREICH",
+      "welcome": "Willkommen zurück, {{name}}!",
+      "description": "Bleiben Sie organisiert, halten Sie den Überblick über die Neuigkeiten Ihrer Universität und arbeiten Sie an Ihren akademischen Zielen.",
+      "workspace": "IHRE ARBEITSUMGEBUNG",
+      "quickAccess": "Schnellzugriff",
+      "quickAccessDescription": "Direkt zu dem, was Sie brauchen.",
+      "timetable": {
+        "title": "Mein Stundenplan",
+        "description": "Behalten Sie Ihre Kurse im Überblick"
+      },
+      "courses": {
+        "title": "Kursmaterialien",
+        "description": "Zugriff auf Ihre Lernressourcen"
+      },
+      "grades": {
+        "title": "Meine Noten",
+        "description": "Bewerten Sie Ihren akademischen Fortschritt"
+      },
+      "stayInformed": "BLIEBEN SIE INFORMIERT",
+      "announcements": "Ankündigungen der Universität",
+      "footerCommunity": "Lern- und Akademische Gemeinschaft",
+      "footerRights": "© 2026 UniCore. Alle Rechte vorbehalten."
+    },
+    "simple": {
+      "title": "UniCore Dashboard",
+      "welcome": "Willkommen, {{name}}!",
+      "email": "E-Mail",
+      "role": "Rolle"
+    },
+    "teacher": {
+      "eyebrow": "DOZENT:INNEN-ARBEITSBEREICH",
+      "description": "Verwalten Sie Ihre Lehrtätigkeiten, bleiben Sie informiert und bringen Sie Ihre Studierenden weiter voran.",
+      "tools": "LEHRWERKZEUGE",
+      "quickAccessDescription": "Ihre wichtigsten Lehrbereiche.",
+      "courses": {
+        "title": "Meine Kurse",
+        "description": "Ihre Lehrekurse im Überblick"
+      },
+      "assignments": {
+        "title": "Aufgaben",
+        "description": "Studierendenaufgaben organisieren"
+      },
+      "results": {
+        "title": "Studienergebnisse",
+        "description": "Fortschritt der Studierenden prüfen"
+      },
+      "updates": "UNIVERSITÄTS-NEUIGKEITEN",
+      "footerCommunity": "Lern- und Akademische Gemeinschaft"
+    },
+    "manager": {
+      "eyebrow": "ADMINISTRATIONS-ARBEITSBEREICH",
+      "description": "Verwalten Sie die Benutzer Ihrer Universität, veröffentlichen Sie Ankündigungen und halten Sie Ihren Arbeitsbereich organisiert.",
+      "directory": "UNIVERSITÄTS-VERZEICHNIS",
+      "userOverview": "Benutzerübersicht",
+      "userOverviewText": "Konten und Zugriffsrollen verwalten.",
+      "totalUsers": "Alle Benutzer",
+      "registeredAccounts": "Registrierte Konten",
+      "students": "Studierende",
+      "studentAccounts": "Studierendenkonten",
+      "staff": "Dozent:innen und Manager:innen",
+      "staffAccounts": "Mitarbeiter und Verwaltung",
+      "registration": "KONTOREGISTRIERUNG",
+      "inviteStudent": "Studierende einladen",
+      "inviteStudentText": "Senden Sie eine Einladung zur Erstellung eines Studierendenkontos.",
+      "studentName": "Vollständiger Name der Studierenden",
+      "studentNamePlaceholder": "Vollständigen Namen eingeben",
+      "studentEmail": "E-Mail der Studierenden",
+      "sendInvitation": "Einladung senden",
+      "sendingInvitation": "Einladung wird gesendet…",
+      "invitationNote": "Die Studierenden erhalten eine E-Mail mit einem Registrierungslink. Der Link ist 24 Stunden gültig.",
+      "communication": "KOMMUNIKATION",
+      "footerCommunity": "Arbeitsbereich der Universitätsverwaltung"
+    }
+  },
+  "timetable": {
+    "eyebrow": "ZEITPLAN",
+    "title": "Stundenplan",
+    "subtitles": {
+      "student": "Die Veranstaltungen Ihrer Gruppe für diese Woche.",
+      "teacher": "Die Veranstaltungen, die Sie diese Woche lehren.",
+      "manager": "Alle Veranstaltungen. Nach Gruppe filtern oder neue hinzufügen."
+    },
+    "previousWeek": "Vorherige Woche",
+    "nextWeek": "Nächste Woche",
+    "today": "Heute",
+    "filterByGroup": "Nach Gruppe filtern",
+    "allGroups": "Alle Gruppen",
+    "loading": "Stundenplan wird geladen…",
+    "noLessons": "Keine Veranstaltungen diese Woche",
+    "noLessonsText": "Veranstaltungen, die für diese Woche geplant sind, erscheinen hier.",
+    "loadError": "Der Stundenplan konnte nicht geladen werden.",
+    "room": "Raum {{room}}",
+    "removeLesson": "Veranstaltung entfernen",
+    "removeLessonConfirm": "„{{subject}}\" für {{group}} entfernen?",
+    "form": {
+      "title": "Veranstaltung hinzufügen",
+      "description": "Wählen Sie eine Gruppe und eine Dozent:in und legen Sie die Zeit fest.",
+      "noGroups": "Es existieren noch keine Gruppen. Fügen Sie Gruppen zuerst in der Datenbank hinzu.",
+      "teacher": "Dozent:in",
+      "selectTeacher": "Dozent:in wählen",
+      "subject": "Fach",
+      "subjectPlaceholder": "z. B. Algorithmen",
+      "room": "Raum",
+      "roomPlaceholder": "z. B. B-204",
+      "starts": "Beginn",
+      "ends": "Ende",
+      "add": "Veranstaltung hinzufügen",
+      "added": "Die Veranstaltung wurde dem Stundenplan hinzugefügt."
+    }
+  },
+  "grades": {
+    "student": {
+      "eyebrow": "AKADEMISCHER FORTSCHRITT",
+      "title": "Meine Noten",
+      "description": "Ihre Noten und der Durchschnitt für den gewählten Zeitraum."
+    },
+    "group": "Gruppe",
+    "lesson": "Veranstaltung",
+    "selectGroup": "Gruppe wählen",
+    "selectLesson": "Veranstaltung wählen",
+    "selectStudent": "Studierende wählen",
+    "studentsCount_one": "{{count}} Studierende",
+    "studentsCount_other": "{{count}} Studierende",
+    "noStudents": "In dieser Gruppe sind keine Studierenden.",
+    "loadingStudents": "Studierende werden geladen…",
+    "loadingGrades": "Noten werden geladen…",
+    "noGrades": "Keine Noten für diesen Zeitraum.",
+    "averageGrade": "Durchschnittsnote",
+    "gradeCount_one": "{{count}} Note",
+    "gradeCount_other": "{{count}} Noten",
+    "period": "Zeitraum",
+    "periods": {
+      "all": "Gesamter Zeitraum",
+      "year": "Letztes Jahr",
+      "month": "Letzter Monat"
+    },
+    "columns": {
+      "subject": "Fach",
+      "teacher": "Dozent:in",
+      "lessonDate": "Datum der Veranstaltung",
+      "grade": "Note",
+      "student": "Studierende",
+      "currentGrade": "Aktuelle Note",
+      "newGrade": "Neue Note"
+    },
+    "teacher": {
+      "eyebrow": "LEHRWERKZEUGE",
+      "title": "Studierende benoten",
+      "description": "Wählen Sie eine Gruppe und eine Veranstaltung, um Studierende zu benoten.",
+      "noStartedLessons": "Diese Gruppe hat noch keine begonnenen Veranstaltungen.",
+      "oneGradeNote": "Eine Note pro Studierende für diese Veranstaltung. Sie können sie jederzeit ändern.",
+      "notGraded": "Noch nicht benotet",
+      "select": "Wählen",
+      "gradeFor": "Note für {{name}}",
+      "giveGrade": "Note vergeben",
+      "changeGrade": "Note ändern",
+      "saving": "Wird gespeichert…",
+      "gradeSaved": "Note für {{name}} gespeichert."
+    },
+    "manager": {
+      "eyebrow": "AKADEMISCHER FORTSCHRITT",
+      "title": "Noten der Studierenden",
+      "description": "Wählen Sie eine Gruppe und eine Studierende, um deren Noten zu prüfen."
+    }
+  },
+  "achievements": {
+    "student": {
+      "eyebrow": "IHRE MEILENSTEINE",
+      "title": "Meine Erfolge",
+      "description": "Erfolge werden automatisch verliehen, während Sie UniCore nutzen.",
+      "loading": "Erfolge werden geladen…"
+    },
+    "staff": {
+      "eyebrow": "MEILENSTEINE DER STUDIERENDEN",
+      "title": "Erfolge der Studierenden",
+      "description": "Wählen Sie eine Gruppe und eine Studierende, um deren Erfolge zu prüfen."
+    },
+    "summary": "{{earned}} von {{total}} Erfolgen errungen",
+    "earned": "Errungen am {{date}}",
+    "notEarned": "Noch nicht errungen",
+    "categories": {
+      "tenure": "Zeit bei uns",
+      "top_grades": "Topnoten",
+      "good_streak": "Erfolgsserie",
+      "activity": "Aktivität",
+      "informed": "Gut informiert",
+      "perfect": "Perfekte Zeiträume"
+    },
+    "levels": {
+      "tenure_1": {
+        "name": "Hallo, UniCore",
+        "description": "Zum ersten Mal anmelden."
+      },
+      "tenure_2": {
+        "name": "Eingelebt",
+        "description": "Sich einen Monat nach der ersten Anmeldung anmelden."
+      },
+      "tenure_3": {
+        "name": "Campus-Veteran",
+        "description": "Sich ein Jahr nach der ersten Anmeldung anmelden."
+      },
+      "top_grades_1": {
+        "name": "Goldstern",
+        "description": "Erhalten Sie Ihre erste Note mit {{topGrade}}."
+      },
+      "top_grades_2": {
+        "name": "Sternesammler",
+        "description": "Erhalten Sie 10 Noten mit {{topGrade}}."
+      },
+      "top_grades_3": {
+        "name": "Sternenbild",
+        "description": "Erhalten Sie 100 Noten mit {{topGrade}}."
+      },
+      "good_streak_1": {
+        "name": "Auf dem richtigen Weg",
+        "description": "Erhalten Sie 3 Noten mit {{goodGrade}} oder höher in Folge."
+      },
+      "good_streak_2": {
+        "name": "Uneinholbar",
+        "description": "Erhalten Sie 10 Noten mit {{goodGrade}} oder höher in Folge."
+      },
+      "good_streak_3": {
+        "name": "Zukünftige Legende",
+        "description": "Erhalten Sie 30 Noten mit {{goodGrade}} oder höher in Folge."
+      },
+      "activity_1": {
+        "name": "Gewohnheitstier",
+        "description": "7 Tage in Folge anmelden."
+      },
+      "activity_2": {
+        "name": "Uhrwerk",
+        "description": "30 Tage in Folge anmelden."
+      },
+      "activity_3": {
+        "name": "Hundertste",
+        "description": "An 100 verschiedenen Tagen anmelden."
+      },
+      "informed_1": {
+        "name": "Guter Zuhörer",
+        "description": "10 Benachrichtigungen lesen."
+      },
+      "informed_2": {
+        "name": "Auf dem Laufenden",
+        "description": "50 Benachrichtigungen lesen."
+      },
+      "informed_3": {
+        "name": "Orakel des Campus",
+        "description": "200 Benachrichtigungen lesen."
+      },
+      "perfect_1": {
+        "name": "Perfekte Woche",
+        "description": "Schließen Sie eine Woche mit mindestens 3 Noten und einem Durchschnitt von {{goodGrade}} oder höher ab."
+      },
+      "perfect_2": {
+        "name": "Perfekter Monat",
+        "description": "Schließen Sie einen Monat mit mindestens 10 Noten und einem Durchschnitt von {{goodGrade}} oder höher ab."
+      },
+      "perfect_3": {
+        "name": "Perfektes Jahr",
+        "description": "Schließen Sie ein Jahr mit mindestens 50 Noten und einem Durchschnitt von {{goodGrade}} oder höher ab."
+      }
+    },
+    "toast": {
+      "congratulations": "Glückwunsch!",
+      "earned": "Sie haben den Erfolg {{name}} errungen.",
+      "dismiss": "Benachrichtigung schließen"
+    }
+  },
+  "notifications": {
+    "eyebrow": "IHRE AKTUALISIERUNGEN",
+    "title": "Benachrichtigungen",
+    "description": "Bleiben Sie über Ankündigungen und wichtige Aktualisierungen informiert.",
+    "unread": "Ungelesen",
+    "newNotifications": "Neue Benachrichtigungen",
+    "newCount_one": "{{count}} neu",
+    "newCount_other": "{{count}} neu",
+    "loginRequired": "Bitte melden Sie sich an, um Ihre Benachrichtigungen anzuzeigen.",
+    "loading": "Benachrichtigungen werden geladen...",
+    "allCaughtUp": "Sie sind auf dem neuesten Stand!",
+    "allCaughtUpText": "Derzeit gibt es keine neuen Benachrichtigungen. Wir geben Ihnen Bescheid, sobald etwas eingeht.",
+    "new": "NEU",
+    "types": {
+      "announcement": "Ankündigung",
+      "achievement": "Erfolg",
+      "system": "System"
+    },
+    "markAsRead": "Als gelesen markieren"
+  },
+  "announcements": {
+    "eyebrow": "UNIVERSITÄTS-NEUIGKEITEN",
+    "title": "Ankündigungen",
+    "description": "Bleiben Sie über wichtige Neuigkeiten und Aktualisierungen von UniCore informiert.",
+    "refresh": "Aktualisieren",
+    "refreshing": "Wird aktualisiert…",
+    "loading": "Ankündigungen werden geladen…",
+    "loadError": "Ankündigungen konnten nicht geladen werden.",
+    "empty": "Noch keine Ankündigungen",
+    "emptyText": "Für Ihr Konto sind derzeit keine Ankündigungen verfügbar.",
+    "dateUnavailable": "Datum nicht verfügbar",
+    "publishedBy": "Veröffentlicht von {{name}}",
+    "administration": "Universitätsverwaltung",
+    "audiences": {
+      "all": "Alle",
+      "student": "Studierende",
+      "teacher": "Dozierende",
+      "manager": "Manager"
+    },
+    "audienceDescriptions": {
+      "all": "Alle Benutzer der Universität",
+      "student": "Nur Studienkonten",
+      "teacher": "Nur Lehrkräfte",
+      "manager": "Nur Verwaltung"
+    }
+  },
+  "manager": {
+    "editor": {
+      "eyebrow": "KOMMUNIKATIONSZENTRUM",
+      "create": "Ankündigungen erstellen",
+      "edit": "Ankündigung bearbeiten",
+      "description": "Teilen Sie wichtige Neuigkeiten und Aktualisierungen mit Ihrer Universitätsgemeinschaft.",
+      "editingMode": "BEREICHENSMODUS",
+      "newMessage": "NEUE NACHRICHT",
+      "required": "* Pflichtfeld",
+      "titleLabel": "Titel der Ankündigung",
+      "titlePlaceholder": "z. B. Wichtige Prüfungsinformation",
+      "titleHint": "Wählen Sie einen klaren, beschreibenden Titel.",
+      "messageLabel": "Nachricht",
+      "messagePlaceholder": "Schreiben Sie Ihre Ankündigung hier. Nennen Sie die wichtigsten Details und alle erforderlichen Schritte.",
+      "messageHint": "Halten Sie die Nachricht klar und verständlich.",
+      "characters": "{{count}} Zeichen",
+      "audienceQuestion": "Wer soll dies erhalten?",
+      "saveChanges": "Änderungen speichern →",
+      "publish": "Ankündigung veröffentlichen →",
+      "preview": "LIVE VORSCHAU",
+      "previewCaption": "So wird sie aussehen",
+      "previewDate": "Gerade eben",
+      "previewTitlePlaceholder": "Der Titel Ihrer Ankündigung",
+      "previewContentPlaceholder": "Ihre Nachricht wird hier angezeigt, während Sie schreiben. Verwenden Sie die Vorschau, um die Formulierung vor der Veröffentlichung zu prüfen.",
+      "previewBrand": "UniCore University",
+      "previewTip": "Ihre Ankündigung ist für das gewählte Publikum sichtbar. Prüfen Sie Titel und Nachricht vor der Veröffentlichung.",
+      "bothRequired": "Bitte geben Sie sowohl einen Titel als auch eine Nachricht ein.",
+      "updated": "Ihre Ankündigung wurde aktualisiert.",
+      "published": "Ihre Ankündigung wurde veröffentlicht.",
+      "saveError": "Die Ankündigung konnte nicht gespeichert werden."
+    },
+    "list": {
+      "eyebrow": "IHRE MITTEILUNGEN",
+      "title": "Veröffentlichte Ankündigungen",
+      "description": "Prüfen, bearbeiten oder entfernen Sie zuvor veröffentlichte Nachrichten.",
+      "filter": "Ankündigungen filtern",
+      "filters": {
+        "all": "Alle Ankündigungen",
+        "student": "Studierende",
+        "teacher": "Dozierende",
+        "manager": "Manager"
+      },
+      "deleteAll": "Alle Ankündigungen löschen",
+      "deleting": "Wird gelöscht…",
+      "deleteAllConfirm": "Sind Sie sicher, dass Sie alle {{count}} Ankündigungen löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "showingCount": "{{shown}} von {{total}} Ankündigungen angezeigt",
+      "noMatching": "Keine passenden Ankündigungen",
+      "noMatchingText": "Für dieses Publikum sind keine Ankündigungen vorhanden.",
+      "createFirst": "Erstellen Sie Ihre erste Ankündigung mit dem Editor oben.",
+      "deleted": "Ankündigung wurde erfolgreich gelöscht.",
+      "deleteError": "Die Ankündigung konnte nicht gelöscht werden.",
+      "allDeleted": "Alle Ankündigungen wurden erfolgreich gelöscht.",
+      "deleteAllError": "Nicht alle Ankündigungen konnten gelöscht werden."
+    }
+  },
+  "users": {
+    "eyebrow": "KONTOVERWALTUNG",
+    "title": "Benutzerverwaltung",
+    "description": "Anzeigen Sie registrierte Benutzer und verwalten Sie deren Konten.",
+    "refreshUsers": "Benutzer aktualisieren",
+    "universityUsers": "Benutzer der Universität",
+    "userCount": "{{shown}} von {{total}} Benutzern",
+    "searchLabel": "Benutzer nach E-Mail suchen",
+    "searchPlaceholder": "E-Mail-Adresse eingeben...",
+    "loadingUsers": "Benutzer werden geladen…",
+    "noUsers": "Keine Benutzer gefunden.",
+    "noUsersMatch": "Keine Benutzer passen zu dieser E-Mail-Suche.",
+    "columns": {
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle"
+    },
+    "you": "Sie",
+    "roleFor": "Rolle für {{name}}",
+    "deleteConfirm": "Sind Sie sicher, dass Sie {{name}} löschen möchten?",
+    "roleUpdated": "Die Benutzerrolle wurde erfolgreich aktualisiert.",
+    "deleted": "Benutzer wurde erfolgreich gelöscht.",
+    "invitationSent": "Einladung wurde erfolgreich gesendet!"
+  },
+  "profile": {
+    "eyebrow": "KONTOEINSTELLUNGEN",
+    "title": "Mein Profil",
+    "description": "Verwalten Sie Ihre persönlichen Informationen und Kontodaten.",
+    "unavailable": "Ihre Kontoinformationen sind derzeit nicht verfügbar.",
+    "roleUser": "Benutzer",
+    "yourName": "Ihr Name",
+    "yourEmail": "Ihre E-Mail",
+    "summaryNote": "Ihre Kontodaten werden sicher über UniCore verwaltet.",
+    "personalInformation": "Persönliche Informationen",
+    "personalInformationText": "Aktualisieren Sie Ihren Namen und sehen Sie Ihre registrierte E-Mail-Adresse.",
+    "fullName": "Vollständiger Name",
+    "email": "E-Mail-Adresse",
+    "emailHint": "Ihre E-Mail-Adresse kann nicht geändert werden.",
+    "accountRole": "Kontorolle",
+    "roleHint": "Ihre Rolle kann nicht von dieser Seite aus geändert werden.",
+    "nameRequired": "Bitte geben Sie Ihren Namen ein.",
+    "updated": "Ihr Profil wurde erfolgreich aktualisiert.",
+    "updateError": "Ihr Profil konnte nicht aktualisiert werden.",
+    "saveChanges": "Änderungen speichern",
+    "savingChanges": "Änderungen werden gespeichert…"
+  },
+  "courses": {
+    "eyebrow": "LERNEN",
+    "title": "Kursmaterialien",
+    "description": "Links, Dokumente und andere Ressourcen, die von Ihren Dozenten geteilt werden.",
+    "groupFilter": "Gruppe",
+    "allGroups": "Alle Gruppen",
+    "courses": "Kurse",
+    "total": "{{count}} gesamt",
+    "loadingCourses": "Kurse werden geladen...",
+    "loadCoursesError": "Kurse konnten nicht geladen werden.",
+    "noGroupTitle": "Noch nichts zu sehen",
+    "noGroupText": "Sie sind noch keiner Gruppe zugeteilt. Wenden Sie sich bitte an einen Manager.",
+    "noCoursesTitle": "Noch keine Kurse",
+    "noCoursesText": "Kurse erscheinen hier, sobald für Ihre Gruppe Veranstaltungen geplant sind.",
+    "materialsCount_one": "{{count}} Material",
+    "materialsCount_other": "{{count}} Materialien",
+    "addMaterial": "Material hinzufügen",
+    "closeForm": "Formular schließen",
+    "editMaterial": "MATERIAL BEARBEITEN",
+    "newMaterial": "NEUES MATERIAL",
+    "title": "Titel",
+    "titlePlaceholder": "z. B. Folien zu Kapitel 3",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Optionale kurze Beschreibung",
+    "type": "Typ",
+    "url": "URL",
+    "urlPlaceholder": "https://",
+    "saveChanges": "Änderungen speichern",
+    "saving": "Wird gespeichert...",
+    "cancel": "Abbrechen",
+    "loadingMaterials": "Materialien werden geladen...",
+    "loadMaterialsError": "Materialien konnten nicht geladen werden.",
+    "noMaterialsTitle": "Noch keine Materialien",
+    "noMaterialsText": "Für diesen Kurs wurden noch keine Materialien hinzugefügt.",
+    "addedBy": "Hinzugefügt von {{name}}",
+    "unknownAuthor": "Unbekannt",
+    "open": "Öffnen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteConfirm": "„{{title}}\" löschen?",
+    "materialAdded": "Material wurde erfolgreich hinzugefügt.",
+    "materialUpdated": "Material wurde erfolgreich aktualisiert.",
+    "materialDeleted": "Material wurde erfolgreich gelöscht.",
+    "saveError": "Das Material konnte nicht gespeichert werden.",
+    "deleteError": "Das Material konnte nicht gelöscht werden.",
+    "dateUnavailable": "Datum nicht verfügbar",
+    "types": {
+      "link": "Link",
+      "document": "Dokument",
+      "video": "Video",
+      "presentation": "Präsentation",
+      "other": "Sonstiges"
+    }
+  }
+}

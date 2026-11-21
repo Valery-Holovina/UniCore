@@ -1,22 +1,24 @@
 
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchNotifications } from '../features/notifications/notificationsSlice';
 import AchievementToasts from './AchievementToasts';
+import LanguageSwitcher from './LanguageSwitcher';
 import { logoutSession } from '../features/auth/authSlice';
 import '../components/LogoutButton.css';
-import UserManagement from '../pages/UserManagement.jsx';
 
 function AppLayout() {
   const dispatch = useDispatch();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { t } = useTranslation();
 
   const { user, token } = useSelector((state) => state.auth);
   const { items } = useSelector((state) => state.notifications);
   const navigate = useNavigate();
 
-  
+
 useEffect(() => {
   if (!token) return;
   dispatch(fetchNotifications(token));
@@ -34,35 +36,35 @@ useEffect(() => {
   ).length;
 
   const links = [
-    { label: 'Dashboard', to: '/dashboard', icon: '⌂' },
-    { label: 'Announcements', to: '/announcements', icon: '▤' },
-    { label: 'Notifications', to: '/notifications', icon: '♧' },
-    { label: 'Timetable', to: '/timetable', icon: '▦' },
-    { label: 'Course materials', to: '/courses', icon: '▱' },
-    { label: 'Grades', to: '/grades', icon: '✓' },
-    { label: 'Achievements', to: '/achievements', icon: '◇' },
-    { label: 'User Management', to: '/manager/users', icon: '♙' },
-    { label: 'FAQ', to: '/faq', icon: '?' },
-    { label: 'My profile', to: '/profile', icon: '○' },
+    { key: 'dashboard', to: '/dashboard', icon: '⌂' },
+    { key: 'announcements', to: '/announcements', icon: '▤' },
+    { key: 'notifications', to: '/notifications', icon: '♧' },
+    { key: 'timetable', to: '/timetable', icon: '▦' },
+    { key: 'courses', to: '/courses', icon: '▱' },
+    { key: 'grades', to: '/grades', icon: '✓' },
+    { key: 'achievements', to: '/achievements', icon: '◇' },
+    { key: 'userManagement', to: '/manager/users', icon: '♙' },
+    { key: 'faq', to: '/faq', icon: '?' },
+    { key: 'profile', to: '/profile', icon: '○' },
+  ];
+
+  const managerKeys = [
+    'dashboard',
+    'announcements',
+    'notifications',
+    'timetable',
+    'courses',
+    'grades',
+    'achievements',
+    'faq',
+    'profile',
+    'userManagement',
   ];
 
   const visibleLinks =
   user?.role === 'manager'
-    ? links.filter((link) =>
-        [
-          'Dashboard',
-          'Announcements',
-          'Notifications',
-          'Timetable',
-          'Grades',
-          'Achievements',
-          'Course materials',
-          'FAQ',
-          'My profile',
-          'User Management',
-        ].includes(link.label)
-      )
-    : links.filter((link) => link.label !== 'User Management');
+    ? links.filter((link) => managerKeys.includes(link.key))
+    : links.filter((link) => link.key !== 'userManagement');
 
     const handleLogout = async () => {
   try {
@@ -82,16 +84,16 @@ useEffect(() => {
           <div className="app-brand-mark">U</div>
           <div>
             <strong>UniCore</strong>
-            <span>University portal</span>
+            <span>{t('appLayout.portal')}</span>
           </div>
         </div>
 
-        <p className="sidebar-caption">WORKSPACE</p>
+        <p className="sidebar-caption">{t('appLayout.workspace')}</p>
 
-        <nav className="app-nav" aria-label="Main navigation">
+        <nav className="app-nav" aria-label={t('appLayout.mainNavigation')}>
           {visibleLinks.map((link) => (
             <NavLink
-              key={link.to}
+              key={link.key}
               to={link.to}
               end={link.to === '/dashboard'}
               className={({ isActive }) =>
@@ -103,7 +105,7 @@ useEffect(() => {
                 {link.icon}
               </span>
 
-              <span>{link.label}</span>
+              <span>{t(`nav.${link.key}`)}</span>
 
               {link.to === '/notifications' && unreadCount > 0 && (
                 <span className="notification-badge">
@@ -116,7 +118,7 @@ useEffect(() => {
 
         <div className="sidebar-footer">
   <div>
-    <span className="status-dot" /> University workspace
+    <span className="status-dot" /> {t('appLayout.universityWorkspace')}
   </div>
 
   <button
@@ -124,7 +126,7 @@ useEffect(() => {
     className="logout-button"
     onClick={handleLogout}
   >
-    Log out
+    {t('appLayout.logout')}
   </button>
 </div>
       </aside>
@@ -132,7 +134,7 @@ useEffect(() => {
       {menuOpen && (
         <button
           className="sidebar-overlay"
-          aria-label="Close navigation"
+          aria-label={t('appLayout.closeNavigation')}
           onClick={() => setMenuOpen(false)}
         />
       )}
@@ -142,18 +144,20 @@ useEffect(() => {
           <button
             className="menu-toggle"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label="Toggle navigation"
+            aria-label={t('appLayout.toggleNavigation')}
             aria-expanded={menuOpen}
           >
             ☰
           </button>
 
           <div className="topbar-context">
-            <span className="topbar-eyebrow">UNIVERSITY PORTAL</span>
-            <strong>My workspace</strong>
+            <span className="topbar-eyebrow">{t('appLayout.universityPortal')}</span>
+            <strong>{t('appLayout.myWorkspace')}</strong>
           </div>
 
           <div className="topbar-user">
+            <LanguageSwitcher />
+
             <div className="user-avatar">
               {(user?.full_name || user?.name || 'U')
                 .charAt(0)
@@ -161,8 +165,12 @@ useEffect(() => {
             </div>
 
             <div className="user-details">
-              <strong>{user?.full_name || user?.name || 'User'}</strong>
-              <span>{user?.role || 'Member'}</span>
+              <strong>{user?.full_name || user?.name || t('appLayout.user')}</strong>
+              <span>
+                {user?.role
+                  ? t(`common.roles.${user.role}`)
+                  : t('common.roles.member')}
+              </span>
             </div>
           </div>
         </header>

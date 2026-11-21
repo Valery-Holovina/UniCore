@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   getGradeGroups,
   getGroupStudents,
@@ -9,6 +10,7 @@ import GradesTable from '../components/GradesTable';
 
 function ManagerGrades() {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [groups, setGroups] = useState([]);
   const [students, setStudents] = useState([]);
@@ -86,23 +88,25 @@ function ManagerGrades() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">ACADEMIC PROGRESS</span>
-            <h2>Student grades</h2>
+            <span className="section-eyebrow">
+              {t('grades.manager.eyebrow')}
+            </span>
+            <h2>{t('grades.manager.title')}</h2>
           </div>
-          <p>Pick a group and a student to review their grades.</p>
+          <p>{t('grades.manager.description')}</p>
         </div>
 
         <div className="dashboard-panel">
           <div className="grades-picker">
             <div className="announcement-field">
-              <label htmlFor="grades-group">Group</label>
+              <label htmlFor="grades-group">{t('grades.group')}</label>
               <select
                 id="grades-group"
                 className="announcement-input"
                 value={groupId}
                 onChange={(event) => handleGroupChange(event.target.value)}
               >
-                <option value="">Select a group</option>
+                <option value="">{t('grades.selectGroup')}</option>
                 {groups.map((group) => (
                   <option key={group.id} value={group.id}>
                     {group.name}
@@ -112,7 +116,7 @@ function ManagerGrades() {
             </div>
 
             <div className="announcement-field">
-              <label htmlFor="grades-student">Student</label>
+              <label htmlFor="grades-student">{t('common.roles.student')}</label>
               <select
                 id="grades-student"
                 className="announcement-input"
@@ -120,7 +124,7 @@ function ManagerGrades() {
                 onChange={(event) => setStudentId(event.target.value)}
                 disabled={!groupId}
               >
-                <option value="">Select a student</option>
+                <option value="">{t('grades.selectStudent')}</option>
                 {students.map((student) => (
                   <option key={student.id} value={student.id}>
                     {student.full_name}
@@ -132,7 +136,7 @@ function ManagerGrades() {
 
           {groupId && students.length === 0 && (
             <p className="manager-empty-state">
-              There are no students in this group.
+              {t('grades.noStudents')}
             </p>
           )}
         </div>

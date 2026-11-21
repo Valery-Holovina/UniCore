@@ -1,10 +1,13 @@
 
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { getInvitation, registerUser } from '../api/authApi.js';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 function Register() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
 
   const invitationToken = searchParams.get('token');
@@ -20,15 +23,12 @@ function Register() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Validate the invitation
   useEffect(() => {
     let isActive = true;
 
     async function validateInvitation() {
       if (!invitationToken) {
-        setError(
-          'An invitation link is required to create a UniCore account.'
-        );
+        setError(t('register.invitationRequired'));
         setIsInvitationLoading(false);
         return;
       }
@@ -44,9 +44,7 @@ function Register() {
       } catch (error) {
         if (!isActive) return;
 
-        setError(
-          error.message || 'This invitation is invalid or has expired.'
-        );
+        setError(error.message || t('register.invalidInvitation'));
       } finally {
         if (isActive) {
           setIsInvitationLoading(false);
@@ -59,14 +57,14 @@ function Register() {
     return () => {
       isActive = false;
     };
-  }, [invitationToken]);
+  }, [invitationToken, t]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
 
     if (!invitation || !invitationToken) {
-      setError('A valid invitation is required.');
+      setError(t('register.validInvitationRequired'));
       return;
     }
 
@@ -82,11 +80,11 @@ function Register() {
 
       navigate('/login', {
         state: {
-          message: 'Your account has been created successfully! You can now log in.',
+          message: t('register.accountCreated'),
         },
       });
     } catch (error) {
-      setError(error.message || 'Could not create your account.');
+      setError(error.message || t('register.createAccountFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -97,30 +95,35 @@ function Register() {
   return (
     <main className="auth-page auth-register-page">
       <section className="auth-panel">
-        <header className="auth-brand">
-          <div className="auth-brand-mark">U</div>
-          <span>UniCore</span>
-        </header>
+        <div className="auth-panel-top">
+          <header className="auth-brand">
+            <div className="auth-brand-mark">U</div>
+            <span>UniCore</span>
+          </header>
+
+          <LanguageSwitcher />
+        </div>
 
         <div className="auth-content auth-register-content">
-          <span className="auth-eyebrow">YOUR UNICORE ACCOUNT</span>
+          <span className="auth-eyebrow">{t('register.eyebrow')}</span>
 
-          <h1>Create your account</h1>
+          <h1>{t('register.title')}</h1>
 
           <p className="auth-description">
-            Complete your invitation and set up your UniCore account.
+            {t('register.description')}
           </p>
 
           {isPageLoading && (
             <div className="auth-message">
-              Checking your invitation...
+              {t('register.checkingInvitation')}
             </div>
           )}
 
           {!isPageLoading && invitation && (
             <div className="auth-message">
-              You've been invited to join UniCore as a{' '}
-              <strong>{invitation.role}</strong>.
+              {t('register.invitedMessage', {
+                role: t(`common.roles.${invitation.role}`),
+              })}
             </div>
           )}
 
@@ -136,7 +139,7 @@ function Register() {
           {!isPageLoading && invitation && (
             <form className="auth-form" onSubmit={handleSubmit}>
               <div className="auth-field">
-                <label htmlFor="register-full-name">Full name</label>
+                <label htmlFor="register-full-name">{t('register.fullNameLabel')}</label>
                 <input
                   id="register-full-name"
                   type="text"
@@ -146,7 +149,7 @@ function Register() {
               </div>
 
               <div className="auth-field">
-                <label htmlFor="register-email">Email address</label>
+                <label htmlFor="register-email">{t('common.email')}</label>
                 <input
                   id="register-email"
                   type="email"
@@ -156,14 +159,14 @@ function Register() {
               </div>
 
               <div className="auth-field">
-                <label htmlFor="register-password">Create password</label>
+                <label htmlFor="register-password">{t('register.createPasswordLabel')}</label>
 
                 <div className="auth-password-wrap">
                   <input
                     id="register-password"
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="new-password"
-                    placeholder="Create a password"
+                    placeholder={t('register.passwordPlaceholder')}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     minLength={8}
@@ -175,15 +178,17 @@ function Register() {
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
                     aria-label={
-                      showPassword ? 'Hide password' : 'Show password'
+                      showPassword
+                        ? t('common.hidePassword')
+                        : t('common.showPassword')
                     }
                   >
-                    {showPassword ? 'Hide' : 'Show'}
+                    {showPassword ? t('common.hide') : t('common.show')}
                   </button>
                 </div>
 
                 <span className="auth-field-hint">
-                  Use at least 8 characters.
+                  {t('register.passwordHint')}
                 </span>
               </div>
 
@@ -192,7 +197,9 @@ function Register() {
                 type="submit"
                 disabled={isLoading}
               >
-                {isLoading ? 'Creating account…' : 'Create account'}
+                {isLoading
+                  ? t('register.creatingAccount')
+                  : t('register.createAccount')}
                 {!isLoading && <span aria-hidden="true">→</span>}
               </button>
             </form>
@@ -200,18 +207,19 @@ function Register() {
 
           {!isPageLoading && !invitation && (
             <p className="auth-switch">
-              Need a new invitation? Please contact your UniCore manager.
+              {t('register.needInvitation')}
             </p>
           )}
 
           <p className="auth-switch">
-            Already have an account? <Link to="/login">Sign in</Link>
+            {t('register.haveAccount')}{' '}
+            <Link to="/login">{t('common.signIn')}</Link>
           </p>
         </div>
 
         <footer className="auth-footer">
           <span>UniCore</span>
-          <span>University, connected.</span>
+          <span>{t('common.universityConnected')}</span>
         </footer>
       </section>
 
@@ -220,25 +228,24 @@ function Register() {
         <div className="auth-side-decoration auth-decoration-two" />
 
         <div className="auth-side-content">
-          <span className="auth-side-kicker">YOUR NEXT CHAPTER</span>
+          <span className="auth-side-kicker">{t('register.side.kicker')}</span>
 
-          <h2>One place for your university life.</h2>
+          <h2>{t('register.side.title')}</h2>
 
           <p>
-            Keep track of academic updates, connect with your learning,
-            and bring your university essentials together.
+            {t('register.side.text')}
           </p>
 
           <div className="auth-side-divider" />
 
           <div className="auth-side-caption">
             <span className="auth-caption-dot" />
-            <span>Start your UniCore journey.</span>
+            <span>{t('register.side.caption')}</span>
           </div>
         </div>
 
         <div className="auth-side-bottom">
-          UNICORE · STUDENT PORTAL
+          {t('register.sideBottom')}
         </div>
       </aside>
     </main>
@@ -246,5 +253,3 @@ function Register() {
 }
 
 export default Register;
-
-

@@ -1,16 +1,34 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import en from '../i18n/locales/en.json';
 import {
   getUnseenAchievements,
   markAchievementsSeen,
 } from '../api/achievementsApi';
+import { getAchievementLevel } from '../i18n/achievements';
 import CornerToast from './CornerToast';
 import './AchievementToasts.css';
 
 const CHECK_INTERVAL_MS = 30000;
 const TOAST_DURATION_MS = 7000;
 
+const ACHIEVEMENT_KEY_BY_NAME = Object.entries(
+  en.achievements.levels
+).reduce((map, [key, level]) => {
+  map[level.name] = key;
+  return map;
+}, {});
+
+function getAchievementKey(name) {
+  return ACHIEVEMENT_KEY_BY_NAME[name];
+}
+
 function AchievementToast({ achievement, onClose }) {
+  const { t } = useTranslation();
+  const key = achievement.key || getAchievementKey(achievement.name);
+  const { name } = getAchievementLevel(t, key, achievement);
+
   return (
     <CornerToast
       className="achievement-toast"
@@ -22,9 +40,9 @@ function AchievementToast({ achievement, onClose }) {
           <span className="achievement-toast-icon" aria-hidden="true">★</span>
 
           <div className="achievement-toast-body">
-            <strong>Congratulations!</strong>
+            <strong>{t('achievements.toast.congratulations')}</strong>
             <p>
-              You earned the achievement <b>{achievement.name}</b>.
+              {t('achievements.toast.earned', { name })}
             </p>
           </div>
 
@@ -32,7 +50,7 @@ function AchievementToast({ achievement, onClose }) {
             className="achievement-toast-close"
             type="button"
             onClick={close}
-            aria-label="Dismiss notification"
+            aria-label={t('achievements.toast.dismiss')}
           >
             ×
           </button>

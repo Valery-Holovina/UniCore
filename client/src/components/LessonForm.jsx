@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { createLesson } from '../api/lessonsApi';
 
 function LessonForm({ groups, teachers, onCreated }) {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [groupId, setGroupId] = useState('');
   const [teacherId, setTeacherId] = useState('');
@@ -36,7 +38,7 @@ function LessonForm({ groups, teachers, onCreated }) {
       setRoom('');
       setStartsAt('');
       setEndsAt('');
-      setMessage('Lesson added to the timetable.');
+      setMessage(t('timetable.form.added'));
 
       onCreated();
     } catch (err) {
@@ -49,13 +51,13 @@ function LessonForm({ groups, teachers, onCreated }) {
   return (
     <div className="dashboard-panel">
       <div className="timetable-form-heading">
-        <h3>Add a lesson</h3>
-        <p>Pick a group and a teacher, then set the time.</p>
+        <h3>{t('timetable.form.title')}</h3>
+        <p>{t('timetable.form.description')}</p>
       </div>
 
       {groups.length === 0 && (
         <p className="announcement-feedback announcement-feedback-error">
-          There are no groups yet. Add groups in the database first.
+          {t('timetable.form.noGroups')}
         </p>
       )}
 
@@ -79,7 +81,9 @@ function LessonForm({ groups, teachers, onCreated }) {
 
       <form className="timetable-form" onSubmit={handleSubmit}>
         <div className="announcement-field">
-          <label htmlFor="lesson-group">Group <span>*</span></label>
+          <label htmlFor="lesson-group">
+            {t('grades.group')} <span>*</span>
+          </label>
           <select
             id="lesson-group"
             className="announcement-input"
@@ -87,7 +91,7 @@ function LessonForm({ groups, teachers, onCreated }) {
             onChange={(event) => setGroupId(event.target.value)}
             required
           >
-            <option value="">Select a group</option>
+            <option value="">{t('grades.selectGroup')}</option>
             {groups.map((group) => (
               <option key={group.id} value={group.id}>
                 {group.name}
@@ -97,7 +101,9 @@ function LessonForm({ groups, teachers, onCreated }) {
         </div>
 
         <div className="announcement-field">
-          <label htmlFor="lesson-teacher">Teacher <span>*</span></label>
+          <label htmlFor="lesson-teacher">
+            {t('timetable.form.teacher')} <span>*</span>
+          </label>
           <select
             id="lesson-teacher"
             className="announcement-input"
@@ -105,7 +111,7 @@ function LessonForm({ groups, teachers, onCreated }) {
             onChange={(event) => setTeacherId(event.target.value)}
             required
           >
-            <option value="">Select a teacher</option>
+            <option value="">{t('timetable.form.selectTeacher')}</option>
             {teachers.map((teacher) => (
               <option key={teacher.id} value={teacher.id}>
                 {teacher.full_name}
@@ -115,32 +121,36 @@ function LessonForm({ groups, teachers, onCreated }) {
         </div>
 
         <div className="announcement-field">
-          <label htmlFor="lesson-subject">Subject <span>*</span></label>
+          <label htmlFor="lesson-subject">
+            {t('timetable.form.subject')} <span>*</span>
+          </label>
           <input
             id="lesson-subject"
             className="announcement-input"
             value={subject}
             onChange={(event) => setSubject(event.target.value)}
             maxLength={100}
-            placeholder="e.g. Algorithms"
+            placeholder={t('timetable.form.subjectPlaceholder')}
             required
           />
         </div>
 
         <div className="announcement-field">
-          <label htmlFor="lesson-room">Room</label>
+          <label htmlFor="lesson-room">{t('timetable.form.room')}</label>
           <input
             id="lesson-room"
             className="announcement-input"
             value={room}
             onChange={(event) => setRoom(event.target.value)}
             maxLength={50}
-            placeholder="e.g. B-204"
+            placeholder={t('timetable.form.roomPlaceholder')}
           />
         </div>
 
         <div className="announcement-field">
-          <label htmlFor="lesson-start">Starts <span>*</span></label>
+          <label htmlFor="lesson-start">
+            {t('timetable.form.starts')} <span>*</span>
+          </label>
           <input
             id="lesson-start"
             className="announcement-input"
@@ -152,7 +162,9 @@ function LessonForm({ groups, teachers, onCreated }) {
         </div>
 
         <div className="announcement-field">
-          <label htmlFor="lesson-end">Ends <span>*</span></label>
+          <label htmlFor="lesson-end">
+            {t('timetable.form.ends')} <span>*</span>
+          </label>
           <input
             id="lesson-end"
             className="announcement-input"
@@ -169,7 +181,9 @@ function LessonForm({ groups, teachers, onCreated }) {
             type="submit"
             disabled={isSaving || groups.length === 0}
           >
-            {isSaving ? 'Saving…' : 'Add lesson'}
+            {isSaving
+              ? t('courses.saving')
+              : t('timetable.form.add')}
           </button>
         </div>
       </form>

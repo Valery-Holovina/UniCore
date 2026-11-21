@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { resetPassword } from '../api/authApi.js';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 function ResetPassword() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -18,17 +21,17 @@ function ResetPassword() {
     setError('');
 
     if (!token) {
-      setError('This password reset link is invalid.');
+      setError(t('reset.invalidLink'));
       return;
     }
 
     if (password.length < 8) {
-      setError('Your password must be at least 8 characters long.');
+      setError(t('reset.passwordTooShort'));
       return;
     }
 
     if (password !== confirmPassword) {
-      setError('The passwords do not match.');
+      setError(t('reset.passwordMismatch'));
       return;
     }
 
@@ -42,7 +45,7 @@ function ResetPassword() {
         state: { message: data.message },
       });
     } catch (err) {
-      setError(err.message || 'Could not reset your password.');
+      setError(err.message || t('reset.resetFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -51,17 +54,21 @@ function ResetPassword() {
   return (
     <main className="auth-page">
       <section className="auth-panel">
-        <header className="auth-brand">
-          <div className="auth-brand-mark">U</div>
-          <span>UniCore</span>
-        </header>
+        <div className="auth-panel-top">
+          <header className="auth-brand">
+            <div className="auth-brand-mark">U</div>
+            <span>UniCore</span>
+          </header>
+
+          <LanguageSwitcher />
+        </div>
 
         <div className="auth-content">
-          <span className="auth-eyebrow">ACCOUNT RECOVERY</span>
-          <h1>Set a new password</h1>
+          <span className="auth-eyebrow">{t('reset.eyebrow')}</span>
+          <h1>{t('reset.title')}</h1>
 
           <p className="auth-description">
-            Choose a new password for your UniCore account.
+            {t('reset.description')}
           </p>
 
           {error && (
@@ -72,12 +79,12 @@ function ResetPassword() {
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="auth-field">
-              <label htmlFor="new-password">New password</label>
+              <label htmlFor="new-password">{t('reset.newPasswordLabel')}</label>
               <input
                 id="new-password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="At least 8 characters"
+                placeholder={t('reset.newPasswordPlaceholder')}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 minLength={8}
@@ -86,12 +93,12 @@ function ResetPassword() {
             </div>
 
             <div className="auth-field">
-              <label htmlFor="confirm-password">Confirm new password</label>
+              <label htmlFor="confirm-password">{t('reset.confirmPasswordLabel')}</label>
               <input
                 id="confirm-password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="Enter your password again"
+                placeholder={t('reset.confirmPasswordPlaceholder')}
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}
                 minLength={8}
@@ -104,19 +111,21 @@ function ResetPassword() {
               type="submit"
               disabled={isLoading || !token}
             >
-              {isLoading ? 'Updating password…' : 'Reset password'}
+              {isLoading
+                ? t('reset.updatingPassword')
+                : t('reset.resetPassword')}
               {!isLoading && <span aria-hidden="true">→</span>}
             </button>
           </form>
 
           <p className="auth-switch">
-            <Link to="/login">Back to sign in</Link>
+            <Link to="/login">{t('reset.backToSignIn')}</Link>
           </p>
         </div>
 
         <footer className="auth-footer">
           <span>UniCore</span>
-          <span>University, connected.</span>
+          <span>{t('common.universityConnected')}</span>
         </footer>
       </section>
 
@@ -125,22 +134,21 @@ function ResetPassword() {
         <div className="auth-side-decoration auth-decoration-two" />
 
         <div className="auth-side-content">
-          <span className="auth-side-kicker">A FRESH START</span>
-          <h2>Keep moving forward.</h2>
+          <span className="auth-side-kicker">{t('reset.side.kicker')}</span>
+          <h2>{t('reset.side.title')}</h2>
           <p>
-            Create a new password to securely return to your university
-            portal.
+            {t('reset.side.text')}
           </p>
 
           <div className="auth-side-divider" />
 
           <div className="auth-side-caption">
             <span className="auth-caption-dot" />
-            <span>Your university experience, simplified.</span>
+            <span>{t('reset.side.caption')}</span>
           </div>
         </div>
 
-        <div className="auth-side-bottom">UNICORE · STUDENT PORTAL</div>
+        <div className="auth-side-bottom">{t('reset.sideBottom')}</div>
       </aside>
     </main>
   );

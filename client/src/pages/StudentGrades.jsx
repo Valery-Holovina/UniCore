@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { getMyGrades } from '../api/gradesApi';
 import GradesTable from '../components/GradesTable';
 
 function StudentGrades() {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [period, setPeriod] = useState('all');
   const [data, setData] = useState({ grades: [], average: null, total: 0 });
@@ -49,10 +51,12 @@ function StudentGrades() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">ACADEMIC PROGRESS</span>
-            <h2>My grades</h2>
+            <span className="section-eyebrow">
+              {t('grades.student.eyebrow')}
+            </span>
+            <h2>{t('grades.student.title')}</h2>
           </div>
-          <p>Your grades and average for the selected period.</p>
+          <p>{t('grades.student.description')}</p>
         </div>
 
         {error && (

@@ -1,27 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   getGradeGroups,
   getGroupLessons,
   getLessonGrades,
   saveGrade,
 } from '../api/gradesApi';
+import { formatDate } from '../i18n/format';
 import CornerToast from '../components/CornerToast';
 
 const GRADE_VALUES = Array.from({ length: 12 }, (_, index) => index + 1);
 
-function formatLesson(lesson) {
-  const date = new Date(lesson.starts_at).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-
-  return `${lesson.subject} · ${date} ${lesson.starts_at.slice(11, 16)}`;
-}
-
 function TeacherGrades() {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [groups, setGroups] = useState([]);
   const [lessons, setLessons] = useState([]);
@@ -34,6 +27,16 @@ function TeacherGrades() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState(null);
   const toastCounter = useRef(0);
+
+  function formatLesson(lesson) {
+    const date = formatDate(lesson.starts_at, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+
+    return `${lesson.subject} · ${date} ${lesson.starts_at.slice(11, 16)}`;
+  }
 
   useEffect(() => {
     if (!token) return;
@@ -117,7 +120,7 @@ function TeacherGrades() {
       toastCounter.current += 1;
       setMessage({
         id: toastCounter.current,
-        text: `Grade saved for ${student.full_name}.`,
+        text: t('grades.teacher.gradeSaved', { name: student.full_name }),
       });
     } catch (err) {
       setError(err.message);
@@ -131,23 +134,25 @@ function TeacherGrades() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">TEACHING TOOLS</span>
-            <h2>Grade students</h2>
+            <span className="section-eyebrow">
+              {t('grades.teacher.eyebrow')}
+            </span>
+            <h2>{t('grades.teacher.title')}</h2>
           </div>
-          <p>Pick a group and a lesson, then grade the students.</p>
+          <p>{t('grades.teacher.description')}</p>
         </div>
 
         <div className="dashboard-panel">
           <div className="grades-picker">
             <div className="announcement-field">
-              <label htmlFor="grades-group">Group</label>
+              <label htmlFor="grades-group">{t('grades.group')}</label>
               <select
                 id="grades-group"
                 className="announcement-input"
                 value={groupId}
                 onChange={(event) => handleGroupChange(event.target.value)}
               >
-                <option value="">Select a group</option>
+                <option value="">{t('grades.selectGroup')}</option>
                 {groups.map((group) => (
                   <option key={group.id} value={group.id}>
                     {group.name}
@@ -157,7 +162,7 @@ function TeacherGrades() {
             </div>
 
             <div className="announcement-field">
-              <label htmlFor="grades-lesson">Lesson</label>
+              <label htmlFor="grades-lesson">{t('grades.lesson')}</label>
               <select
                 id="grades-lesson"
                 className="announcement-input"
@@ -165,7 +170,7 @@ function TeacherGrades() {
                 onChange={(event) => handleLessonChange(event.target.value)}
                 disabled={!groupId}
               >
-                <option value="">Select a lesson</option>
+                <option value="">{t('grades.selectLesson')}</option>
                 {lessons.map((lesson) => (
                   <option key={lesson.id} value={lesson.id}>
                     {formatLesson(lesson)}
@@ -177,7 +182,7 @@ function TeacherGrades() {
 
           {groupId && lessons.length === 0 && (
             <p className="manager-empty-state">
-              This group has no lessons that have started yet.
+              {t('grades.teacher.noStartedLessons')}
             </p>
           )}
         </div>
@@ -207,7 +212,7 @@ function TeacherGrades() {
                 className="grades-toast-close"
                 type="button"
                 onClick={close}
-                aria-label="Dismiss notification"
+                aria-label={t('common.dismissToast')}
               >
                 ×
               </button>
@@ -220,25 +225,31 @@ function TeacherGrades() {
         <section className="dashboard-section">
           <div className="manager-table-panel">
             <div className="manager-table-intro">
-              <p>One grade per student for this lesson. You can change it at any time.</p>
-              <span>{isLoading ? 'Loading…' : `${students.length} students`}</span>
+              <p>{t('grades.teacher.oneGradeNote')}</p>
+              <span>
+                {isLoading
+                  ? t('common.loading')
+                  : t('grades.studentsCount', { count: students.length })}
+              </span>
             </div>
 
             {isLoading ? (
-              <p className="manager-empty-state">Loading students…</p>
+              <p className="manager-empty-state">
+                {t('grades.loadingStudents')}
+              </p>
             ) : students.length === 0 ? (
               <p className="manager-empty-state">
-                There are no students in this group.
+                {t('grades.noStudents')}
               </p>
             ) : (
               <div className="manager-table-scroll">
                 <table className="manager-users-table">
                   <thead>
                     <tr>
-                      <th>Student</th>
-                      <th>Current grade</th>
-                      <th>New grade</th>
-                      <th>Actions</th>
+                      <th>{t('grades.columns.student')}</th>
+                      <th>{t('grades.columns.currentGrade')}</th>
+                      <th>{t('grades.columns.newGrade')}</th>
+                      <th>{t('common.actions')}</th>
                     </tr>
                   </thead>
 
@@ -259,7 +270,9 @@ function TeacherGrades() {
 
                           <td>
                             {student.value === null ? (
-                              <span className="grades-none">Not graded</span>
+                              <span className="grades-none">
+                                {t('grades.teacher.notGraded')}
+                              </span>
                             ) : (
                               <span className="grade-badge">{student.value}</span>
                             )}
@@ -269,7 +282,9 @@ function TeacherGrades() {
                             <select
                               className="manager-role-select"
                               value={draft}
-                              aria-label={`Grade for ${student.full_name}`}
+                              aria-label={t('grades.teacher.gradeFor', {
+                                name: student.full_name,
+                              })}
                               onChange={(event) =>
                                 setDrafts((current) => ({
                                   ...current,
@@ -277,7 +292,7 @@ function TeacherGrades() {
                                 }))
                               }
                             >
-                              <option value="">Select</option>
+                              <option value="">{t('grades.teacher.select')}</option>
                               {GRADE_VALUES.map((value) => (
                                 <option key={value} value={value}>
                                   {value}
@@ -298,10 +313,10 @@ function TeacherGrades() {
                               }
                             >
                               {savingId === student.student_id
-                                ? 'Saving…'
+                                ? t('grades.teacher.saving')
                                 : student.value === null
-                                  ? 'Give grade'
-                                  : 'Change grade'}
+                                  ? t('grades.teacher.giveGrade')
+                                  : t('grades.teacher.changeGrade')}
                             </button>
                           </td>
                         </tr>

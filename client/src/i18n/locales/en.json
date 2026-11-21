@@ -1,0 +1,801 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "search": "Search",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "reset": "Reset",
+    "open": "Open",
+    "role": "Role",
+    "actions": "Actions",
+    "dismissToast": "Dismiss notification",
+    "optional": "Optional",
+    "languageLabel": "Language",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "show": "Show",
+    "hide": "Hide",
+    "signIn": "Sign in",
+    "createAccount": "Create an account",
+    "password": "Password",
+    "email": "Email address",
+    "universityConnected": "University, connected.",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "manager": "Manager",
+      "member": "Member"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "announcements": "Announcements",
+    "notifications": "Notifications",
+    "timetable": "Timetable",
+    "courses": "Course materials",
+    "grades": "Grades",
+    "achievements": "Achievements",
+    "userManagement": "User Management",
+    "faq": "FAQ",
+    "profile": "My profile"
+  },
+  "app": {
+    "loadingSession": "Loading session..."
+  },
+  "appLayout": {
+    "portal": "University portal",
+    "workspace": "WORKSPACE",
+    "mainNavigation": "Main navigation",
+    "universityWorkspace": "University workspace",
+    "logout": "Log out",
+    "closeNavigation": "Close navigation",
+    "toggleNavigation": "Toggle navigation",
+    "universityPortal": "UNIVERSITY PORTAL",
+    "myWorkspace": "My workspace",
+    "user": "User"
+  },
+  "home": {
+    "nav": {
+      "about": "About",
+      "discover": "Discover",
+      "campusLife": "Campus life"
+    },
+    "hero": {
+      "category": "EDUCATION & RESEARCH",
+      "status": "UNIVERSITY PROFILE",
+      "eyebrow": "CAMBRIDGE, MASSACHUSETTS",
+      "title": "Harvard University",
+      "tagline": "Veritas. Excellence. Impact.",
+      "established": "ESTABLISHED 1636"
+    },
+    "alt": {
+      "campus": "University campus",
+      "students": "University students",
+      "lab": "Research laboratory",
+      "community": "University community"
+    },
+    "profile": {
+      "eyebrow": "THE UNIVERSITY",
+      "motto": "Veritas. Excellence. Impact.",
+      "text": "Harvard University is a world-renowned institution dedicated to excellence in teaching, learning, and research. Founded in 1636, Harvard continues to shape leaders and advance knowledge for the good of society.",
+      "tagUniversity": "University",
+      "tagHigherEd": "Higher Education",
+      "tagResearch": "Research",
+      "tagIvy": "Ivy League",
+      "locationLabel": "LOCATION",
+      "locationValue": "Cambridge, Massachusetts",
+      "locationCountry": "United States",
+      "websiteLabel": "WEBSITE",
+      "websiteValue": "www.harvard.edu",
+      "websiteCaption": "Official university website",
+      "establishedLabel": "ESTABLISHED",
+      "establishedValue": "1636",
+      "establishedCaption": "Over three centuries of history"
+    },
+    "actions": {
+      "website": "Website",
+      "websiteVisit": "Visit Harvard",
+      "directions": "Directions",
+      "directionsExplore": "Explore location"
+    },
+    "highlights": {
+      "eyebrow": "DISCOVER HARVARD",
+      "title": "A tradition of making an impact.",
+      "subtitle": "Explore the ideas, people and experiences that make this university distinctive.",
+      "academicExcellence": {
+        "title": "Academic Excellence",
+        "description": "A tradition of outstanding teaching and learning."
+      },
+      "researchDiscovery": {
+        "title": "Research & Discovery",
+        "description": "Ideas and discoveries that shape the future."
+      },
+      "globalCommunity": {
+        "title": "Global Community",
+        "description": "A community of students, scholars and alumni."
+      },
+      "campusExperience": {
+        "title": "Campus Experience",
+        "description": "A place to learn, connect and grow."
+      }
+    },
+    "campus": {
+      "eyebrow": "LIFE AT HARVARD",
+      "title": "More than a place to study.",
+      "caption": "CAMPUS & COMMUNITY",
+      "academicsLabel": "ACADEMICS",
+      "academicsTitle": "Learn without limits.",
+      "academicsText": "Discover new perspectives and possibilities.",
+      "researchLabel": "RESEARCH",
+      "researchTitle": "Ideas into discoveries.",
+      "communityLabel": "COMMUNITY",
+      "communityTitle": "Find your community."
+    },
+    "unicore": {
+      "kicker": "YOUR UNIVERSITY, CONNECTED",
+      "title": "Everything starts with UniCore.",
+      "text": "Your personal gateway to university life. Access your academic dashboard, timetable, announcements and student resources in one place.",
+      "button": "Enter UniCore"
+    },
+    "footer": {
+      "university": "Harvard University",
+      "poweredBy": "Student platform powered by"
+    }
+  },
+  "login": {
+    "eyebrow": "YOUR UNIVERSITY PORTAL",
+    "title": "Welcome back",
+    "description": "Sign in to access your courses, announcements, and university information.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Enter your email",
+    "passwordLabel": "Password",
+    "forgotPassword": "Forgot password?",
+    "passwordPlaceholder": "Enter your password",
+    "signingIn": "Signing in…",
+    "noAccount": "Don't have an account?",
+    "goHome": "Go to homepage",
+    "side": {
+      "kicker": "LEARN. CONNECT. GROW.",
+      "title": "Everything you need for your university journey.",
+      "text": "Your academic life, organized in one place. Stay informed, manage your learning, and keep moving forward.",
+      "caption": "Your university experience, simplified."
+    },
+    "sideBottom": "UNICORE · STUDENT PORTAL"
+  },
+  "register": {
+    "eyebrow": "YOUR UNICORE ACCOUNT",
+    "title": "Create your account",
+    "description": "Complete your invitation and set up your UniCore account.",
+    "checkingInvitation": "Checking your invitation...",
+    "invitedMessage": "You've been invited to join UniCore as a {{role}}.",
+    "invitationRequired": "An invitation link is required to create a UniCore account.",
+    "invalidInvitation": "This invitation is invalid or has expired.",
+    "validInvitationRequired": "A valid invitation is required.",
+    "accountCreated": "Your account has been created successfully! You can now log in.",
+    "createAccountFailed": "Could not create your account.",
+    "fullNameLabel": "Full name",
+    "emailLabel": "Email address",
+    "createPasswordLabel": "Create password",
+    "passwordPlaceholder": "Create a password",
+    "passwordHint": "Use at least 8 characters.",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account…",
+    "needInvitation": "Need a new invitation? Please contact your UniCore manager.",
+    "haveAccount": "Already have an account?",
+    "side": {
+      "kicker": "YOUR NEXT CHAPTER",
+      "title": "One place for your university life.",
+      "text": "Keep track of academic updates, connect with your learning, and bring your university essentials together.",
+      "caption": "Start your UniCore journey."
+    },
+    "sideBottom": "UNICORE · STUDENT PORTAL"
+  },
+  "forgot": {
+    "eyebrow": "ACCOUNT RECOVERY",
+    "title": "Forgot your password?",
+    "description": "Enter the email address associated with your UniCore account. We'll send you instructions to reset your password.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Enter your email",
+    "sendResetLink": "Send reset link",
+    "sending": "Sending...",
+    "rememberPassword": "Remember your password?",
+    "genericError": "Something went wrong. Please try again.",
+    "side": {
+      "kicker": "YOUR ACCOUNT. YOUR ACCESS.",
+      "title": "Getting back to your university journey starts here.",
+      "text": "We'll help you securely restore access to your UniCore account.",
+      "caption": "Your university experience, simplified."
+    },
+    "sideBottom": "UNICORE · STUDENT PORTAL"
+  },
+  "reset": {
+    "eyebrow": "ACCOUNT RECOVERY",
+    "title": "Set a new password",
+    "description": "Choose a new password for your UniCore account.",
+    "invalidLink": "This password reset link is invalid.",
+    "passwordTooShort": "Your password must be at least 8 characters long.",
+    "passwordMismatch": "The passwords do not match.",
+    "resetFailed": "Could not reset your password.",
+    "newPasswordLabel": "New password",
+    "newPasswordPlaceholder": "At least 8 characters",
+    "confirmPasswordLabel": "Confirm new password",
+    "confirmPasswordPlaceholder": "Enter your password again",
+    "resetPassword": "Reset password",
+    "updatingPassword": "Updating password…",
+    "backToSignIn": "Back to sign in",
+    "side": {
+      "kicker": "A FRESH START",
+      "title": "Keep moving forward.",
+      "text": "Create a new password to securely return to your university portal.",
+      "caption": "Your university experience, simplified."
+    },
+    "sideBottom": "UNICORE · STUDENT PORTAL"
+  },
+  "faq": {
+    "eyebrow": "HELP CENTER",
+    "title": "Frequently asked questions",
+    "description": "Find quick answers about using UniCore.",
+    "searchPlaceholder": "Search…",
+    "all": "All",
+    "empty": "No questions match your search.",
+    "categories": {
+      "account": "Account and access",
+      "timetable": "Timetable",
+      "grades": "Grades",
+      "announcements": "Announcements and notifications",
+      "achievements": "Achievements",
+      "general": "General"
+    },
+    "items": {
+      "1": {
+        "question": "How do I create an account?",
+        "answer": "Accounts are created by invitation only: a manager sends an invitation email, and the link in it lets you set your password."
+      },
+      "2": {
+        "question": "I forgot my password. What should I do?",
+        "answer": "On the login page click \"Forgot password?\", enter your email and follow the link sent to you."
+      },
+      "3": {
+        "question": "Why was I logged out automatically?",
+        "answer": "Sessions last one hour; logging out on one device ends all active sessions. Sign in again to continue."
+      },
+      "4": {
+        "question": "How do I change my name?",
+        "answer": "You can edit your name on the Profile page. Other fields are not editable."
+      },
+      "5": {
+        "question": "Why can't I change my email or role?",
+        "answer": "Email and role are managed by a manager."
+      },
+      "6": {
+        "question": "Where can I find my class schedule?",
+        "answer": "The Timetable page shows your schedule."
+      },
+      "7": {
+        "question": "Why is my timetable empty?",
+        "answer": "You are probably not assigned to a group yet; contact a manager."
+      },
+      "8": {
+        "question": "Where can I see my grades?",
+        "answer": "The Grades page lists all your grades."
+      },
+      "9": {
+        "question": "What is the grading scale?",
+        "answer": "Grades are given on a 1 to 12 scale. A grade of 12 is the top mark and 10 or higher counts as a good result."
+      },
+      "10": {
+        "question": "I think one of my grades is wrong. What should I do?",
+        "answer": "Contact the teacher who gave the grade."
+      },
+      "11": {
+        "question": "Where can I read university announcements?",
+        "answer": "The Announcements page."
+      },
+      "12": {
+        "question": "What is the difference between announcements and notifications?",
+        "answer": "Announcements are published by managers for specific roles; notifications are personal alerts shown with an unread badge."
+      },
+      "13": {
+        "question": "How do I mark a notification as read?",
+        "answer": "Use the Mark as read button on the Notifications page."
+      },
+      "14": {
+        "question": "What are achievements and how do I earn them?",
+        "answer": "Achievements are milestones you earn by using the portal: logging in regularly, getting top marks, keeping good grade streaks, reading notifications, and finishing weeks, months or years with strong results."
+      },
+      "15": {
+        "question": "I did everything but my achievement has not appeared. Why?",
+        "answer": "Achievements are evaluated when you log in and when grades are updated; try signing in again."
+      },
+      "16": {
+        "question": "What can each role do in UniCore?",
+        "answer": "Students can view grades, timetable and announcements; teachers can manage courses and grades; managers can create users, publish announcements and configure the system."
+      },
+      "17": {
+        "question": "Can I use UniCore on my phone?",
+        "answer": "Yes, it works in any modern mobile browser."
+      },
+      "18": {
+        "question": "Who do I contact if something does not work?",
+        "answer": "Contact your university administration or a manager."
+      }
+    }
+  },
+  "dashboard": {
+    "student": {
+      "eyebrow": "STUDENT WORKSPACE",
+      "welcome": "Welcome back, {{name}}!",
+      "description": "Stay organized, keep up with university news, and make progress toward your academic goals.",
+      "workspace": "YOUR WORKSPACE",
+      "quickAccess": "Quick access",
+      "quickAccessDescription": "Jump straight to what you need.",
+      "timetable": {
+        "title": "My timetable",
+        "description": "Keep track of your classes"
+      },
+      "courses": {
+        "title": "Course materials",
+        "description": "Access your study resources"
+      },
+      "grades": {
+        "title": "My grades",
+        "description": "Review your academic progress"
+      },
+      "stayInformed": "STAY INFORMED",
+      "announcements": "University announcements",
+      "footerCommunity": "Learning & Academic Community",
+      "footerRights": "© 2026 UniCore. All rights reserved."
+    },
+    "simple": {
+      "title": "UniCore Dashboard",
+      "welcome": "Welcome, {{name}}!",
+      "email": "Email",
+      "role": "Role"
+    },
+    "teacher": {
+      "eyebrow": "TEACHER WORKSPACE",
+      "description": "Manage your teaching activities, stay informed, and keep your students moving forward.",
+      "tools": "TEACHING TOOLS",
+      "quickAccessDescription": "Your essential teaching areas.",
+      "courses": {
+        "title": "My courses",
+        "description": "View your teaching courses"
+      },
+      "assignments": {
+        "title": "Assignments",
+        "description": "Organize student assignments"
+      },
+      "results": {
+        "title": "Student results",
+        "description": "Review student progress"
+      },
+      "updates": "UNIVERSITY UPDATES",
+      "footerCommunity": "Learning & Academic Community"
+    },
+    "manager": {
+      "eyebrow": "ADMINISTRATION WORKSPACE",
+      "description": "Oversee university users, publish announcements, and keep your university workspace organized.",
+      "directory": "UNIVERSITY DIRECTORY",
+      "userOverview": "User overview",
+      "userOverviewText": "Manage accounts and access roles.",
+      "totalUsers": "Total users",
+      "registeredAccounts": "Registered accounts",
+      "students": "Students",
+      "studentAccounts": "Student accounts",
+      "staff": "Teachers and managers",
+      "staffAccounts": "Staff and administration",
+      "registration": "ACCOUNT REGISTRATION",
+      "inviteStudent": "Invite a student",
+      "inviteStudentText": "Send an invitation to create a student account.",
+      "studentName": "Student's full name",
+      "studentNamePlaceholder": "Enter full name",
+      "studentEmail": "Student's email",
+      "sendInvitation": "Send invitation",
+      "sendingInvitation": "Sending invitation…",
+      "invitationNote": "The student will receive an email containing a registration link. The link expires after 24 hours.",
+      "communication": "COMMUNICATION",
+      "footerCommunity": "University Management Workspace"
+    }
+  },
+  "timetable": {
+    "eyebrow": "SCHEDULE",
+    "title": "Timetable",
+    "subtitles": {
+      "student": "Your group's lessons for the week.",
+      "teacher": "The lessons you teach this week.",
+      "manager": "All lessons. Filter by group or add new ones."
+    },
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "today": "Today",
+    "filterByGroup": "Filter by group",
+    "allGroups": "All groups",
+    "loading": "Loading timetable…",
+    "noLessons": "No lessons this week",
+    "noLessonsText": "Lessons that are scheduled for this week will appear here.",
+    "loadError": "Could not load the timetable.",
+    "room": "Room {{room}}",
+    "removeLesson": "Remove lesson",
+    "removeLessonConfirm": "Remove \"{{subject}}\" for {{group}}?",
+    "form": {
+      "title": "Add a lesson",
+      "description": "Pick a group and a teacher, then set the time.",
+      "noGroups": "There are no groups yet. Add groups in the database first.",
+      "teacher": "Teacher",
+      "selectTeacher": "Select a teacher",
+      "subject": "Subject",
+      "subjectPlaceholder": "e.g. Algorithms",
+      "room": "Room",
+      "roomPlaceholder": "e.g. B-204",
+      "starts": "Starts",
+      "ends": "Ends",
+      "add": "Add lesson",
+      "added": "Lesson added to the timetable."
+    }
+  },
+  "grades": {
+    "student": {
+      "eyebrow": "ACADEMIC PROGRESS",
+      "title": "My grades",
+      "description": "Your grades and average for the selected period."
+    },
+    "group": "Group",
+    "lesson": "Lesson",
+    "selectGroup": "Select a group",
+    "selectLesson": "Select a lesson",
+    "selectStudent": "Select a student",
+    "studentsCount_one": "{{count}} student",
+    "studentsCount_other": "{{count}} students",
+    "noStudents": "There are no students in this group.",
+    "loadingStudents": "Loading students…",
+    "loadingGrades": "Loading grades…",
+    "noGrades": "No grades for this period.",
+    "averageGrade": "Average grade",
+    "gradeCount_one": "{{count}} grade",
+    "gradeCount_other": "{{count}} grades",
+    "period": "Period",
+    "periods": {
+      "all": "All time",
+      "year": "Last year",
+      "month": "Last month"
+    },
+    "columns": {
+      "subject": "Subject",
+      "teacher": "Teacher",
+      "lessonDate": "Lesson date",
+      "grade": "Grade",
+      "student": "Student",
+      "currentGrade": "Current grade",
+      "newGrade": "New grade"
+    },
+    "teacher": {
+      "eyebrow": "TEACHING TOOLS",
+      "title": "Grade students",
+      "description": "Pick a group and a lesson, then grade the students.",
+      "noStartedLessons": "This group has no lessons that have started yet.",
+      "oneGradeNote": "One grade per student for this lesson. You can change it at any time.",
+      "notGraded": "Not graded",
+      "select": "Select",
+      "gradeFor": "Grade for {{name}}",
+      "giveGrade": "Give grade",
+      "changeGrade": "Change grade",
+      "saving": "Saving…",
+      "gradeSaved": "Grade saved for {{name}}."
+    },
+    "manager": {
+      "eyebrow": "ACADEMIC PROGRESS",
+      "title": "Student grades",
+      "description": "Pick a group and a student to review their grades."
+    }
+  },
+  "achievements": {
+    "student": {
+      "eyebrow": "YOUR MILESTONES",
+      "title": "My achievements",
+      "description": "Achievements are earned automatically as you use UniCore.",
+      "loading": "Loading achievements…"
+    },
+    "staff": {
+      "eyebrow": "STUDENT MILESTONES",
+      "title": "Student achievements",
+      "description": "Pick a group and a student to review their achievements."
+    },
+    "summary": "{{earned}} of {{total}} achievements earned",
+    "earned": "Earned {{date}}",
+    "notEarned": "Not earned yet",
+    "categories": {
+      "tenure": "Time with us",
+      "top_grades": "Top marks",
+      "good_streak": "Success streak",
+      "activity": "Activity",
+      "informed": "Well informed",
+      "perfect": "Perfect periods"
+    },
+    "levels": {
+      "tenure_1": {
+        "name": "Hello, UniCore",
+        "description": "Log in for the first time."
+      },
+      "tenure_2": {
+        "name": "Settled In",
+        "description": "Log in a month after your first login."
+      },
+      "tenure_3": {
+        "name": "Campus Veteran",
+        "description": "Log in a year after your first login."
+      },
+      "top_grades_1": {
+        "name": "Gold Star",
+        "description": "Get your first grade of {{topGrade}}."
+      },
+      "top_grades_2": {
+        "name": "Star Collector",
+        "description": "Get 10 grades of {{topGrade}}."
+      },
+      "top_grades_3": {
+        "name": "Constellation",
+        "description": "Get 100 grades of {{topGrade}}."
+      },
+      "good_streak_1": {
+        "name": "On a Roll",
+        "description": "Get 3 grades of {{goodGrade}} or higher in a row."
+      },
+      "good_streak_2": {
+        "name": "Unstoppable",
+        "description": "Get 10 grades of {{goodGrade}} or higher in a row."
+      },
+      "good_streak_3": {
+        "name": "Legend in the Making",
+        "description": "Get 30 grades of {{goodGrade}} or higher in a row."
+      },
+      "activity_1": {
+        "name": "Creature of Habit",
+        "description": "Log in 7 days in a row."
+      },
+      "activity_2": {
+        "name": "Clockwork",
+        "description": "Log in 30 days in a row."
+      },
+      "activity_3": {
+        "name": "Centurion",
+        "description": "Log in on 100 different days."
+      },
+      "informed_1": {
+        "name": "Good Listener",
+        "description": "Read 10 notifications."
+      },
+      "informed_2": {
+        "name": "In the Know",
+        "description": "Read 50 notifications."
+      },
+      "informed_3": {
+        "name": "Oracle of the Campus",
+        "description": "Read 200 notifications."
+      },
+      "perfect_1": {
+        "name": "Perfect Week",
+        "description": "Finish a week with at least 3 grades and an average of {{goodGrade}} or higher."
+      },
+      "perfect_2": {
+        "name": "Perfect Month",
+        "description": "Finish a month with at least 10 grades and an average of {{goodGrade}} or higher."
+      },
+      "perfect_3": {
+        "name": "Perfect Year",
+        "description": "Finish a year with at least 50 grades and an average of {{goodGrade}} or higher."
+      }
+    },
+    "toast": {
+      "congratulations": "Congratulations!",
+      "earned": "You earned the achievement {{name}}.",
+      "dismiss": "Dismiss notification"
+    }
+  },
+  "notifications": {
+    "eyebrow": "YOUR UPDATES",
+    "title": "Notifications",
+    "description": "Stay informed about announcements and important updates.",
+    "unread": "Unread",
+    "newNotifications": "New notifications",
+    "newCount_one": "{{count}} new",
+    "newCount_other": "{{count}} new",
+    "loginRequired": "Please log in to view your notifications.",
+    "loading": "Loading notifications...",
+    "allCaughtUp": "You're all caught up!",
+    "allCaughtUpText": "There are no new notifications right now. We'll let you know when something arrives.",
+    "new": "NEW",
+    "types": {
+      "announcement": "Announcement",
+      "achievement": "Achievement",
+      "system": "System"
+    },
+    "markAsRead": "Mark as read"
+  },
+  "announcements": {
+    "eyebrow": "UNIVERSITY UPDATES",
+    "title": "Announcements",
+    "description": "Stay informed about important news and updates from UniCore.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "loading": "Loading announcements…",
+    "loadError": "Could not load announcements.",
+    "empty": "No announcements yet",
+    "emptyText": "There are currently no announcements available for your account.",
+    "dateUnavailable": "Date unavailable",
+    "publishedBy": "Published by {{name}}",
+    "administration": "University administration",
+    "audiences": {
+      "all": "Everyone",
+      "student": "Students",
+      "teacher": "Teachers",
+      "manager": "Managers"
+    },
+    "audienceDescriptions": {
+      "all": "All university users",
+      "student": "Student accounts only",
+      "teacher": "Teaching staff only",
+      "manager": "Administration only"
+    }
+  },
+  "manager": {
+    "editor": {
+      "eyebrow": "COMMUNICATION CENTRE",
+      "create": "Create an announcement",
+      "edit": "Edit announcement",
+      "description": "Share important news and updates with your university community.",
+      "editingMode": "EDITING MODE",
+      "newMessage": "NEW MESSAGE",
+      "required": "* Required",
+      "titleLabel": "Announcement title",
+      "titlePlaceholder": "e.g. Important examination update",
+      "titleHint": "Choose a clear, descriptive title.",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Write your announcement here. Include the important details and any actions people need to take.",
+      "messageHint": "Keep the message clear and easy to understand.",
+      "characters": "{{count}} characters",
+      "audienceQuestion": "Who should receive this?",
+      "saveChanges": "Save changes →",
+      "publish": "Publish announcement →",
+      "preview": "LIVE PREVIEW",
+      "previewCaption": "How it will look",
+      "previewDate": "Just now",
+      "previewTitlePlaceholder": "Your announcement title",
+      "previewContentPlaceholder": "Your message will appear here as you type. Use this preview to check the wording before publishing.",
+      "previewBrand": "UniCore University",
+      "previewTip": "Your announcement will be visible to the audience you select. Check the title and message before publishing.",
+      "bothRequired": "Please enter both a title and a message.",
+      "updated": "Your announcement has been updated.",
+      "published": "Your announcement has been published.",
+      "saveError": "Could not save the announcement."
+    },
+    "list": {
+      "eyebrow": "YOUR COMMUNICATIONS",
+      "title": "Published announcements",
+      "description": "Review, edit, or remove previously published messages.",
+      "filter": "Filter announcements",
+      "filters": {
+        "all": "All announcements",
+        "student": "Students",
+        "teacher": "Teachers",
+        "manager": "Managers"
+      },
+      "deleteAll": "Delete all announcements",
+      "deleting": "Deleting…",
+      "deleteAllConfirm": "Are you sure you want to delete all {{count}} announcements? This action cannot be undone.",
+      "showingCount": "Showing {{shown}} of {{total}} announcements",
+      "noMatching": "No matching announcements",
+      "noMatchingText": "There are no announcements for this audience.",
+      "createFirst": "Create your first announcement using the editor above.",
+      "deleted": "Announcement deleted successfully.",
+      "deleteError": "Could not delete the announcement.",
+      "allDeleted": "All announcements have been deleted successfully.",
+      "deleteAllError": "Could not delete all announcements."
+    }
+  },
+  "users": {
+    "eyebrow": "ACCOUNT ADMINISTRATION",
+    "title": "User management",
+    "description": "View registered users and manage their accounts.",
+    "refreshUsers": "Refresh users",
+    "universityUsers": "University users",
+    "userCount": "{{shown}} of {{total}} users",
+    "searchLabel": "Search users by email",
+    "searchPlaceholder": "Enter an email address...",
+    "loadingUsers": "Loading users…",
+    "noUsers": "No users found.",
+    "noUsersMatch": "No users match this email search.",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role"
+    },
+    "you": "You",
+    "roleFor": "Role for {{name}}",
+    "deleteConfirm": "Are you sure you want to delete {{name}}?",
+    "roleUpdated": "User role updated successfully.",
+    "deleted": "User deleted successfully.",
+    "invitationSent": "Invitation sent successfully!"
+  },
+  "profile": {
+    "eyebrow": "ACCOUNT SETTINGS",
+    "title": "My profile",
+    "description": "Manage your personal information and account details.",
+    "unavailable": "Your account information is currently unavailable.",
+    "roleUser": "User",
+    "yourName": "Your name",
+    "yourEmail": "Your email",
+    "summaryNote": "Your account details are managed securely through UniCore.",
+    "personalInformation": "Personal information",
+    "personalInformationText": "Update your name and view your registered email address.",
+    "fullName": "Full name",
+    "email": "Email address",
+    "emailHint": "Your email address cannot be changed.",
+    "accountRole": "Account role",
+    "roleHint": "Your role cannot be changed from this page.",
+    "nameRequired": "Please enter your name.",
+    "updated": "Your profile has been updated successfully.",
+    "updateError": "Could not update your profile.",
+    "saveChanges": "Save changes",
+    "savingChanges": "Saving changes…"
+  },
+  "courses": {
+    "eyebrow": "LEARNING",
+    "title": "Course materials",
+    "description": "Links, documents and other resources shared by your teachers.",
+    "groupFilter": "Group",
+    "allGroups": "All groups",
+    "courses": "Courses",
+    "total": "{{count}} total",
+    "loadingCourses": "Loading courses...",
+    "loadCoursesError": "Could not load courses.",
+    "noGroupTitle": "Nothing to show yet",
+    "noGroupText": "You are not assigned to a group yet. Please contact a manager.",
+    "noCoursesTitle": "No courses yet",
+    "noCoursesText": "Courses appear here as soon as lessons are scheduled for your group.",
+    "materialsCount_one": "{{count}} material",
+    "materialsCount_other": "{{count}} materials",
+    "addMaterial": "Add material",
+    "closeForm": "Close form",
+    "editMaterial": "EDIT MATERIAL",
+    "newMaterial": "NEW MATERIAL",
+    "title": "Title",
+    "titlePlaceholder": "e.g. Chapter 3 slides",
+    "description": "Description",
+    "descriptionPlaceholder": "Optional short description",
+    "type": "Type",
+    "url": "URL",
+    "urlPlaceholder": "https://",
+    "saveChanges": "Save changes",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "loadingMaterials": "Loading materials...",
+    "loadMaterialsError": "Could not load materials.",
+    "noMaterialsTitle": "No materials yet",
+    "noMaterialsText": "No materials have been added to this course yet.",
+    "addedBy": "Added by {{name}}",
+    "unknownAuthor": "Unknown",
+    "open": "Open",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete \"{{title}}\"?",
+    "materialAdded": "Material added successfully.",
+    "materialUpdated": "Material updated successfully.",
+    "materialDeleted": "Material deleted successfully.",
+    "saveError": "Could not save the material.",
+    "deleteError": "Could not delete the material.",
+    "dateUnavailable": "Date unavailable",
+    "types": {
+      "link": "Link",
+      "document": "Document",
+      "video": "Video",
+      "presentation": "Presentation",
+      "other": "Other"
+    }
+  }
+}

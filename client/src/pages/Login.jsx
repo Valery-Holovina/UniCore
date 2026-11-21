@@ -1,11 +1,14 @@
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../features/auth/authSlice.js';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 function Login() {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const { isLoading, error } = useSelector((state) => state.auth);
 
   const location = useLocation();
@@ -34,19 +37,22 @@ function Login() {
   return (
     <main className="auth-page">
       <section className="auth-panel">
-        <header className="auth-brand">
-  <Link to="/" className="auth-brand-mark" aria-label="Go to homepage">
-    U
-  </Link>
-  <span>UniCore</span>
-</header>
+        <div className="auth-panel-top">
+          <header className="auth-brand">
+    <Link to="/" className="auth-brand-mark" aria-label={t('login.goHome')}>
+      U
+    </Link>
+    <span>UniCore</span>
+  </header>
+
+          <LanguageSwitcher />
+        </div>
 
         <div className="auth-content">
-          <span className="auth-eyebrow">YOUR UNIVERSITY PORTAL</span>
-          <h1>Welcome back</h1>
+          <span className="auth-eyebrow">{t('login.eyebrow')}</span>
+          <h1>{t('login.title')}</h1>
           <p className="auth-description">
-            Sign in to access your courses, announcements, and university
-            information.
+            {t('login.description')}
           </p>
 
           {successMessage && (
@@ -63,12 +69,12 @@ function Login() {
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="auth-field">
-              <label htmlFor="login-email">Email address</label>
+              <label htmlFor="login-email">{t('common.email')}</label>
               <input
                 id="login-email"
                 type="email"
                 autoComplete="email"
-                placeholder="Enter your email"
+                placeholder={t('login.emailPlaceholder')}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
@@ -76,18 +82,18 @@ function Login() {
             </div>
             <div className="auth-field">
               <div className="auth-label-row">
-  <label htmlFor="login-password">Password</label>
-  <Link to="/forgot-password" className="auth-forgot-link">
-    Forgot password?
-  </Link>
-</div>
+    <label htmlFor="login-password">{t('common.password')}</label>
+    <Link to="/forgot-password" className="auth-forgot-link">
+      {t('login.forgotPassword')}
+    </Link>
+  </div>
 
               <div className="auth-password-wrap">
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
-                  placeholder="Enter your password"
+                  placeholder={t('login.passwordPlaceholder')}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   required
@@ -96,9 +102,13 @@ function Login() {
                   className="auth-password-toggle"
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={
+                    showPassword
+                      ? t('common.hidePassword')
+                      : t('common.showPassword')
+                  }
                 >
-                  {showPassword ? 'Hide' : 'Show'}
+                  {showPassword ? t('common.hide') : t('common.show')}
                 </button>
               </div>
             </div>
@@ -108,19 +118,20 @@ function Login() {
               type="submit"
               disabled={isLoading}
             >
-              {isLoading ? 'Signing in…' : 'Sign in'}
+              {isLoading ? t('login.signingIn') : t('common.signIn')}
               {!isLoading && <span aria-hidden="true">→</span>}
             </button>
           </form>
 
           <p className="auth-switch">
-            Don't have an account? <Link to="/register">Create an account</Link>
+            {t('login.noAccount')}{' '}
+            <Link to="/register">{t('common.createAccount')}</Link>
           </p>
         </div>
 
         <footer className="auth-footer">
           <span>UniCore</span>
-          <span>University, connected.</span>
+          <span>{t('common.universityConnected')}</span>
         </footer>
       </section>
 
@@ -129,26 +140,24 @@ function Login() {
         <div className="auth-side-decoration auth-decoration-two" />
 
         <div className="auth-side-content">
-          <span className="auth-side-kicker">LEARN. CONNECT. GROW.</span>
-          <h2>Everything you need for your university journey.</h2>
+          <span className="auth-side-kicker">{t('login.side.kicker')}</span>
+          <h2>{t('login.side.title')}</h2>
           <p>
-            Your academic life, organized in one place. Stay informed,
-            manage your learning, and keep moving forward.
+            {t('login.side.text')}
           </p>
 
           <div className="auth-side-divider" />
 
           <div className="auth-side-caption">
             <span className="auth-caption-dot" />
-            <span>Your university experience, simplified.</span>
+            <span>{t('login.side.caption')}</span>
           </div>
         </div>
 
-        <div className="auth-side-bottom">UNICORE · STUDENT PORTAL</div>
+        <div className="auth-side-bottom">{t('login.sideBottom')}</div>
       </aside>
     </main>
   );
 }
 
 export default Login;
-

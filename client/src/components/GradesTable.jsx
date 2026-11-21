@@ -1,16 +1,7 @@
-const periods = [
-  { value: 'all', label: 'All time' },
-  { value: 'year', label: 'Last year' },
-  { value: 'month', label: 'Last month' },
-];
+import { useTranslation } from 'react-i18next';
+import { formatDate } from '../i18n/format';
 
-function formatDate(value) {
-  return new Date(value).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
+const PERIODS = ['all', 'year', 'month'];
 
 function GradesTable({
   grades,
@@ -20,16 +11,20 @@ function GradesTable({
   onPeriodChange,
   isLoading,
 }) {
+  const { t } = useTranslation();
+
   return (
     <div className="manager-table-panel">
       <div className="grades-toolbar">
         <div className="grades-average">
-          <span>Average grade</span>
+          <span>{t('grades.averageGrade')}</span>
           <strong>
             {isLoading || average === null ? '—' : average.toFixed(2)}
           </strong>
           <small>
-            {isLoading ? 'Loading…' : `${total} ${total === 1 ? 'grade' : 'grades'}`}
+            {isLoading
+              ? t('common.loading')
+              : t('grades.gradeCount', { count: total })}
           </small>
         </div>
 
@@ -37,29 +32,29 @@ function GradesTable({
           className="announcement-input grades-select"
           value={period}
           onChange={(event) => onPeriodChange(event.target.value)}
-          aria-label="Period"
+          aria-label={t('grades.period')}
         >
-          {periods.map((item) => (
-            <option key={item.value} value={item.value}>
-              {item.label}
+          {PERIODS.map((value) => (
+            <option key={value} value={value}>
+              {t(`grades.periods.${value}`)}
             </option>
           ))}
         </select>
       </div>
 
       {isLoading ? (
-        <p className="manager-empty-state">Loading grades…</p>
+        <p className="manager-empty-state">{t('grades.loadingGrades')}</p>
       ) : grades.length === 0 ? (
-        <p className="manager-empty-state">No grades for this period.</p>
+        <p className="manager-empty-state">{t('grades.noGrades')}</p>
       ) : (
         <div className="manager-table-scroll">
           <table className="manager-users-table">
             <thead>
               <tr>
-                <th>Subject</th>
-                <th>Teacher</th>
-                <th>Lesson date</th>
-                <th>Grade</th>
+                <th>{t('grades.columns.subject')}</th>
+                <th>{t('grades.columns.teacher')}</th>
+                <th>{t('grades.columns.lessonDate')}</th>
+                <th>{t('grades.columns.grade')}</th>
               </tr>
             </thead>
 
@@ -70,7 +65,13 @@ function GradesTable({
                     <strong>{grade.subject}</strong>
                   </td>
                   <td>{grade.teacher_name || '—'}</td>
-                  <td>{formatDate(grade.lesson_date)}</td>
+                  <td>
+                    {formatDate(grade.lesson_date, {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })}
+                  </td>
                   <td>
                     <span className="grade-badge">{grade.value}</span>
                   </td>

@@ -1,31 +1,29 @@
-
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Announcements from './Announcements';
 
 function TeacherDashboard() {
   const { user } = useSelector((state) => state.auth);
-  const firstName = user?.full_name?.split(' ')[0] || 'Teacher';
+  const { t } = useTranslation();
+  const firstName = user?.full_name?.split(' ')[0] || t('common.roles.teacher');
 
   const shortcuts = [
     {
+      key: 'courses',
       icon: '▦',
-      title: 'My courses',
-      description: 'View your teaching courses',
       to: '/courses',
       color: 'navy',
     },
     {
+      key: 'assignments',
       icon: '✓',
-      title: 'Assignments',
-      description: 'Organize student assignments',
       to: '/assignments',
       color: 'burgundy',
     },
     {
+      key: 'results',
       icon: '◇',
-      title: 'Student results',
-      description: 'Review student progress',
       to: '/grades',
       color: 'green',
     },
@@ -35,12 +33,11 @@ function TeacherDashboard() {
     <div className="dashboard-page">
       <section className="welcome-banner">
         <div className="welcome-copy">
-          <span className="section-eyebrow">TEACHER WORKSPACE</span>
-          <h1>Welcome back, {firstName}!</h1>
-          <p>
-            Manage your teaching activities, stay informed, and keep your
-            students moving forward.
-          </p>
+          <span className="section-eyebrow">
+            {t('dashboard.teacher.eyebrow')}
+          </span>
+          <h1>{t('dashboard.student.welcome', { name: firstName })}</h1>
+          <p>{t('dashboard.teacher.description')}</p>
         </div>
 
         <div className="welcome-decoration" aria-hidden="true">
@@ -53,10 +50,12 @@ function TeacherDashboard() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">TEACHING TOOLS</span>
-            <h2>Quick access</h2>
+            <span className="section-eyebrow">
+              {t('dashboard.teacher.tools')}
+            </span>
+            <h2>{t('dashboard.student.quickAccess')}</h2>
           </div>
-          <p>Your essential teaching areas.</p>
+          <p>{t('dashboard.teacher.quickAccessDescription')}</p>
         </div>
 
         <div className="shortcut-grid">
@@ -64,14 +63,16 @@ function TeacherDashboard() {
             <Link
               className="shortcut-card"
               to={item.to}
-              key={item.title}
+              key={item.key}
             >
               <span className={`shortcut-icon ${item.color}`}>
                 {item.icon}
               </span>
               <span className="shortcut-card-copy">
-                <strong>{item.title}</strong>
-                <span>{item.description}</span>
+                <strong>{t(`dashboard.teacher.${item.key}.title`)}</strong>
+                <span>
+                  {t(`dashboard.teacher.${item.key}.description`)}
+                </span>
               </span>
               <span className="shortcut-arrow" aria-hidden="true">↗</span>
             </Link>
@@ -82,8 +83,10 @@ function TeacherDashboard() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">UNIVERSITY UPDATES</span>
-            <h2>Announcements</h2>
+            <span className="section-eyebrow">
+              {t('dashboard.teacher.updates')}
+            </span>
+            <h2>{t('dashboard.student.announcements')}</h2>
           </div>
         </div>
 
@@ -93,10 +96,10 @@ function TeacherDashboard() {
       </section>
 
       <footer className="dashboard-footer">
-  <span>UniCore</span>
- <span>Learning & Academic Community</span>
-  <span>© 2026 UniCore. All rights reserved.</span>
-</footer>
+        <span>UniCore</span>
+        <span>{t('dashboard.teacher.footerCommunity')}</span>
+        <span>{t('dashboard.student.footerRights')}</span>
+      </footer>
     </div>
   );
 }

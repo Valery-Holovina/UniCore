@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   getAnnouncements,
   createAnnouncement,
@@ -8,23 +8,14 @@ import {
   deleteAnnouncement,
   deleteAllAnnouncements,
 } from '../api/announcementsApi';
+import { formatDateTime } from '../i18n/format';
 
-const audiences = {
-  all: { label: 'Everyone', description: 'All university users' },
-  student: { label: 'Students', description: 'Student accounts only' },
-  teacher: { label: 'Teachers', description: 'Teaching staff only' },
-  manager: { label: 'Managers', description: 'Administration only' },
-};
-
-const filters = [
-  { value: 'all', label: 'All announcements' },
-  { value: 'student', label: 'Students' },
-  { value: 'teacher', label: 'Teachers' },
-  { value: 'manager', label: 'Managers' },
-];
+const AUDIENCE_KEYS = ['all', 'student', 'teacher', 'manager'];
+const FILTER_KEYS = ['all', 'student', 'teacher', 'manager'];
 
 function ManagerAnnouncements() {
   const { token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [announcements, setAnnouncements] = useState([]);
   const [title, setTitle] = useState('');
@@ -48,7 +39,7 @@ function ManagerAnnouncements() {
       const data = await getAnnouncements(token);
       setAnnouncements(data);
     } catch (err) {
-      setError(err.message || 'Could not load announcements.');
+      setError(err.message || t('announcements.loadError'));
     } finally {
       setIsLoading(false);
     }
@@ -77,7 +68,7 @@ function ManagerAnnouncements() {
     };
 
     if (!announcement.title || !announcement.content) {
-      setError('Please enter both a title and a message.');
+      setError(t('manager.editor.bothRequired'));
       return;
     }
 
@@ -86,16 +77,16 @@ function ManagerAnnouncements() {
     try {
       if (editingId !== null) {
         await updateAnnouncement(token, editingId, announcement);
-        setMessage('Your announcement has been updated.');
+        setMessage(t('manager.editor.updated'));
       } else {
         await createAnnouncement(token, announcement);
-        setMessage('Your announcement has been published.');
+        setMessage(t('manager.editor.published'));
       }
 
       resetForm();
       await loadAnnouncements();
     } catch (err) {
-      setError(err.message || 'Could not save the announcement.');
+      setError(err.message || t('manager.editor.saveError'));
     } finally {
       setIsSaving(false);
     }
@@ -111,7 +102,7 @@ function ManagerAnnouncements() {
   }
 
   async function handleDelete(announcement) {
-    if (!window.confirm(`Delete "${announcement.title}"?`)) return;
+    if (!window.confirm(t('courses.deleteConfirm', { title: announcement.title }))) return;
 
     setError('');
     setMessage('');
@@ -125,9 +116,9 @@ function ManagerAnnouncements() {
 
       if (editingId === announcement.id) resetForm();
 
-      setMessage('Announcement deleted successfully.');
+      setMessage(t('manager.list.deleted'));
     } catch (err) {
-      setError(err.message || 'Could not delete the announcement.');
+      setError(err.message || t('manager.list.deleteError'));
     }
   }
 
@@ -135,7 +126,7 @@ function ManagerAnnouncements() {
     if (announcements.length === 0) return;
 
     const confirmed = window.confirm(
-      `Are you sure you want to delete all ${announcements.length} announcements? This action cannot be undone.`
+      t('manager.list.deleteAllConfirm', { count: announcements.length })
     );
 
     if (!confirmed) return;
@@ -151,33 +142,28 @@ function ManagerAnnouncements() {
       resetForm();
       setSelectedFilter('all');
 
-      setMessage('All announcements have been deleted successfully.');
+      setMessage(t('manager.list.allDeleted'));
     } catch (err) {
-      setError(err.message || 'Could not delete all announcements.');
+      setError(err.message || t('manager.list.deleteAllError'));
     } finally {
       setIsDeletingAll(false);
     }
   }
 
   const filteredAnnouncements = announcements.filter((announcement) => {
-  if (selectedFilter === 'all') return true;
+    if (selectedFilter === 'all') return true;
 
-  return announcement.target_role === selectedFilter;
-});
+    return announcement.target_role === selectedFilter;
+  });
 
   function formatDate(date) {
-    if (!date) return 'Date unavailable';
+    if (!date) return t('announcements.dateUnavailable');
 
-    const parsedDate = new Date(date);
-
-    return Number.isNaN(parsedDate.getTime())
-      ? 'Date unavailable'
-      : parsedDate.toLocaleString();
+    return formatDateTime(date) || t('announcements.dateUnavailable');
   }
 
   return (
     <div className="announcement-manager">
-
       {error && (
         <p className="announcement-feedback announcement-feedback-error" role="alert">
           {error}
@@ -193,13 +179,15 @@ function ManagerAnnouncements() {
       <section className="announcement-editor-section">
         <div className="announcement-section-heading">
           <div>
-            <span className="section-eyebrow">COMMUNICATION CENTRE</span>
+            <span className="section-eyebrow">
+              {t('manager.editor.eyebrow')}
+            </span>
             <h2>
-              {editingId !== null ? 'Edit announcement' : 'Create an announcement'}
+              {editingId !== null
+                ? t('manager.editor.edit')
+                : t('manager.editor.create')}
             </h2>
-            <p>
-              Share important news and updates with your university community.
-            </p>
+            <p>{t('manager.editor.description')}</p>
           </div>
 
           <span className="announcement-editor-mark" aria-hidden="true">✎</span>
@@ -208,13 +196,19 @@ function ManagerAnnouncements() {
         <div className="announcement-editor-grid">
           <form className="announcement-form" onSubmit={handleSubmit}>
             <div className="announcement-form-topline">
-              <span>{editingId !== null ? 'EDITING MODE' : 'NEW MESSAGE'}</span>
-              <span className="announcement-required-note">* Required</span>
+              <span>
+                {editingId !== null
+                  ? t('manager.editor.editingMode')
+                  : t('manager.editor.newMessage')}
+              </span>
+              <span className="announcement-required-note">
+                {t('manager.editor.required')}
+              </span>
             </div>
 
             <div className="announcement-field">
               <label htmlFor="announcement-title">
-                Announcement title <span>*</span>
+                {t('manager.editor.titleLabel')} <span>*</span>
               </label>
 
               <input
@@ -223,19 +217,19 @@ function ManagerAnnouncements() {
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 maxLength={200}
-                placeholder="e.g. Important examination update"
+                placeholder={t('manager.editor.titlePlaceholder')}
                 required
               />
 
               <div className="announcement-field-footer">
-                <span>Choose a clear, descriptive title.</span>
+                <span>{t('manager.editor.titleHint')}</span>
                 <span>{title.length}/200</span>
               </div>
             </div>
 
             <div className="announcement-field">
               <label htmlFor="announcement-content">
-                Message <span>*</span>
+                {t('manager.editor.messageLabel')} <span>*</span>
               </label>
 
               <textarea
@@ -244,21 +238,23 @@ function ManagerAnnouncements() {
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
                 rows={8}
-                placeholder="Write your announcement here. Include the important details and any actions people need to take."
+                placeholder={t('manager.editor.messagePlaceholder')}
                 required
               />
 
               <div className="announcement-field-footer">
-                <span>Keep the message clear and easy to understand.</span>
-                <span>{content.length} characters</span>
+                <span>{t('manager.editor.messageHint')}</span>
+                <span>
+                  {t('manager.editor.characters', { count: content.length })}
+                </span>
               </div>
             </div>
 
             <fieldset className="announcement-audience-field">
-              <legend>Who should receive this?</legend>
+              <legend>{t('manager.editor.audienceQuestion')}</legend>
 
               <div className="announcement-audience-options">
-                {Object.entries(audiences).map(([value, audience]) => (
+                {AUDIENCE_KEYS.map((value) => (
                   <label
                     className={`announcement-audience-option ${
                       targetRole === value ? 'selected' : ''
@@ -278,8 +274,12 @@ function ManagerAnnouncements() {
                     </span>
 
                     <span className="announcement-audience-copy">
-                      <strong>{audience.label}</strong>
-                      <span>{audience.description}</span>
+                      <strong>
+                        {t(`announcements.audiences.${value}`)}
+                      </strong>
+                      <span>
+                        {t(`announcements.audienceDescriptions.${value}`)}
+                      </span>
                     </span>
                   </label>
                 ))}
@@ -293,10 +293,10 @@ function ManagerAnnouncements() {
                 disabled={isSaving}
               >
                 {isSaving
-                  ? 'Saving…'
+                  ? t('courses.saving')
                   : editingId !== null
-                    ? 'Save changes →'
-                    : 'Publish announcement →'}
+                    ? t('manager.editor.saveChanges')
+                    : t('manager.editor.publish')}
               </button>
 
               {editingId !== null && (
@@ -310,7 +310,7 @@ function ManagerAnnouncements() {
                   }}
                   disabled={isSaving}
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </button>
               )}
             </div>
@@ -320,11 +320,11 @@ function ManagerAnnouncements() {
             <div className="announcement-preview-top">
               <span className="announcement-preview-label">
                 <span className="announcement-preview-dot" />
-                LIVE PREVIEW
+                {t('manager.editor.preview')}
               </span>
 
               <span className="announcement-preview-caption">
-                How it will look
+                {t('manager.editor.previewCaption')}
               </span>
             </div>
 
@@ -334,32 +334,33 @@ function ManagerAnnouncements() {
               <div className="announcement-preview-body">
                 <div className="announcement-preview-meta">
                   <span className={`announcement-audience-badge audience-${targetRole}`}>
-                    {audiences[targetRole]?.label || 'Everyone'}
+                    {t(`announcements.audiences.${targetRole}`)}
                   </span>
 
-                  <span className="announcement-preview-date">Just now</span>
+                  <span className="announcement-preview-date">
+                    {t('manager.editor.previewDate')}
+                  </span>
                 </div>
 
-                <h3>{title.trim() || 'Your announcement title'}</h3>
+                <h3>
+                  {title.trim() || t('manager.editor.previewTitlePlaceholder')}
+                </h3>
 
                 <p className={content.trim() ? '' : 'announcement-preview-placeholder'}>
                   {content.trim() ||
-                    'Your message will appear here as you type. Use this preview to check the wording before publishing.'}
+                    t('manager.editor.previewContentPlaceholder')}
                 </p>
 
                 <div className="announcement-preview-footer">
                   <span className="announcement-preview-brand">U</span>
-                  <span>UniCore University</span>
+                  <span>{t('manager.editor.previewBrand')}</span>
                 </div>
               </div>
             </article>
 
             <div className="announcement-preview-tip">
               <span aria-hidden="true">ⓘ</span>
-              <p>
-                Your announcement will be visible to the audience you select.
-                Check the title and message before publishing.
-              </p>
+              <p>{t('manager.editor.previewTip')}</p>
             </div>
           </aside>
         </div>
@@ -368,11 +369,11 @@ function ManagerAnnouncements() {
       <section className="announcement-list-section">
         <div className="announcement-list-heading">
           <div>
-            <span className="section-eyebrow">YOUR COMMUNICATIONS</span>
-            <h2>Published announcements</h2>
-            <p>
-              Review, edit, or remove previously published messages.
-            </p>
+            <span className="section-eyebrow">
+              {t('manager.list.eyebrow')}
+            </span>
+            <h2>{t('manager.list.title')}</h2>
+            <p>{t('manager.list.description')}</p>
           </div>
 
           <button
@@ -381,27 +382,32 @@ function ManagerAnnouncements() {
             onClick={loadAnnouncements}
             disabled={isLoading}
           >
-            {isLoading ? 'Refreshing…' : '↻ Refresh'}
+            {isLoading
+              ? t('announcements.refreshing')
+              : `↻ ${t('announcements.refresh')}`}
           </button>
         </div>
 
-       
         <div className="announcement-manager-controls">
           <div className="announcement-filter-section">
-            <h3>Filter announcements</h3>
+            <h3>{t('manager.list.filter')}</h3>
 
-            <div className="announcement-filters" role="group" aria-label="Filter announcements">
-              {filters.map((filter) => (
+            <div
+              className="announcement-filters"
+              role="group"
+              aria-label={t('manager.list.filter')}
+            >
+              {FILTER_KEYS.map((value) => (
                 <button
-                  key={filter.value}
+                  key={value}
                   type="button"
                   className={`announcement-filter-button ${
-                    selectedFilter === filter.value ? 'active' : ''
+                    selectedFilter === value ? 'active' : ''
                   }`}
-                  onClick={() => setSelectedFilter(filter.value)}
-                  aria-pressed={selectedFilter === filter.value}
+                  onClick={() => setSelectedFilter(value)}
+                  aria-pressed={selectedFilter === value}
                 >
-                  {filter.label}
+                  {t(`manager.list.filters.${value}`)}
                 </button>
               ))}
             </div>
@@ -413,30 +419,35 @@ function ManagerAnnouncements() {
             onClick={handleDeleteAll}
             disabled={announcements.length === 0 || isDeletingAll || isLoading}
           >
-            {isDeletingAll ? 'Deleting…' : 'Delete all announcements'}
+            {isDeletingAll
+              ? t('manager.list.deleting')
+              : t('manager.list.deleteAll')}
           </button>
         </div>
 
         <p className="announcement-filter-count">
-          Showing {filteredAnnouncements.length} of {announcements.length} announcements
+          {t('manager.list.showingCount', {
+            shown: filteredAnnouncements.length,
+            total: announcements.length,
+          })}
         </p>
 
         {isLoading ? (
           <div className="announcement-list-empty">
-            Loading announcements…
+            {t('announcements.loading')}
           </div>
         ) : filteredAnnouncements.length === 0 ? (
           <div className="announcement-list-empty">
             <span className="announcement-empty-icon">▤</span>
             <h3>
               {announcements.length === 0
-                ? 'No announcements yet'
-                : 'No matching announcements'}
+                ? t('announcements.empty')
+                : t('manager.list.noMatching')}
             </h3>
             <p>
               {announcements.length === 0
-                ? 'Create your first announcement using the editor above.'
-                : 'There are no announcements for this audience.'}
+                ? t('manager.list.createFirst')
+                : t('manager.list.noMatchingText')}
             </p>
           </div>
         ) : (
@@ -448,9 +459,12 @@ function ManagerAnnouncements() {
               >
                 <div className="announcement-published-main">
                   <div className="announcement-published-meta">
-                    <span className={`announcement-audience-badge audience-${announcement.target_role}`}>
-                      {audiences[announcement.target_role]?.label ||
-                        announcement.target_role}
+                    <span
+                      className={`announcement-audience-badge audience-${announcement.target_role}`}
+                    >
+                      {t(`announcements.audiences.${announcement.target_role}`, {
+                        defaultValue: announcement.target_role,
+                      })}
                     </span>
 
                     <span>{formatDate(announcement.created_at)}</span>
@@ -463,7 +477,11 @@ function ManagerAnnouncements() {
                   </p>
 
                   <div className="announcement-published-author">
-                    Published by {announcement.created_by_name || 'University administration'}
+                    {t('announcements.publishedBy', {
+                      name:
+                        announcement.created_by_name ||
+                        t('announcements.administration'),
+                    })}
                   </div>
                 </div>
 
@@ -473,7 +491,7 @@ function ManagerAnnouncements() {
                     type="button"
                     onClick={() => startEditing(announcement)}
                   >
-                    Edit
+                    {t('common.edit')}
                   </button>
 
                   <button
@@ -481,7 +499,7 @@ function ManagerAnnouncements() {
                     type="button"
                     onClick={() => handleDelete(announcement)}
                   >
-                    Delete
+                    {t('common.delete')}
                   </button>
                 </div>
               </article>
@@ -494,4 +512,3 @@ function ManagerAnnouncements() {
 }
 
 export default ManagerAnnouncements;
-

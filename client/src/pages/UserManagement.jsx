@@ -1,6 +1,6 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import {
   getUsers,
   updateUserRole,
@@ -10,6 +10,7 @@ import './UserManagement.css';
 
 function UserManagement() {
   const { user, token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [users, setUsers] = useState([]);
   const [searchEmail, setSearchEmail] = useState('');
@@ -50,7 +51,7 @@ function UserManagement() {
         )
       );
 
-      setMessage('User role updated successfully.');
+      setMessage(t('users.roleUpdated'));
     } catch (err) {
       setError(err.message);
     }
@@ -58,7 +59,7 @@ function UserManagement() {
 
   async function handleDelete(userId, fullName) {
     const confirmed = window.confirm(
-      `Are you sure you want to delete ${fullName}?`
+      t('users.deleteConfirm', { name: fullName })
     );
 
     if (!confirmed) return;
@@ -73,7 +74,7 @@ function UserManagement() {
         currentUsers.filter((item) => item.id !== userId)
       );
 
-      setMessage('User deleted successfully.');
+      setMessage(t('users.deleted'));
     } catch (err) {
       setError(err.message);
     }
@@ -95,10 +96,10 @@ function UserManagement() {
         <div className="section-heading manager-users-heading">
           <div>
             <span className="section-eyebrow">
-              ACCOUNT ADMINISTRATION
+              {t('users.eyebrow')}
             </span>
-            <h1>User management</h1>
-            <p>View registered users and manage their accounts.</p>
+            <h1>{t('users.title')}</h1>
+            <p>{t('users.description')}</p>
           </div>
 
           <button
@@ -106,23 +107,28 @@ function UserManagement() {
             onClick={loadUsers}
             disabled={isLoading}
           >
-            {isLoading ? 'Refreshing…' : '↻ Refresh users'}
+            {isLoading
+              ? t('announcements.refreshing')
+              : `↻ ${t('users.refreshUsers')}`}
           </button>
         </div>
 
         <div className="manager-table-panel">
           <div className="manager-table-intro">
-            <p>University users</p>
+            <p>{t('users.universityUsers')}</p>
             <span>
               {isLoading
-                ? 'Loading…'
-                : `${filteredUsers.length} of ${users.length} users`}
+                ? t('common.loading')
+                : t('users.userCount', {
+                    shown: filteredUsers.length,
+                    total: users.length,
+                  })}
             </span>
           </div>
 
           <div className="manager-user-search">
             <label htmlFor="user-email-search">
-              Search users by email
+              {t('users.searchLabel')}
             </label>
 
             <input
@@ -130,7 +136,7 @@ function UserManagement() {
               type="search"
               value={searchEmail}
               onChange={(event) => setSearchEmail(event.target.value)}
-              placeholder="Enter an email address..."
+              placeholder={t('users.searchPlaceholder')}
             />
           </div>
 
@@ -153,22 +159,22 @@ function UserManagement() {
           )}
 
           {isLoading ? (
-            <p className="manager-empty-state">Loading users…</p>
+            <p className="manager-empty-state">{t('users.loadingUsers')}</p>
           ) : filteredUsers.length === 0 ? (
             <p className="manager-empty-state">
               {users.length === 0
-                ? 'No users found.'
-                : 'No users match this email search.'}
+                ? t('users.noUsers')
+                : t('users.noUsersMatch')}
             </p>
           ) : (
             <div className="manager-table-scroll">
               <table className="manager-users-table">
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Actions</th>
+                    <th>{t('users.columns.name')}</th>
+                    <th>{t('users.columns.email')}</th>
+                    <th>{t('users.columns.role')}</th>
+                    <th>{t('common.actions')}</th>
                   </tr>
                 </thead>
 
@@ -185,7 +191,7 @@ function UserManagement() {
 
                           {item.id === user?.id && (
                             <span className="manager-you-label">
-                              You
+                              {t('users.you')}
                             </span>
                           )}
                         </div>
@@ -200,14 +206,22 @@ function UserManagement() {
                           className="manager-role-select"
                           value={item.role}
                           disabled={item.id === user?.id}
-                          aria-label={`Role for ${item.full_name}`}
+                          aria-label={t('users.roleFor', {
+                            name: item.full_name,
+                          })}
                           onChange={(event) =>
                             handleRoleChange(item.id, event.target.value)
                           }
                         >
-                          <option value="student">Student</option>
-                          <option value="teacher">Teacher</option>
-                          <option value="manager">Manager</option>
+                          <option value="student">
+                            {t('common.roles.student')}
+                          </option>
+                          <option value="teacher">
+                            {t('common.roles.teacher')}
+                          </option>
+                          <option value="manager">
+                            {t('common.roles.manager')}
+                          </option>
                         </select>
                       </td>
 
@@ -219,7 +233,7 @@ function UserManagement() {
                           }
                           disabled={item.id === user?.id}
                         >
-                          Delete
+                          {t('common.delete')}
                         </button>
                       </td>
                     </tr>

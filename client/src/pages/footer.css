@@ -9,7 +9,7 @@
   padding: 22px 4px;
   border-top: 1px solid var(--border, #e8e8ed);
   color: #92929c;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'Inter', sans-serif;
   font-size: 12px;
 }
 

@@ -16,10 +16,9 @@
 .manager-user-search label {
   flex: 0 0 auto;
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'Inter', sans-serif;
   font-size: 14px;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .manager-user-search input {
@@ -29,7 +28,7 @@
   padding: 0 15px 0 42px;
   box-sizing: border-box;
 
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'Inter', sans-serif;
   font-size: 14px;
   color: var(--text);
 
@@ -66,10 +65,6 @@
     flex-direction: column;
     gap: 9px;
     padding: 16px 18px;
-  }
-
-  .manager-user-search label {
-    white-space: normal;
   }
 
   .manager-user-search input {

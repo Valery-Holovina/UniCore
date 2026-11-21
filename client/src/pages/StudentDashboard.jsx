@@ -1,31 +1,30 @@
 
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Announcements from './Announcements';
 
 function StudentDashboard() {
   const { user } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
   const firstName = user?.full_name?.split(' ')[0] || 'Student';
 
   const shortcuts = [
     {
+      key: 'timetable',
       icon: '▦',
-      title: 'My timetable',
-      description: 'Keep track of your classes',
       to: '/timetable',
       color: 'navy',
     },
     {
+      key: 'courses',
       icon: '▤',
-      title: 'Course materials',
-      description: 'Access your study resources',
       to: '/courses',
       color: 'burgundy',
     },
     {
+      key: 'grades',
       icon: '✓',
-      title: 'My grades',
-      description: 'Review your academic progress',
       to: '/grades',
       color: 'green',
     },
@@ -35,11 +34,12 @@ function StudentDashboard() {
     <div className="dashboard-page">
       <section className="welcome-banner">
         <div className="welcome-copy">
-          <span className="section-eyebrow">STUDENT WORKSPACE</span>
-          <h1>Welcome back, {firstName}!</h1>
+          <span className="section-eyebrow">
+            {t('dashboard.student.eyebrow')}
+          </span>
+          <h1>{t('dashboard.student.welcome', { name: firstName })}</h1>
           <p>
-            Stay organized, keep up with university news, and make progress
-            toward your academic goals.
+            {t('dashboard.student.description')}
           </p>
         </div>
 
@@ -53,10 +53,12 @@ function StudentDashboard() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">YOUR WORKSPACE</span>
-            <h2>Quick access</h2>
+            <span className="section-eyebrow">
+              {t('dashboard.student.workspace')}
+            </span>
+            <h2>{t('dashboard.student.quickAccess')}</h2>
           </div>
-          <p>Jump straight to what you need.</p>
+          <p>{t('dashboard.student.quickAccessDescription')}</p>
         </div>
 
         <div className="shortcut-grid">
@@ -64,14 +66,14 @@ function StudentDashboard() {
             <Link
               className="shortcut-card"
               to={item.to}
-              key={item.title}
+              key={item.key}
             >
               <span className={`shortcut-icon ${item.color}`}>
                 {item.icon}
               </span>
               <span className="shortcut-card-copy">
-                <strong>{item.title}</strong>
-                <span>{item.description}</span>
+                <strong>{t(`dashboard.student.${item.key}.title`)}</strong>
+                <span>{t(`dashboard.student.${item.key}.description`)}</span>
               </span>
               <span className="shortcut-arrow" aria-hidden="true">↗</span>
             </Link>
@@ -82,8 +84,10 @@ function StudentDashboard() {
       <section className="dashboard-section">
         <div className="section-heading">
           <div>
-            <span className="section-eyebrow">STAY INFORMED</span>
-            <h2>University announcements</h2>
+            <span className="section-eyebrow">
+              {t('dashboard.student.stayInformed')}
+            </span>
+            <h2>{t('dashboard.student.announcements')}</h2>
           </div>
         </div>
         <div className="dashboard-panel">
@@ -91,12 +95,11 @@ function StudentDashboard() {
         </div>
       </section>
 
-      
-     <footer className="dashboard-footer">
-  <span>UniCore</span>
- <span>Learning & Academic Community</span>
-  <span>© 2026 UniCore. All rights reserved.</span>
-</footer>
+      <footer className="dashboard-footer">
+        <span>UniCore</span>
+        <span>{t('dashboard.student.footerCommunity')}</span>
+        <span>{t('dashboard.student.footerRights')}</span>
+      </footer>
 
     </div>
   );

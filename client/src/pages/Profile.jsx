@@ -1,12 +1,13 @@
-
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { updateProfile } from '../api/profileApi';
 import { updateUser } from '../features/auth/authSlice.js';
 
 function Profile() {
   const dispatch = useDispatch();
   const { user, token } = useSelector((state) => state.auth);
+  const { t } = useTranslation();
 
   const [fullName, setFullName] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -22,15 +23,18 @@ function Profile() {
   if (!user) {
     return (
       <section className="profile-page">
-        <h2>My profile</h2>
-        <p>Your account information is currently unavailable.</p>
+        <h2>{t('profile.title')}</h2>
+        <p>{t('profile.unavailable')}</p>
       </section>
     );
   }
 
   const role = user.role
-    ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
-    : 'User';
+    ? t(`common.roles.${user.role}`, {
+        defaultValue:
+          user.role.charAt(0).toUpperCase() + user.role.slice(1),
+      })
+    : t('profile.roleUser');
 
   const initials = (fullName || 'U')
     .trim()
@@ -46,7 +50,7 @@ function Profile() {
     setMessage('');
 
     if (!fullName.trim()) {
-      setError('Please enter your name.');
+      setError(t('profile.nameRequired'));
       return;
     }
 
@@ -60,9 +64,9 @@ function Profile() {
       setFullName(updatedUser.full_name);
       dispatch(updateUser(updatedUser));
 
-      setMessage('Your profile has been updated successfully.');
+      setMessage(t('profile.updated'));
     } catch (err) {
-      setError(err.message || 'Could not update your profile.');
+      setError(err.message || t('profile.updateError'));
     } finally {
       setIsSaving(false);
     }
@@ -78,9 +82,11 @@ function Profile() {
     <section className="profile-page">
       <div className="profile-page-heading">
         <div>
-          <span className="section-eyebrow">ACCOUNT SETTINGS</span>
-          <h2>My profile</h2>
-          <p>Manage your personal information and account details.</p>
+          <span className="section-eyebrow">
+            {t('profile.eyebrow')}
+          </span>
+          <h2>{t('profile.title')}</h2>
+          <p>{t('profile.description')}</p>
         </div>
       </div>
 
@@ -110,9 +116,9 @@ function Profile() {
             {initials || 'U'}
           </div>
 
-          <h3>{fullName || 'Your name'}</h3>
+          <h3>{fullName || t('profile.yourName')}</h3>
           <p className="profile-summary-email">
-            {email || 'Your email'}
+            {email || t('profile.yourEmail')}
           </p>
 
           <span className={`profile-role-badge profile-role-${user.role || 'user'}`}>
@@ -123,22 +129,24 @@ function Profile() {
 
           <div className="profile-summary-note">
             <span aria-hidden="true">✓</span>
-            <p>Your account details are managed securely through UniCore.</p>
+            <p>{t('profile.summaryNote')}</p>
           </div>
         </section>
 
         <section className="profile-details-card">
           <div className="profile-card-heading">
             <div>
-              <h3>Personal information</h3>
-              <p>Update your name and view your registered email address.</p>
+              <h3>{t('profile.personalInformation')}</h3>
+              <p>{t('profile.personalInformationText')}</p>
             </div>
             <span className="profile-details-icon" aria-hidden="true">◉</span>
           </div>
 
           <form className="profile-edit-form" onSubmit={handleSubmit}>
             <div className="profile-edit-field">
-              <label htmlFor="profile-full-name">Full name</label>
+              <label htmlFor="profile-full-name">
+                {t('profile.fullName')}
+              </label>
               <input
                 id="profile-full-name"
                 type="text"
@@ -154,7 +162,9 @@ function Profile() {
             </div>
 
             <div className="profile-edit-field">
-              <label htmlFor="profile-email">Email address</label>
+              <label htmlFor="profile-email">
+                {t('profile.email')}
+              </label>
               <input
                 id="profile-email"
                 type="email"
@@ -164,14 +174,14 @@ function Profile() {
                 autoComplete="email"
               />
               <span className="profile-field-hint">
-                Your email address cannot be changed.
+                {t('profile.emailHint')}
               </span>
             </div>
 
             <div className="profile-readonly-field">
-              <span>Account role</span>
+              <span>{t('profile.accountRole')}</span>
               <strong>{role}</strong>
-              <small>Your role cannot be changed from this page.</small>
+              <small>{t('profile.roleHint')}</small>
             </div>
 
             <div className="profile-form-actions">
@@ -180,7 +190,9 @@ function Profile() {
                 type="submit"
                 disabled={isSaving}
               >
-                {isSaving ? 'Saving changes…' : 'Save changes →'}
+                {isSaving
+                  ? t('profile.savingChanges')
+                  : `${t('profile.saveChanges')} →`}
               </button>
 
               <button
@@ -189,7 +201,7 @@ function Profile() {
                 onClick={handleReset}
                 disabled={isSaving}
               >
-                Reset
+                {t('common.reset')}
               </button>
             </div>
           </form>
@@ -200,5 +212,3 @@ function Profile() {
 }
 
 export default Profile;
-
-
