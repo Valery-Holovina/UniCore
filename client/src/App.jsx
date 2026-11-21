@@ -32,6 +32,7 @@ import ResetPassword from './pages/ResetPassword.jsx';
 import Home from './pages/Home.jsx';
 import Grades from './pages/Grades.jsx';
 import Achievements from './pages/Achievements.jsx';
+import FAQ from './pages/FAQ.jsx';
 import UserManagement from './pages/UserManagement.jsx';
 
 function App() {
@@ -97,6 +98,7 @@ function App() {
                   : <Announcements />
               }
             />
+          <Route path="/faq" element={<FAQ />} />
           </Route>
         </Route>
       </Routes>

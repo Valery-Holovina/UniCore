@@ -42,6 +42,7 @@ useEffect(() => {
     { label: 'Grades', to: '/grades', icon: '✓' },
     { label: 'Achievements', to: '/achievements', icon: '◇' },
     { label: 'User Management', to: '/manager/users', icon: '♙' },
+    { label: 'FAQ', to: '/faq', icon: '?' },
     { label: 'My profile', to: '/profile', icon: '○' },
   ];
 
@@ -55,6 +56,7 @@ useEffect(() => {
           'Timetable',
           'Grades',
           'Achievements',
+          'FAQ',
           'My profile',
           'User Management',
         ].includes(link.label)
