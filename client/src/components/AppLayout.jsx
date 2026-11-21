@@ -56,6 +56,7 @@ useEffect(() => {
           'Timetable',
           'Grades',
           'Achievements',
+          'Course materials',
           'FAQ',
           'My profile',
           'User Management',

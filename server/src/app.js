@@ -14,6 +14,7 @@ const groupsRouter = require('./routes/groups');
 const gradesRouter = require('./routes/grades');
 const achievementsRouter = require('./routes/achievements');
 const notificationsRoutes = require('./routes/notifications');
+const coursesRouter = require('./routes/courses');
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use('/api/groups', groupsRouter);
 app.use('/api/grades', gradesRouter);
 app.use('/api/achievements', achievementsRouter);
 app.use('/api/notifications', notificationsRoutes);
+app.use('/api/courses', coursesRouter);
 
 
 app.get('/', (req, res) => {

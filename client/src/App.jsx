@@ -33,6 +33,7 @@ import Home from './pages/Home.jsx';
 import Grades from './pages/Grades.jsx';
 import Achievements from './pages/Achievements.jsx';
 import FAQ from './pages/FAQ.jsx';
+import Courses from './pages/Courses.jsx';
 import UserManagement from './pages/UserManagement.jsx';
 
 function App() {
@@ -87,6 +88,7 @@ function App() {
               element={<Timetable />}
             />
             <Route path="/notifications" element={<Notifications />} />
+            <Route path="/courses" element={<Courses />} />
             <Route path="/grades" element={<Grades />} />
             <Route path="/achievements" element={<Achievements />} />
 
