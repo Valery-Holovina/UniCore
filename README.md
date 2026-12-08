@@ -249,7 +249,8 @@ The goal of UniCore is to provide a centralized digital environment for universi
 
 **UniCore – One platform for university life.**
 
-<img width="3294" height="1796" alt="Снимок 08 12 2026 в 17 13 (4)" src="https://github.com/user-attachments/assets/5edb8637-064c-44f2-bb07-ae68bf1e2498" />
+<img width="2614" height="1834" alt="Снимок 13 11 2026 в 11 53 (1)" src="https://github.com/user-attachments/assets/a6e0c1f6-223e-4e26-b328-39dd044a9ed6" />
+<img width="3170" height="1744" alt="Снимок 08 12 2026 в 17 12" src="https://github.com/user-attachments/assets/827b173a-defc-46b9-ba3f-bd06ec9cf5f3" />
 <img width="912" height="862" alt="Снимок 08 12 2026 в 17 17" src="https://github.com/user-attachments/assets/86d079f7-3508-4d3b-a4b9-adc91fc73fb8" />
 <img width="3294" height="1796" alt="Снимок 08 12 2026 в 17 15 (1)" src="https://github.com/user-attachments/assets/2944e2c2-cd0f-4c6d-a140-35ade9dba28b" />
 <img width="3294" height="1796" alt="Снимок 08 12 2026 в 17 15" src="https://github.com/user-attachments/assets/3ddd4070-692b-42a6-97ee-d74ba9559d7a" />
@@ -263,6 +264,4 @@ The goal of UniCore is to provide a centralized digital environment for universi
 <img width="2686" height="1588" alt="Снимок 13 11 2026 в 11 55" src="https://github.com/user-attachments/assets/67869392-aedf-4d2d-ab04-cab9ac4eec4a" />
 <img width="2686" height="1588" alt="Снимок 13 11 2026 в 11 54" src="https://github.com/user-attachments/assets/a0053bf8-3806-453d-a979-b95acf6cb348" />
 <img width="2804" height="1834" alt="Снимок 13 11 2026 в 11 54" src="https://github.com/user-attachments/assets/e498276f-f065-42b4-a188-e30c13150383" />
-<img width="2614" height="1834" alt="Снимок 13 11 2026 в 11 53 (1)" src="https://github.com/user-attachments/assets/a6e0c1f6-223e-4e26-b328-39dd044a9ed6" />
-<img width="3170" height="1744" alt="Снимок 08 12 2026 в 17 12" src="https://github.com/user-attachments/assets/827b173a-defc-46b9-ba3f-bd06ec9cf5f3" />
 
