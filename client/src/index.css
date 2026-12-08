@@ -1,0 +1,174 @@
+
+:root {
+  /* UniCore brand colors */
+  --navy: #17243a;
+  --navy-light: #243650;
+  --burgundy: #7f1d2d;
+  --burgundy-hover: #651625;
+  --success: #278365;
+
+  /* Backgrounds and surfaces */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-muted: #eef0f4;
+  --border: #e2e5eb;
+
+  /* Text */
+  --text: #4b5565;
+  --text-h: #17243a;
+  --text-muted: #788294;
+
+  /* Interaction */
+  --accent: var(--burgundy);
+  --accent-bg: #f8edf0;
+  --focus-ring: rgba(127, 29, 45, 0.22);
+
+  /* Effects */
+  --shadow-sm: 0 2px 8px rgba(23, 36, 58, 0.05);
+  --shadow-md: 0 8px 24px rgba(23, 36, 58, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  --heading: var(--sans);
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Custom dropdown arrow with proper spacing from the edge */
+select.announcement-input,
+select.manager-role-select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' fill='none' stroke='%23788294' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 12px;
+  cursor: pointer;
+}
+
+select.announcement-input {
+  padding-right: 42px;
+  background-position: right 16px center;
+}
+
+select.manager-role-select {
+  padding-right: 32px;
+  background-position: right 11px center;
+}
+
+select.announcement-input:disabled,
+select.manager-role-select:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--burgundy);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+img {
+  max-width: 100%;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 0.2em 0.4em;
+  border-radius: 5px;
+  background: var(--surface-muted);
+  color: var(--navy);
+}
+
+::selection {
+  background: #ead2d8;
+  color: var(--navy);
+}
+
+@media (max-width: 640px) {
+  :root {
+    font-size: 15px;
+  }
+}
+

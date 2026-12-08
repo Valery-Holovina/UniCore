@@ -1,0 +1,129 @@
+.grades-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.grades-picker .announcement-field {
+  margin: 0;
+}
+
+.grades-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.grades-select {
+  width: auto;
+  min-width: 180px;
+}
+
+.grades-average {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.grades-average span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.grades-average strong {
+  color: var(--text-h);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.grades-average small {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.grade-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--burgundy);
+  font-weight: 800;
+}
+
+.grades-none {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 760px) {
+  .grades-picker {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grades-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+  padding: 14px 16px;
+  border: 1px solid #c6e5d8;
+  border-radius: var(--radius-md);
+  background: #f0faf5;
+  color: #216b50;
+  box-shadow: var(--shadow-md);
+}
+
+.grades-toast p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.grades-toast-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.grades-toast-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #216b50;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.grades-toast-close:hover {
+  background: rgba(39, 131, 101, 0.14);
+}
+
+@media (max-width: 760px) {
+  .grades-toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}

@@ -1,0 +1,27 @@
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+  padding: 22px 4px;
+  border-top: 1px solid var(--border, #e8e8ed);
+  color: #92929c;
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-size: 12px;
+}
+
+.dashboard-footer span:first-child {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

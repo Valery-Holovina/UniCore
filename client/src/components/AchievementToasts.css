@@ -1,0 +1,67 @@
+.achievement-toasts {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.achievement-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #ecd9a6;
+  border-radius: var(--radius-md);
+  background: #fffaeb;
+  color: #6b5416;
+  box-shadow: var(--shadow-md);
+}
+
+.achievement-toast-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e0a526;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.achievement-toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.achievement-toast-body strong {
+  display: block;
+  color: #4d3b0d;
+  font-size: 0.95rem;
+}
+
+.achievement-toast-body p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+}
+
+.achievement-toast-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b5416;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.achievement-toast-close:hover {
+  background: rgba(224, 165, 38, 0.2);
+}
