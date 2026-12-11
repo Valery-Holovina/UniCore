@@ -746,6 +746,8 @@
   },
   "courses": {
     "eyebrow": "LEARNING",
+    "pageTitle": "Course materials",
+    "pageDescription": "Browse your courses and the study materials shared by your teachers.",
     "title": "Course materials",
     "description": "Links, documents and other resources shared by your teachers.",
     "groupFilter": "Group",

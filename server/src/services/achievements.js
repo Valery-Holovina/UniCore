@@ -274,8 +274,10 @@ async function evaluateAchievements(userId) {
   }
 
   const result = await pool.query(
-    `INSERT INTO user_achievements (user_id, achievement_key)
-     SELECT $1, key FROM UNNEST($2::text[]) AS key
+    `INSERT INTO user_achievements (user_id, achievement_id, achievement_key)
+     SELECT $1, a.id, k.key
+     FROM UNNEST($2::text[]) AS k(key)
+     JOIN achievements a ON a."key" = k.key
      ON CONFLICT (user_id, achievement_key) DO NOTHING
      RETURNING achievement_key`,
     [userId, earnedKeys]
