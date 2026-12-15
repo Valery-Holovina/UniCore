@@ -746,8 +746,8 @@
   },
   "courses": {
     "eyebrow": "LERNEN",
-    "title": "Kursmaterialien",
-    "description": "Links, Dokumente und andere Ressourcen, die von Ihren Dozenten geteilt werden.",
+    "pageTitle": "Kursmaterialien",
+    "pageDescription": "Durchsuche deine Kurse und die Lernmaterialien deiner Lehrenden.",
     "groupFilter": "Gruppe",
     "allGroups": "Alle Gruppen",
     "courses": "Kurse",

@@ -227,8 +227,8 @@ function Courses() {
       <div className="courses-header">
         <div>
           <span className="courses-eyebrow">{t('courses.eyebrow')}</span>
-          <h1>{t('courses.title')}</h1>
-          <p>{t('courses.description')}</p>
+          <h1>{t('courses.pageTitle')}</h1>
+          <p>{t('courses.pageDescription')}</p>
         </div>
       </div>
 
