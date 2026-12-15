@@ -153,7 +153,6 @@ Neon is used to host the PostgreSQL database in the cloud.
 - Environment-based database configuration.
 - Backend connection to the hosted PostgreSQL instance.
 
-This allows developers to work with a common database while running their applications locally.
 
 ## Email Integration
 
